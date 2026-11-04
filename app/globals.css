@@ -1,26 +1,306 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #02060f;
+  --foreground: #f5f8ff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: Helvetica, "Helvetica Neue", Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
+  background: #000;
+  color: #dadada;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  overflow: hidden;
+}
+
+.xmb-backdrop {
+  background-color: #000;
+  transition: background-color 420ms ease;
+}
+
+.xmb-menu {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+.xmb-menu.is-in {
+  opacity: 1;
+}
+
+.xmb-main {
+  display: flex;
+  align-items: flex-start;
+  width: max-content;
+  margin-top: 22vh;
+  color: #dadada;
+  transition: transform 300ms;
+}
+
+.xmb-title {
+  position: relative;
+  flex: none;
+  text-align: center;
+}
+
+.xmb-icon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 86px;
+  cursor: pointer;
+  color: #dadada;
+  filter: drop-shadow(0 0 0.25rem black);
+  scale: 0.8;
+  opacity: 0.6;
+  transition:
+    scale 200ms,
+    opacity 200ms;
+}
+
+.xmb-title .titletext {
+  display: none;
+  margin-top: -2px;
+  font-size: 24px;
+  text-shadow: 2px 2px 5px black;
+}
+
+.xmb-title .xmb-contents {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease-in-out;
+}
+
+.xmb-title.active .xmb-icon {
+  scale: 1;
+  opacity: 0.9;
+}
+
+.xmb-icon:hover {
+  scale: 0.92;
+  opacity: 0.85;
+}
+
+.xmb-title.active .xmb-icon:hover {
+  scale: 1.08;
+  opacity: 1;
+}
+
+.xmb-title.active .titletext {
+  display: block;
+}
+
+.xmb-icon svg {
+  width: 56px;
+  height: 56px;
+}
+
+.xmb-title.active .xmb-contents {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.xmb-list {
+  transition: transform 250ms ease;
+}
+
+.xmb-item {
+  display: flex;
+  width: 480px;
+  align-items: flex-start;
+  gap: 14px;
+  overflow: hidden;
+  padding-top: 18px;
+  cursor: pointer;
+  text-align: left;
+  color: #dadada;
+  text-shadow: 2px 2px 5px black;
+  transition:
+    opacity 200ms ease,
+    transform 250ms ease;
+}
+
+.xmb-item .mark {
+  display: grid;
+  width: 48px;
+  flex: none;
+  place-items: center;
+  padding-top: 2px;
+  scale: 0.72;
+  opacity: 0.8;
+  transition:
+    scale 200ms ease,
+    opacity 200ms ease;
+}
+
+.xmb-item .copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.xmb-item .label {
+  font-size: 1.8rem;
+  line-height: 1.2;
+  transform-origin: left center;
+  transition: scale 180ms ease;
+}
+
+.xmb-item:hover .mark {
+  scale: 0.88;
+  opacity: 1;
+}
+
+.xmb-item:hover .label {
+  scale: 1.04;
+}
+
+.xmb-item.is-selected:hover .mark {
+  scale: 1.08;
+}
+
+.xmb-item .subtext {
+  max-width: 360px;
+  overflow: hidden;
+  font-size: 17px;
+  letter-spacing: 0.3px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.xmb-contents {
+  position: relative;
+  z-index: 2;
+}
+
+.xmb-item.is-above {
+  transform: translateY(-148px);
+}
+
+.xmb-item.is-selected .mark {
+  scale: 1;
+  opacity: 1;
+}
+
+.xmb-item.is-selected .label {
+  font-size: 2rem;
+  animation: xmb-glow 1s ease-in-out infinite alternate;
+}
+
+.xmb-item.is-selected .subtext {
+  opacity: 0.85;
+}
+
+@keyframes xmb-glow {
+  from {
+    text-shadow:
+      0 0 1px #d3d3d3,
+      0 0 2px #acacac,
+      0 0 2px #b1afaf,
+      0 0 5px #9b9b9b;
+  }
+  to {
+    text-shadow:
+      0 0 5px #dfdfdf,
+      0 0 8px #c9c9c9,
+      0 0 15px #b6b6b4,
+      0 0 20px #b9b9b9;
+  }
+}
+
+.xmb-copy {
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.xmb-copy.is-in {
+  opacity: 1;
+}
+
+.xmb-copy.is-leaving,
+.xmb-shape.is-leaving {
+  opacity: 0;
+  transition: opacity 90ms linear;
+}
+
+aside.is-leaving {
+  pointer-events: none;
+}
+
+.xmb-shape {
+  animation: xmb-shape-in 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.xmb-shape.is-leaving {
+  animation-play-state: paused;
+}
+
+@keyframes xmb-shape-in {
+  from {
+    transform: translateX(72vw);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.xmb-pop {
+  animation: xmb-pop 280ms ease;
+}
+
+@keyframes xmb-pop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmb-backdrop,
+  .xmb-menu,
+  .xmb-main,
+  .xmb-icon,
+  .xmb-title .xmb-contents,
+  .xmb-list,
+  .xmb-item,
+  .xmb-item .mark,
+  .xmb-item .subtext {
+    transition: none;
+  }
+
+  .xmb-menu,
+  .xmb-menu.is-in {
+    opacity: 1;
+  }
+
+  .xmb-item.is-selected .label,
+  .xmb-pop,
+  .xmb-shape {
+    animation: none;
+  }
+
+  .xmb-copy,
+  .xmb-copy.is-in,
+  .xmb-copy.is-leaving,
+  .xmb-shape.is-leaving {
+    opacity: 1;
+    transition: none;
+  }
 }

@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio
 
-## Getting Started
+A personal site laid out like a cross media bar: columns across, items down the open column.
 
-First, run the development server:
+Replace this paragraph with a short description of you and the work.
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Fill in the content
 
-## Learn More
+Menu copy, links, and optional background colors live in [`content/items.ts`](content/items.ts). Column order is assembled in [`content/site.ts`](content/site.ts).
 
-To learn more about Next.js, take a look at the following resources:
+Drop images on the paths already set as `image` (under `public/placeholders/`), or point `image` somewhere else. `href` is what Enter and the preview’s Open link use. A row with no `color` keeps the background black.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Where the interface lives
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Path | What it is |
+| --- | --- |
+| `components/xmb/XmbShell.tsx` | Selection, keyboard, scroll, swipe, URL |
+| `components/xmb/Column.tsx` | One column and its rows |
+| `app/globals.css` | Motion and layout of the cross |
+| `components/xmb/PreviewShape.tsx` | The placeholder 3D object |
+| `components/xmb/DetailPanel.tsx` | The preview that appears after a short pause |
 
-## Deploy on Vercel
+How those pieces fit together is written up in [`docs/implementation.md`](docs/implementation.md).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Contact
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Site: 
+- Email: 
+- GitHub: 
