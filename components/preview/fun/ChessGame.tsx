@@ -9,6 +9,7 @@ const ENGINE = "/engine/stockfish-19-lite-single.js"
 const ENGINE_ELO = 1320
 
 export type ChessRemark = "start" | "check" | "win" | "lose"
+export type ChessResult = "win" | "lose"
 
 function remarkFor(game: Chess): ChessRemark | null {
   if (game.isCheckmate()) return game.turn() === "b" ? "win" : "lose"
@@ -16,17 +17,28 @@ function remarkFor(game: Chess): ChessRemark | null {
   return null
 }
 
-export function ChessGame({ onRemark }: { onRemark?: (remark: ChessRemark) => void }) {
+export function ChessGame({
+  onRemark,
+  onResult,
+}: {
+  onRemark?: (remark: ChessRemark) => void
+  onResult?: (result: ChessResult) => void
+}) {
   const game = useRef(new Chess())
   const workerRef = useRef<Worker | null>(null)
   const engineReady = useRef(false)
   const pendingFen = useRef<string | null>(null)
+  const settled = useRef(false)
   const [position, setPosition] = useState(game.current.fen())
   const [thinking, setThinking] = useState(false)
 
-  const awardWin = useCallback(() => {
-    if (game.current.isCheckmate() && game.current.turn() === "b") unlockTrophy("chessTrophy")
-  }, [])
+  const settle = useCallback(() => {
+    if (settled.current || !game.current.isCheckmate()) return
+    settled.current = true
+    const result: ChessResult = game.current.turn() === "b" ? "win" : "lose"
+    if (result === "win") unlockTrophy("chessTrophy")
+    onResult?.(result)
+  }, [onResult])
 
   const search = useCallback((worker: Worker, fen: string) => {
     setThinking(true)
@@ -78,7 +90,7 @@ export function ChessGame({ onRemark }: { onRemark?: (remark: ChessRemark) => vo
       try {
         game.current.move(promotion ? { from, to, promotion } : { from, to })
         setPosition(game.current.fen())
-        awardWin()
+        settle()
         const remark = remarkFor(game.current)
         if (remark) onRemark?.(remark)
       } catch {
@@ -93,7 +105,7 @@ export function ChessGame({ onRemark }: { onRemark?: (remark: ChessRemark) => vo
       workerRef.current = null
       engineReady.current = false
     }
-  }, [awardWin, onRemark, search])
+  }, [onRemark, search, settle])
 
   useEffect(() => {
     onRemark?.("start")
@@ -114,13 +126,13 @@ export function ChessGame({ onRemark }: { onRemark?: (remark: ChessRemark) => vo
 
       const fen = game.current.fen()
       setPosition(fen)
-      awardWin()
+      settle()
       const remark = remarkFor(game.current)
       if (remark) onRemark?.(remark)
       if (!game.current.isGameOver()) askEngine(fen)
       return true
     },
-    [askEngine, awardWin, onRemark, thinking],
+    [askEngine, onRemark, settle, thinking],
   )
 
   const options = useMemo(

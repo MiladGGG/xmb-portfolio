@@ -1,8 +1,8 @@
 "use client"
 
-import { useCallback, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import type { PreviewProps } from "@/content/site"
-import { ChessGame, type ChessRemark } from "@/components/preview/fun/ChessGame"
+import { ChessGame, type ChessRemark, type ChessResult } from "@/components/preview/fun/ChessGame"
 import { ClearPreview } from "@/components/preview/ClearPreview"
 
 const remarks: Record<ChessRemark, string> = {
@@ -12,17 +12,50 @@ const remarks: Record<ChessRemark, string> = {
   lose: "That's mate. I have this one.",
 }
 
+type ChessScore = { wins: number | null; losses: number | null }
+
 export function ChessPreview({ close }: PreviewProps) {
   const remarkId = useRef(0)
   const [remark, setRemark] = useState<{ id: number; kind: ChessRemark } | null>(null)
+  const [score, setScore] = useState<ChessScore>({ wins: null, losses: null })
   const onRemark = useCallback((kind: ChessRemark) => {
     remarkId.current += 1
     setRemark({ id: remarkId.current, kind: kind })
   }, [])
 
+  useEffect(() => {
+    let cancelled = false
+    fetch("/api/chess", { cache: "no-store" })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((score: ChessScore | null) => {
+        if (!cancelled && score) setScore(score)
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const onResult = useCallback((result: ChessResult) => {
+    fetch("/api/chess", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ result: result === "win" ? "win" : "loss" }),
+      cache: "no-store",
+    })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((score: ChessScore | null) => {
+        if (score) setScore(score)
+      })
+      .catch(() => {})
+  }, [])
+
   return (
     <ClearPreview close={close}>
       <p className="xmb-kicker">Beat me at chess</p>
+      <p className="mt-2 text-sm tracking-[0.14em] text-white/60 uppercase tabular-nums">
+        Won {score.wins ?? "—"} · Lost {score.losses ?? "—"}
+      </p>
       <div className="relative mt-14 flex items-center gap-3">
         <img src="/placeholders/portrait.svg" alt="" className="h-12 w-12" />
         {remark ? (
@@ -39,7 +72,7 @@ export function ChessPreview({ close }: PreviewProps) {
           <button
             type="button"
             aria-describedby="chess-opponent-info"
-            className="grid h-5 w-5 cursor-pointer place-items-center rounded-full border border-white/30 text-[11px] text-white/70"
+            className="xmb-button is-quiet is-icon"
           >
             i
           </button>
@@ -53,7 +86,7 @@ export function ChessPreview({ close }: PreviewProps) {
         </span>
       </div>
         <div className="mt-2 w-[min(58vh,520px)]">
-        <ChessGame onRemark={onRemark} />
+        <ChessGame onRemark={onRemark} onResult={onResult} />
       </div>
     </ClearPreview>
   )
