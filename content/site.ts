@@ -27,6 +27,7 @@ export type ItemPatch = Partial<Omit<XmbItem, "id" | "activate">>
 
 export type PreviewProps = {
   close: () => void
+  item: XmbItem
 }
 
 export type PreviewComponent = ComponentType<PreviewProps>
@@ -34,7 +35,7 @@ export type PreviewComponent = ComponentType<PreviewProps>
 export type ItemActionContext = {
   item: XmbItem
   update: (patch: ItemPatch) => void
-  present: (preview: PreviewComponent) => void
+  present: (preview: PreviewComponent, item: XmbItem) => void
 }
 
 export type XmbColumn = {

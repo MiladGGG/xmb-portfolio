@@ -30,8 +30,8 @@ export function setColor(color: string) {
 }
 
 export function openPreview(preview: PreviewComponent) {
-  return ({ present }: ItemActionContext) => {
+  return ({ item, present }: ItemActionContext) => {
     playConfirm(getMuted())
-    present(preview)
+    present(preview, item)
   }
 }

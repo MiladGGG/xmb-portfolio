@@ -28,7 +28,7 @@ function PreviewFrame({
   close,
   rootRef,
 }: {
-  preview: { Component: PreviewComponent; leaving: boolean }
+  preview: { Component: PreviewComponent; item: XmbItem; leaving: boolean }
   close: () => void
   rootRef: RefObject<HTMLDivElement | null>
 }) {
@@ -42,7 +42,7 @@ function PreviewFrame({
       aria-label="Preview"
       data-xmb-preview=""
     >
-      <Preview close={close} />
+      <Preview close={close} item={preview.item} />
     </div>
   )
 }
@@ -91,7 +91,7 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
   const swallowed = useRef(false)
   const [overrides, setOverrides] = useState<Record<string, ItemPatch>>({})
   const overridesRef = useRef(overrides)
-  const [preview, setPreview] = useState<{ Component: PreviewComponent; leaving: boolean } | null>(null)
+  const [preview, setPreview] = useState<{ Component: PreviewComponent; item: XmbItem; leaving: boolean } | null>(null)
   const uiHidden = Boolean(preview && !preview.leaving)
   const depthRef = useRef(0.2)
   const [depthOfField, setDepthOfField] = useState(0.2)
@@ -216,9 +216,9 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
     setOverrides(next)
   }, [])
 
-  const present = useCallback((component: PreviewComponent) => {
+  const present = useCallback((component: PreviewComponent, item: XmbItem) => {
     previewRef.current = component
-    setPreview({ Component: component, leaving: false })
+    setPreview({ Component: component, item, leaving: false })
   }, [])
 
   const closePreview = useCallback(() => {

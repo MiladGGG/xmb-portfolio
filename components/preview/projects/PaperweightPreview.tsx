@@ -7,7 +7,7 @@ import { ProjectActions } from "@/components/preview/projects/ProjectActions"
 export function PaperweightPreview({ close }: PreviewProps) {
   return (
     <ClearPreview close={close}>
-      <h2 className="text-4xl font-medium">Paperweight</h2>
+      <h2 className="xmb-heading is-plain">Paperweight</h2>
       <ProjectActions link="https://example.com/paperweight" source="https://github.com/example/paperweight" />
     </ClearPreview>
   )

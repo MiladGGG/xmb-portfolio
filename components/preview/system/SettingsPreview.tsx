@@ -10,9 +10,9 @@ export function SettingsPreview({ close }: PreviewProps) {
 
   return (
     <ClearPreview close={close}>
-      <p className="text-sm tracking-[0.18em] text-white/45 uppercase">System</p>
-      <h2 className="mt-3 text-4xl font-medium">Settings</h2>
-      <p className="mt-4 text-sm text-white/60">Background, column items, and text.</p>
+      <p className="xmb-kicker">System</p>
+      <h2 className="xmb-heading">Settings</h2>
+      <p className="xmb-quiet">Background, column items, and text.</p>
       <ul className="mt-5 flex w-full flex-col gap-2">
         {themes.map((entry) => {
           const selected = entry.id === theme.id
@@ -42,7 +42,7 @@ export function SettingsPreview({ close }: PreviewProps) {
           type="button"
           aria-pressed={settings.slow}
           onClick={() => setSlowMode(!settings.slow)}
-          className="cursor-pointer rounded-full bg-white px-5 py-2.5 text-sm text-black"
+          className="xmb-button-pill"
         >
           Retro mode {settings.slow ? "on" : "off"}
         </button>
@@ -50,7 +50,7 @@ export function SettingsPreview({ close }: PreviewProps) {
           type="button"
           aria-pressed={settings.background}
           onClick={() => setBackground(!settings.background)}
-          className="cursor-pointer rounded-full bg-white px-5 py-2.5 text-sm text-black"
+          className="xmb-button-pill"
         >
           Background {settings.background ? "on" : "off"}
         </button>

@@ -13,5 +13,5 @@ export const keySequences: KeySequence[] = [
 ]
 
 export function onArrowKey() {
-  unlockTrophy("arrows")
+  unlockTrophy("arrowsTrophy")
 }

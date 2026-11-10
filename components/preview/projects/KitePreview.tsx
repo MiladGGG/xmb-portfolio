@@ -7,7 +7,7 @@ import { ProjectActions } from "@/components/preview/projects/ProjectActions"
 export function KitePreview({ close }: PreviewProps) {
   return (
     <ClearPreview close={close}>
-      <h2 className="text-4xl font-medium">Kite</h2>
+      <h2 className="xmb-heading is-plain">Kite</h2>
       <ProjectActions link="https://example.com/kite" source="https://github.com/example/kite" />
     </ClearPreview>
   )

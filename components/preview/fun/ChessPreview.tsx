@@ -22,7 +22,7 @@ export function ChessPreview({ close }: PreviewProps) {
 
   return (
     <ClearPreview close={close}>
-      <p className="text-sm tracking-[0.18em] text-white/45 uppercase">Beat me at chess</p>
+      <p className="xmb-kicker">Beat me at chess</p>
       <div className="relative mt-14 flex items-center gap-3">
         <img src="/placeholders/portrait.svg" alt="" className="h-12 w-12" />
         {remark ? (

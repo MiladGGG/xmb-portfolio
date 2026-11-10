@@ -7,14 +7,14 @@ export { Toaster }
 
 export type TrophyId =
   | "aboutTrophy"
-  | "arrows"
-  | "silver"
+  | "arrowsTrophy"
+  | "foundTrophy"
   | "themeTrophy"
   | "slowTrophy"
-  | "gold"
+  | "counterTrophy"
   | "konamiTrophy"
   | "chessTrophy"
-  | "platinum"
+  | "platinumTrophy"
 
 export type Trophy = {
   id: TrophyId
@@ -33,14 +33,14 @@ export const trophies: Trophy[] = [
     emoji: "🥉",
   },
   {
-    id: "arrows",
+    id: "arrowsTrophy",
     rank: "Bronze",
     name: "Used the arrows",
     detail: "Moved through the menu with the arrow keys.",
     emoji: "🥉",
   },
   {
-    id: "silver",
+    id: "foundTrophy",
     rank: "Silver",
     name: "Found the trophies",
     detail: "Opened the trophy list.",
@@ -61,7 +61,7 @@ export const trophies: Trophy[] = [
     emoji: "🥈",
   },
   {
-    id: "gold",
+    id: "counterTrophy",
     rank: "Gold",
     name: "Counted to 10",
     detail: "The counter reached 10.",
@@ -82,7 +82,7 @@ export const trophies: Trophy[] = [
     emoji: "🥇",
   },
   {
-    id: "platinum",
+    id: "platinumTrophy",
     rank: "Platinum",
     name: "All of them",
     detail: "Every other trophy is unlocked.",
@@ -103,7 +103,14 @@ function ensureLoaded() {
     if (!Array.isArray(saved)) return
     const next: TrophyId[] = []
     for (const id of saved) {
-      const mapped = id === "bronze" ? "aboutTrophy" : id
+      const legacy: Record<string, TrophyId> = {
+        bronze: "aboutTrophy",
+        arrows: "arrowsTrophy",
+        silver: "foundTrophy",
+        gold: "counterTrophy",
+        platinum: "platinumTrophy",
+      }
+      const mapped = legacy[id] ?? id
       if (!trophies.some((trophy) => trophy.id === mapped)) continue
       const trophyId = mapped as TrophyId
       if (!next.includes(trophyId)) next.push(trophyId)
@@ -141,7 +148,7 @@ function showTrophy(trophy: Trophy) {
         </span>
       </div>
     ),
-    { duration: 4000, position: "top-center" },
+    { duration: 3000, position: "top-center" },
   )
 }
 
@@ -160,12 +167,12 @@ export function clearTrophies() {
   listeners.forEach((listener) => listener())
 }
 
-export function unlockTrophy(id: Exclude<TrophyId, "platinum">) {
+export function unlockTrophy(id: Exclude<TrophyId, "platinumTrophy">) {
   ensureLoaded()
   if (!unlocked.includes(id)) grant(id)
-  const earned = trophies.every((trophy) => trophy.id === "platinum" || unlocked.includes(trophy.id))
-  if (earned && !unlocked.includes("platinum")) {
-    window.setTimeout(() => grant("platinum"), 450)
+  const earned = trophies.every((trophy) => trophy.id === "platinumTrophy" || unlocked.includes(trophy.id))
+  if (earned && !unlocked.includes("platinumTrophy")) {
+    window.setTimeout(() => grant("platinumTrophy"), 450)
   }
 }
 

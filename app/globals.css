@@ -1,8 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #02060f;
-  --foreground: #f5f8ff;
+  --background: #000;
+  --foreground: #dadada;
+  --xmb-card: #161616;
+  --xmb-source: #3d6df2;
+  --xmb-muted: rgb(255 255 255 / 0.45);
+  --xmb-line: rgb(255 255 255 / 0.3);
 }
 
 @theme inline {
@@ -14,13 +18,13 @@
 html,
 body {
   height: 100%;
-  background: #000;
-  color: #dadada;
+  background: var(--background);
+  color: var(--foreground);
 }
 
 body {
   margin: 0;
-  font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-sans);
   overflow: hidden;
 }
 
@@ -91,6 +95,196 @@ body {
   to {
     opacity: 1;
   }
+}
+
+.xmb-kicker {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--xmb-muted);
+}
+
+.xmb-heading {
+  margin: 0.75rem 0 0;
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 500;
+}
+
+.xmb-heading.is-plain {
+  margin-top: 0;
+}
+
+.xmb-section {
+  margin: 2rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--xmb-muted);
+}
+
+.xmb-rank {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--xmb-muted);
+}
+
+.xmb-quiet {
+  margin: 1rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: rgb(255 255 255 / 0.6);
+}
+
+.xmb-prose {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: rgb(255 255 255 / 0.75);
+}
+
+.xmb-section + .xmb-prose,
+.xmb-prose + .xmb-prose {
+  margin-top: 1rem;
+}
+
+.xmb-link {
+  text-decoration: underline;
+  text-decoration-color: var(--xmb-line);
+}
+
+.xmb-clear {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  color: #fff;
+}
+
+.xmb-clear-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 10;
+}
+
+.xmb-clear-rule {
+  position: absolute;
+  right: 3rem;
+  left: 3rem;
+  height: 1px;
+  background: var(--xmb-line);
+  pointer-events: none;
+}
+
+.xmb-clear-rule.is-top {
+  top: 11vh;
+}
+
+.xmb-clear-rule.is-bottom {
+  bottom: 11vh;
+}
+
+.xmb-clear-body {
+  position: absolute;
+  inset: 11vh 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding-inline: 2rem;
+}
+
+.xmb-clear-column {
+  display: flex;
+  width: 100%;
+  max-width: 36rem;
+  flex-direction: column;
+  align-items: center;
+  margin-block: auto;
+  padding-block: 2rem;
+}
+
+.xmb-clear-column.is-wide {
+  max-width: 64rem;
+}
+
+.xmb-veil {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.1);
+}
+
+.xmb-veil-center {
+  display: grid;
+  height: 100%;
+  place-items: center;
+}
+
+.xmb-card {
+  width: min(320px, calc(100vw - 32px));
+  border-radius: 1rem;
+  background: var(--xmb-card);
+  padding: 1rem 1.25rem;
+  color: #fff;
+}
+
+.xmb-button,
+.xmb-button-quiet,
+.xmb-button-pill,
+.xmb-action {
+  cursor: pointer;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.xmb-button,
+.xmb-button-quiet {
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.xmb-button,
+.xmb-button-pill,
+.xmb-action {
+  background: #fff;
+  color: #000;
+}
+
+.xmb-button.is-follow {
+  margin-top: 1rem;
+}
+
+.xmb-button-quiet {
+  color: rgb(255 255 255 / 0.7);
+}
+
+.xmb-button-pill {
+  border-radius: 9999px;
+  padding: 0.625rem 1.25rem;
+}
+
+.xmb-button-pill.is-large {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.xmb-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+}
+
+.xmb-action.is-source {
+  background: var(--xmb-source);
+  color: #fff;
 }
 
 .xmb-main {

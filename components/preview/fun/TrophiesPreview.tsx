@@ -11,19 +11,19 @@ export function TrophiesPreview({ close }: PreviewProps) {
   const [confirming, setConfirming] = useState(false)
 
   useEffect(() => {
-    unlockTrophy("silver")
+    unlockTrophy("foundTrophy")
   }, [])
 
   const ranks = ["Bronze", "Silver", "Gold", "Platinum"]
 
   return (
     <ClearPreview close={close} wide>
-      <p className="text-sm tracking-[0.18em] text-white/45 uppercase">Trophies</p>
-      <h2 className="mt-3 text-4xl font-medium">Collection</h2>
+      <p className="xmb-kicker">Trophies</p>
+      <h2 className="xmb-heading">Collection</h2>
       <div className="mt-8 grid w-full grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
         {ranks.map((rank) => (
           <section key={rank}>
-            <h3 className="text-xs tracking-[0.16em] text-white/45 uppercase">{rank}</h3>
+            <h3 className="xmb-rank">{rank}</h3>
             <ul className="mt-4 flex flex-col gap-4">
               {trophies
                 .filter((trophy) => trophy.rank === rank)
@@ -43,13 +43,13 @@ export function TrophiesPreview({ close }: PreviewProps) {
       </div>
       <div className="mt-10">
         {confirming ? (
-          <div className="rounded-2xl bg-[#161616] px-5 py-4 text-white">
+          <div className="xmb-card">
             <p className="text-sm">Remove all trophies?</p>
             <div className="mt-4 flex justify-center gap-2">
               <button
                 type="button"
                 autoFocus
-                className="cursor-pointer rounded-lg bg-white px-3 py-2 text-sm text-black"
+                className="xmb-button"
                 onClick={() => {
                   resetSettings()
                   clearTrophies()
@@ -60,7 +60,7 @@ export function TrophiesPreview({ close }: PreviewProps) {
               </button>
               <button
                 type="button"
-                className="cursor-pointer rounded-lg px-3 py-2 text-sm text-white/70"
+                className="xmb-button-quiet"
                 onClick={() => setConfirming(false)}
               >
                 Cancel
@@ -71,7 +71,7 @@ export function TrophiesPreview({ close }: PreviewProps) {
           <button
             type="button"
             onClick={() => setConfirming(true)}
-            className="cursor-pointer rounded-lg bg-white px-3 py-2 text-sm text-black"
+            className="xmb-button"
           >
             Remove all
           </button>

@@ -17,7 +17,7 @@ export function ProjectActions({ link, source }: ProjectActionsProps) {
           href={link}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-2 bg-white px-5 py-3 text-sm text-black"
+          className="xmb-action"
         >
           <IconPlaceholder />
           Open link
@@ -28,7 +28,7 @@ export function ProjectActions({ link, source }: ProjectActionsProps) {
           href={source}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-2 bg-[#3d6df2] px-5 py-3 text-sm text-white"
+          className="xmb-action is-source"
         >
           <IconPlaceholder />
           Open source

@@ -9,17 +9,17 @@ export function CounterPreview({ close }: PreviewProps) {
   const [count, setCount] = useState(0)
 
   useEffect(() => {
-    if (count >= 10) unlockTrophy("gold")
+    if (count >= 10) unlockTrophy("counterTrophy")
   }, [count])
 
   return (
     <ClearPreview close={close}>
-      <p className="text-sm tracking-[0.18em] text-white/45 uppercase">Counter</p>
+      <p className="xmb-kicker">Counter</p>
       <p className="mt-4 text-8xl tabular-nums">{count}</p>
       <button
         type="button"
         onClick={() => setCount((value) => value + 1)}
-        className="mt-8 cursor-pointer rounded-full bg-white px-6 py-3 text-base text-black"
+        className="xmb-button-pill is-large mt-8"
       >
         Add one
       </button>

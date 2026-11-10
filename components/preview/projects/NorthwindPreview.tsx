@@ -7,7 +7,7 @@ import { ProjectActions } from "@/components/preview/projects/ProjectActions"
 export function NorthwindPreview({ close }: PreviewProps) {
   return (
     <ClearPreview close={close}>
-      <h2 className="text-4xl font-medium">Northwind</h2>
+      <h2 className="xmb-heading is-plain">Northwind</h2>
       <ProjectActions link="https://example.com/northwind" source="https://github.com/example/northwind" />
     </ClearPreview>
   )

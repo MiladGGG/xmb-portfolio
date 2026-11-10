@@ -5,5 +5,5 @@ export const guideLines = ["← → column", "↑ ↓ item", "Enter open"]
 export const guideDismissLabel = "Dismiss navigation guide"
 
 export function guideIsFinished() {
-  return getTrophies().includes("arrows")
+  return getTrophies().includes("arrowsTrophy")
 }

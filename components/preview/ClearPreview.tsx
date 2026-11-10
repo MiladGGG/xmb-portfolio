@@ -11,14 +11,14 @@ type ClearPreviewProps = {
 
 export function ClearPreview({ close, wide = false, children }: ClearPreviewProps) {
   return (
-    <div className="absolute inset-0 bg-transparent text-white">
-      <div className="absolute top-6 right-6 z-10">
+    <div className="xmb-clear">
+      <div className="xmb-clear-close">
         <PreviewClose close={close} />
       </div>
-      <div className="pointer-events-none absolute inset-x-12 top-[11vh] h-px bg-white/30" />
-      <div className="pointer-events-none absolute inset-x-12 bottom-[11vh] h-px bg-white/30" />
-      <div className="absolute inset-x-0 top-[11vh] bottom-[11vh] flex items-center justify-center overflow-y-auto px-8">
-        <div className={`my-auto flex w-full flex-col items-center py-8 ${wide ? "max-w-5xl" : "max-w-xl"}`}>{children}</div>
+      <div className="xmb-clear-rule is-top" />
+      <div className="xmb-clear-rule is-bottom" />
+      <div className="xmb-clear-body">
+        <div className={`xmb-clear-column ${wide ? "is-wide" : ""}`}>{children}</div>
       </div>
     </div>
   )
