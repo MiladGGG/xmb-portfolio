@@ -19,7 +19,7 @@ export function CounterPreview({ close }: PreviewProps) {
       <button
         type="button"
         onClick={() => setCount((value) => value + 1)}
-        className="xmb-button-pill is-large mt-8"
+        className="xmb-button mt-8"
       >
         Add one
       </button>

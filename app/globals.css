@@ -162,7 +162,7 @@ body {
 .xmb-clear {
   position: absolute;
   inset: 0;
-  background: transparent;
+  background: rgba(0, 0, 0, 0.3);
   color: #fff;
 }
 
@@ -175,19 +175,36 @@ body {
 
 .xmb-clear-rule {
   position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 5;
+}
+
+.xmb-clear-rule::before {
+  content: "";
+  position: absolute;
   right: 3rem;
   left: 3rem;
   height: 1px;
   background: var(--xmb-line);
-  pointer-events: none;
 }
 
 .xmb-clear-rule.is-top {
-  top: 11vh;
+  top: 0;
+  height: 11vh;
+}
+
+.xmb-clear-rule.is-top::before {
+  bottom: 0;
 }
 
 .xmb-clear-rule.is-bottom {
-  bottom: 11vh;
+  bottom: 0;
+  height: 11vh;
+}
+
+.xmb-clear-rule.is-bottom::before {
+  top: 0;
 }
 
 .xmb-clear-body {
@@ -234,57 +251,71 @@ body {
   color: #fff;
 }
 
-.xmb-button,
-.xmb-button-quiet,
-.xmb-button-pill,
-.xmb-action {
-  cursor: pointer;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-}
-
-.xmb-button,
-.xmb-button-quiet {
+.xmb-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 0;
   border-radius: 0.5rem;
-  padding: 0.5rem 0.75rem;
-}
-
-.xmb-button,
-.xmb-button-pill,
-.xmb-action {
+  padding: 0.55rem 0.9rem;
   background: #fff;
   color: #000;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-decoration: none;
+}
+
+.xmb-button.is-quiet {
+  background: transparent;
+  color: rgb(255 255 255 / 0.72);
+}
+
+.xmb-button.is-source {
+  background: var(--xmb-source);
+  color: #fff;
+}
+
+.xmb-button.is-row {
+  justify-content: flex-start;
+  width: 100%;
+  background: rgb(255 255 255 / 0.05);
+  color: #fff;
+  text-align: left;
+}
+
+.xmb-button.is-row:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.xmb-button.is-row.is-on {
+  background: rgb(255 255 255 / 0.15);
+}
+
+.xmb-button.is-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
 }
 
 .xmb-button.is-follow {
   margin-top: 1rem;
 }
 
-.xmb-button-quiet {
-  color: rgb(255 255 255 / 0.7);
+.xmb-button-icon {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  background: currentColor;
+  opacity: 0.45;
 }
 
-.xmb-button-pill {
-  border-radius: 9999px;
-  padding: 0.625rem 1.25rem;
-}
-
-.xmb-button-pill.is-large {
-  padding: 0.75rem 1.5rem;
-  font-size: 1rem;
-  line-height: 1.5rem;
-}
-
-.xmb-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.25rem;
-}
-
-.xmb-action.is-source {
-  background: var(--xmb-source);
-  color: #fff;
+.xmb-button svg.xmb-button-icon {
+  background: none;
+  opacity: 1;
 }
 
 .xmb-main {

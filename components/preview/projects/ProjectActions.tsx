@@ -1,5 +1,5 @@
 function IconPlaceholder() {
-  return <span aria-hidden className="size-4 shrink-0 bg-current opacity-40" />
+  return <span aria-hidden className="xmb-button-icon" />
 }
 
 type ProjectActionsProps = {
@@ -17,7 +17,7 @@ export function ProjectActions({ link, source }: ProjectActionsProps) {
           href={link}
           target="_blank"
           rel="noreferrer"
-          className="xmb-action"
+          className="xmb-button"
         >
           <IconPlaceholder />
           Open link
@@ -28,7 +28,7 @@ export function ProjectActions({ link, source }: ProjectActionsProps) {
           href={source}
           target="_blank"
           rel="noreferrer"
-          className="xmb-action is-source"
+          className="xmb-button is-source"
         >
           <IconPlaceholder />
           Open source

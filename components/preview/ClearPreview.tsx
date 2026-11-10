@@ -12,11 +12,12 @@ type ClearPreviewProps = {
 export function ClearPreview({ close, wide = false, children }: ClearPreviewProps) {
   return (
     <div className="xmb-clear">
+      <div className="xmb-clear-rule is-top" onClick={close} />
+      <div className="xmb-clear-rule is-bottom" onClick={close} />
       <div className="xmb-clear-close">
         <PreviewClose close={close} />
       </div>
-      <div className="xmb-clear-rule is-top" />
-      <div className="xmb-clear-rule is-bottom" />
+
       <div className="xmb-clear-body">
         <div className={`xmb-clear-column ${wide ? "is-wide" : ""}`}>{children}</div>
       </div>

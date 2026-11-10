@@ -22,9 +22,7 @@ export function SettingsPreview({ close }: PreviewProps) {
                 type="button"
                 aria-pressed={selected}
                 onClick={() => selectTheme(entry.id)}
-                className={`flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-left ${
-                  selected ? "bg-white/15" : "bg-white/5 hover:bg-white/10"
-                }`}
+                className={`xmb-button is-row ${selected ? "is-on" : ""}`}
               >
                 <span className="flex shrink-0 gap-1" aria-hidden="true">
                   <span className="h-4 w-4 rounded-full" style={{ background: entry.background, boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.35)" }} />
@@ -42,7 +40,7 @@ export function SettingsPreview({ close }: PreviewProps) {
           type="button"
           aria-pressed={settings.slow}
           onClick={() => setSlowMode(!settings.slow)}
-          className="xmb-button-pill"
+          className="xmb-button"
         >
           Retro mode {settings.slow ? "on" : "off"}
         </button>
@@ -50,7 +48,7 @@ export function SettingsPreview({ close }: PreviewProps) {
           type="button"
           aria-pressed={settings.background}
           onClick={() => setBackground(!settings.background)}
-          className="xmb-button-pill"
+          className="xmb-button"
         >
           Background {settings.background ? "on" : "off"}
         </button>
