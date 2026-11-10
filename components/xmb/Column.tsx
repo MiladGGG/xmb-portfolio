@@ -13,12 +13,29 @@ function pulse() {
   }
 }
 
+function Chevron({ direction }: { direction: "left" | "right" }) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+      <path
+        d={direction === "left" ? "M13.5 5.5 8 11l5.5 5.5" : "M8.5 5.5 14 11l-5.5 5.5"}
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 type ColumnProps = {
   column: XmbColumn
   active: boolean
   itemIndex: number
   pitch: number
+  hasPrevious: boolean
+  hasNext: boolean
   onFocusColumn: () => void
+  onStepColumn: (direction: -1 | 1) => void
   onFocusItem: (index: number) => void
   onActivate: (index: number) => void
 }
@@ -28,7 +45,10 @@ export function Column({
   active,
   itemIndex,
   pitch,
+  hasPrevious,
+  hasNext,
   onFocusColumn,
+  onStepColumn,
   onFocusItem,
   onActivate,
 }: ColumnProps) {
@@ -46,6 +66,26 @@ export function Column({
       >
         <Icon />
       </button>
+      {active && hasPrevious ? (
+        <button
+          type="button"
+          className="xmb-shift xmb-shift-prev"
+          aria-label="Previous column"
+          onClick={() => onStepColumn(-1)}
+        >
+          <Chevron direction="left" />
+        </button>
+      ) : null}
+      {active && hasNext ? (
+        <button
+          type="button"
+          className="xmb-shift xmb-shift-next"
+          aria-label="Next column"
+          onClick={() => onStepColumn(1)}
+        >
+          <Chevron direction="right" />
+        </button>
+      ) : null}
       <p className="titletext">{column.label}</p>
       <div className="xmb-contents">
         <div
@@ -65,14 +105,17 @@ export function Column({
                 type="button"
                 role="option"
                 aria-selected={selected}
-                className={`xmb-item ${selected ? "is-selected" : ""} ${distance < 0 ? "is-above" : ""}`}
+                className={`xmb-item ${selected ? "is-selected" : ""} ${distance < 0 ? "is-above" : ""} ${item.summary ? "has-summary" : ""}`}
                 style={{ height: SLOT }}
                 onClick={() => {
                   if (!active) {
                     onFocusColumn()
                     return
                   }
-                  if (!selected) onFocusItem(index)
+                  if (!selected) {
+                    onFocusItem(index)
+                    return
+                  }
                   onActivate(index)
                 }}
                 onPointerEnter={pulse}
@@ -81,7 +124,10 @@ export function Column({
                   <ItemIcon />
                 </span>
                 <span className="copy">
-                  <span className="label">{item.label}</span>
+                  <span className="label-row">
+                    <span className="label">{item.label}</span>
+                    {selected && item.activate ? <span className="xmb-key">ENTER ↵</span> : null}
+                  </span>
                   {item.summary ? <span className="subtext">{item.summary}</span> : null}
                 </span>
               </button>

@@ -34,12 +34,25 @@ export function ProjectsIcon() {
   )
 }
 
-export function ExperienceIcon() {
+export function FunIcon() {
   return (
     <Glyph>
-      <rect x="7" y="9" width="28" height="6" rx="1.6" />
-      <rect x="11" y="18.5" width="20" height="6" rx="1.6" />
-      <rect x="15" y="28" width="12" height="6" rx="1.6" />
+      <path d="M21 6.2 24.4 16.4h10.6L26.6 22.6 29.8 32.8 21 26.8 12.2 32.8 15.4 22.6 7 16.4h10.6z" />
+    </Glyph>
+  )
+}
+
+export function SystemIcon() {
+  return (
+    <Glyph>
+      <circle cx="21" cy="21" r="4" />
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        d="M21 7.2v3.4M21 31.4V34.8M7.2 21h3.4M31.4 21h3.4M11.2 11.2l2.4 2.4M28.4 28.4l2.4 2.4M30.8 11.2l-2.4 2.4M13.6 28.4l-2.4 2.4"
+      />
     </Glyph>
   )
 }
@@ -86,6 +99,7 @@ export function SpeakerIcon({ muted }: { muted: boolean }) {
 export const columnIcons: Record<XmbColumn["id"], typeof AboutIcon> = {
   about: AboutIcon,
   projects: ProjectsIcon,
-  experience: ExperienceIcon,
+  fun: FunIcon,
   contact: ContactIcon,
+  system: SystemIcon,
 }

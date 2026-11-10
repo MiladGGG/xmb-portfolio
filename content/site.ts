@@ -1,5 +1,6 @@
+import type { ComponentType, ReactNode } from "react"
 import type { ModelDef } from "@/content/models"
-import { aboutItems, contactItems, experienceItems, projectItems } from "@/content/items"
+import { aboutItems, contactItems, funItems, projectItems, systemItems } from "@/content/items"
 
 export const defaultItemColor = "#000"
 
@@ -7,10 +8,14 @@ export type XmbItem = {
   id: string
   label: string
   year?: string
+  /** Short line under the name in the column. */
   summary?: string
+  /** Longer copy in the side panel. */
+  description?: string
+  /** Rendered after the description in the side panel. Style it yourself. */
+  summaryExtra?: ReactNode
   tags?: string[]
   image?: string
-  href?: string
   color?: string
   /** A model declared in `content/models.ts`. Omit it and the preview has no object. */
   model?: ModelDef
@@ -19,13 +24,20 @@ export type XmbItem = {
 
 export type ItemPatch = Partial<Omit<XmbItem, "id" | "activate">>
 
+export type PreviewProps = {
+  close: () => void
+}
+
+export type PreviewComponent = ComponentType<PreviewProps>
+
 export type ItemActionContext = {
   item: XmbItem
   update: (patch: ItemPatch) => void
+  present: (preview: PreviewComponent) => void
 }
 
 export type XmbColumn = {
-  id: "about" | "projects" | "experience" | "contact"
+  id: "about" | "projects" | "fun" | "contact" | "system"
   label: string
   items: XmbItem[]
 }
@@ -33,8 +45,9 @@ export type XmbColumn = {
 export const columns: XmbColumn[] = [
   { id: "about", label: "About", items: aboutItems },
   { id: "projects", label: "Projects", items: projectItems },
-  { id: "experience", label: "Experience", items: experienceItems },
   { id: "contact", label: "Contact", items: contactItems },
+  { id: "fun", label: "Fun", items: funItems },
+  { id: "system", label: "System", items: systemItems },
 ]
 
 export type XmbLocation = {

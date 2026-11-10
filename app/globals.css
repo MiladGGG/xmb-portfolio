@@ -29,6 +29,25 @@ body {
   transition: background-color 420ms ease;
 }
 
+.xmb-fibers {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.xmb-panel-body {
+  max-height: max(8rem, calc(100dvh - 22vh - 5.5rem));
+  margin-bottom: 3rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.xmb-panel-body.has-model {
+  max-height: max(8rem, calc(100dvh - 29rem));
+}
+
 .xmb-menu {
   position: absolute;
   inset: 0;
@@ -41,12 +60,45 @@ body {
   opacity: 1;
 }
 
+.xmb-world.is-paused {
+  pointer-events: none;
+}
+
+.xmb-world.is-clear > :not(.xmb-backdrop):not(.xmb-fibers) {
+  visibility: hidden;
+}
+
+.xmb-preview {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  animation: xmb-preview-in 280ms ease;
+}
+
+.xmb-preview.is-leaving {
+  animation: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+@keyframes xmb-preview-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .xmb-main {
   display: flex;
   align-items: flex-start;
   width: max-content;
   margin-top: 22vh;
-  color: #dadada;
+  color: var(--xmb-item, #dadada);
   transition: transform 300ms;
 }
 
@@ -62,13 +114,17 @@ body {
   width: 100%;
   height: 86px;
   cursor: pointer;
-  color: #dadada;
+  color: var(--xmb-item, #dadada);
   filter: drop-shadow(0 0 0.25rem black);
   scale: 0.8;
   opacity: 0.6;
   transition:
     scale 200ms,
     opacity 200ms;
+}
+
+.xmb-shift {
+  display: none;
 }
 
 .xmb-title .titletext {
@@ -120,13 +176,12 @@ body {
 .xmb-item {
   display: flex;
   width: 480px;
-  align-items: flex-start;
+  align-items: center;
   gap: 14px;
   overflow: hidden;
-  padding-top: 18px;
   cursor: pointer;
   text-align: left;
-  color: #dadada;
+  color: var(--xmb-item, #dadada);
   text-shadow: 2px 2px 5px black;
   transition:
     opacity 200ms ease,
@@ -138,7 +193,6 @@ body {
   width: 48px;
   flex: none;
   place-items: center;
-  padding-top: 2px;
   scale: 0.72;
   opacity: 0.8;
   transition:
@@ -147,14 +201,115 @@ body {
 }
 
 .xmb-item .copy {
+  position: relative;
   display: flex;
   min-width: 0;
   flex-direction: column;
+  justify-content: center;
+  transition: transform 200ms ease;
+}
+
+.xmb-item.is-selected.has-summary .copy {
+  transform: translateY(-10px);
+}
+
+.xmb-item .label-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.xmb-key,
+.xmb-hint {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--xmb-text, #f5f8ff) 38%, transparent);
+}
+
+.xmb-text {
+  color: var(--xmb-text, #f5f8ff);
+}
+
+.xmb-text-dim {
+  color: color-mix(in srgb, var(--xmb-text, #f5f8ff) 72%, transparent);
+}
+
+.xmb-text-faint {
+  color: color-mix(in srgb, var(--xmb-text, #f5f8ff) 48%, transparent);
+}
+
+.xmb-hint {
+  position: absolute;
+  z-index: 30;
+  right: 28px;
+  bottom: 28px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 12px 14px 16px;
+  border-radius: 16px;
+  background: #000;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 35%);
+  opacity: 1;
+  transition: opacity 420ms ease;
+  color: #f5f8ff;
+}
+
+.xmb-hint p {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+.xmb-hint button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+  padding: 0;
+}
+
+.xmb-hint.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 1099px) {
+  .xmb-hint {
+    bottom: 7.5rem;
+  }
+
+  .xmb-title.active .xmb-shift {
+    position: absolute;
+    top: 19px;
+    z-index: 4;
+    display: grid;
+    width: 44px;
+    height: 48px;
+    place-items: center;
+    color: var(--xmb-text, #f5f8ff);
+    cursor: pointer;
+  }
+
+  .xmb-shift-prev {
+    left: -10px;
+  }
+
+  .xmb-shift-next {
+    right: -10px;
+  }
 }
 
 .xmb-item .label {
   font-size: 1.8rem;
-  line-height: 1.2;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
   transform-origin: left center;
   transition: scale 180ms ease;
 }
@@ -173,14 +328,26 @@ body {
 }
 
 .xmb-item .subtext {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  color: var(--xmb-text, #f5f8ff);
   max-width: 360px;
   overflow: hidden;
-  font-size: 17px;
+  font-size: 14px;
+  line-height: 1;
   letter-spacing: 0.3px;
   text-overflow: ellipsis;
   white-space: nowrap;
   opacity: 0;
-  transition: opacity 200ms ease;
+  transform-origin: left center;
+  transition:
+    opacity 200ms ease,
+    scale 180ms ease;
+}
+
+.xmb-item:hover .subtext {
+  scale: 1.04;
 }
 
 .xmb-contents {
@@ -198,8 +365,9 @@ body {
 }
 
 .xmb-item.is-selected .label {
+  --xmb-glow: color-mix(in srgb, currentColor 80%, white);
   font-size: 2rem;
-  animation: xmb-glow 1s ease-in-out infinite alternate;
+  animation: xmb-glow 2.8s ease-in-out infinite alternate;
 }
 
 .xmb-item.is-selected .subtext {
@@ -209,17 +377,15 @@ body {
 @keyframes xmb-glow {
   from {
     text-shadow:
-      0 0 1px #d3d3d3,
-      0 0 2px #acacac,
-      0 0 2px #b1afaf,
-      0 0 5px #9b9b9b;
+      0 0 1px var(--xmb-glow),
+      0 0 3px var(--xmb-glow),
+      0 0 6px var(--xmb-glow);
   }
   to {
     text-shadow:
-      0 0 5px #dfdfdf,
-      0 0 8px #c9c9c9,
-      0 0 15px #b6b6b4,
-      0 0 20px #b9b9b9;
+      0 0 3px var(--xmb-glow),
+      0 0 8px var(--xmb-glow),
+      0 0 15px var(--xmb-glow);
   }
 }
 
@@ -243,7 +409,19 @@ aside.is-leaving {
 }
 
 .xmb-shape {
-  animation: xmb-shape-in 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateX(72vw);
+}
+
+.xmb-shape-hold {
+  position: absolute;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.xmb-shape.is-ready {
+  animation: xmb-shape-in 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .xmb-shape.is-leaving {
@@ -272,6 +450,94 @@ aside.is-leaving {
   }
 }
 
+@keyframes custom-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes custom-leave {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.animate-custom-enter {
+  animation: custom-enter 200ms ease-out;
+}
+
+.animate-custom-leave {
+  animation: custom-leave 150ms ease-in forwards;
+}
+
+.xmb-remark {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  width: max-content;
+  max-width: 230px;
+  margin: 0;
+  padding: 9px 13px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  background: rgba(10, 10, 10, 0.62);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 13px;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  text-align: left;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(18px);
+  pointer-events: none;
+  animation: xmb-remark 4.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.xmb-remark.is-final {
+  animation-duration: 6s;
+}
+
+.xmb-remark::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  bottom: -5px;
+  width: 9px;
+  height: 9px;
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 10, 10, 0.72);
+  transform: rotate(45deg);
+}
+
+@keyframes xmb-remark {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  12% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  76% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .xmb-backdrop,
   .xmb-menu,
@@ -281,8 +547,15 @@ aside.is-leaving {
   .xmb-list,
   .xmb-item,
   .xmb-item .mark,
-  .xmb-item .subtext {
+  .xmb-item .copy,
+  .xmb-item .subtext,
+  .xmb-remark {
     transition: none;
+  }
+
+  .xmb-remark {
+    animation: none;
+    opacity: 1;
   }
 
   .xmb-menu,
@@ -292,8 +565,31 @@ aside.is-leaving {
 
   .xmb-item.is-selected .label,
   .xmb-pop,
-  .xmb-shape {
+  .xmb-shape,
+  .xmb-shape.is-ready,
+  .xmb-preview,
+  .animate-custom-enter,
+  .animate-custom-leave {
     animation: none;
+  }
+
+  .xmb-shape,
+  .xmb-shape.is-ready {
+    transform: none;
+  }
+
+  .xmb-world.is-paused,
+  .xmb-preview,
+  .xmb-preview.is-leaving {
+    transition: none;
+  }
+
+  .xmb-preview {
+    opacity: 1;
+  }
+
+  .xmb-preview.is-leaving {
+    opacity: 0;
   }
 
   .xmb-copy,

@@ -1,0 +1,192 @@
+"use client"
+
+import { useSyncExternalStore } from "react"
+import toast, { Toaster } from "react-hot-toast"
+
+export { Toaster }
+
+export type TrophyId =
+  | "aboutTrophy"
+  | "arrows"
+  | "silver"
+  | "themeTrophy"
+  | "slowTrophy"
+  | "gold"
+  | "konamiTrophy"
+  | "chessTrophy"
+  | "platinum"
+
+export type Trophy = {
+  id: TrophyId
+  rank: string
+  name: string
+  detail: string
+  emoji: string
+}
+
+export const trophies: Trophy[] = [
+  {
+    id: "aboutTrophy",
+    rank: "Bronze",
+    name: "Read about me",
+    detail: "Opened the introduction.",
+    emoji: "🥉",
+  },
+  {
+    id: "arrows",
+    rank: "Bronze",
+    name: "Used the arrows",
+    detail: "Moved through the menu with the arrow keys.",
+    emoji: "🥉",
+  },
+  {
+    id: "silver",
+    rank: "Silver",
+    name: "Found the trophies",
+    detail: "Opened the trophy list.",
+    emoji: "🥈",
+  },
+  {
+    id: "themeTrophy",
+    rank: "Silver",
+    name: "Changed the theme",
+    detail: "Picked a new set of colours.",
+    emoji: "🥈",
+  },
+  {
+    id: "slowTrophy",
+    rank: "Silver",
+    name: "Used retro mode",
+    detail: "Turned on retro mode.",
+    emoji: "🥈",
+  },
+  {
+    id: "gold",
+    rank: "Gold",
+    name: "Counted to 10",
+    detail: "The counter reached 10.",
+    emoji: "🥇",
+  },
+  {
+    id: "konamiTrophy",
+    rank: "Gold",
+    name: "Konami code",
+    detail: "Up, up, down, down, left, right, left, right, B, A.",
+    emoji: "🥇",
+  },
+  {
+    id: "chessTrophy",
+    rank: "Gold",
+    name: "Won at chess",
+    detail: "Checkmated the 1320-rated opponent.",
+    emoji: "🥇",
+  },
+  {
+    id: "platinum",
+    rank: "Platinum",
+    name: "All of them",
+    detail: "Every other trophy is unlocked.",
+    emoji: "🏆",
+  },
+]
+
+const storageKey = "xmb-trophies"
+const listeners = new Set<() => void>()
+let unlocked: TrophyId[] = []
+let loaded = false
+
+function ensureLoaded() {
+  if (loaded || typeof window === "undefined") return
+  loaded = true
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "[]") as unknown
+    if (!Array.isArray(saved)) return
+    const next: TrophyId[] = []
+    for (const id of saved) {
+      const mapped = id === "bronze" ? "aboutTrophy" : id
+      if (!trophies.some((trophy) => trophy.id === mapped)) continue
+      const trophyId = mapped as TrophyId
+      if (!next.includes(trophyId)) next.push(trophyId)
+    }
+    unlocked = next
+    if (next.length !== saved.length || next.some((id, index) => id !== saved[index])) {
+      window.localStorage.setItem(storageKey, JSON.stringify(next))
+    }
+  } catch {
+    unlocked = []
+  }
+}
+
+function persist() {
+  window.localStorage.setItem(storageKey, JSON.stringify(unlocked))
+  listeners.forEach((listener) => listener())
+}
+
+function showTrophy(trophy: Trophy) {
+  toast.custom(
+    (t) => (
+      <div
+        className={`${
+          t.visible ? "animate-custom-enter" : "animate-custom-leave"
+        } pointer-events-auto flex w-[min(320px,calc(100vw-32px))] items-center gap-3 border-l-2 bg-black px-4 py-3 shadow-2xl`}
+        style={{
+          borderColor: "var(--xmb-item, #dadada)",
+          color: "var(--xmb-text, #f5f8ff)",
+        }}
+      >
+        <span className="text-2xl leading-none">{trophy.emoji}</span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[10px] tracking-[0.16em] uppercase opacity-45">{trophy.rank}</span>
+          <span className="block truncate text-sm">{trophy.name}</span>
+        </span>
+      </div>
+    ),
+    { duration: 4000, position: "top-center" },
+  )
+}
+
+function grant(id: TrophyId) {
+  if (unlocked.includes(id)) return
+  unlocked = [...unlocked, id]
+  persist()
+  const trophy = trophies.find((entry) => entry.id === id)
+  if (trophy) showTrophy(trophy)
+}
+
+export function clearTrophies() {
+  ensureLoaded()
+  unlocked = []
+  window.localStorage.removeItem(storageKey)
+  listeners.forEach((listener) => listener())
+}
+
+export function unlockTrophy(id: Exclude<TrophyId, "platinum">) {
+  ensureLoaded()
+  if (!unlocked.includes(id)) grant(id)
+  const earned = trophies.every((trophy) => trophy.id === "platinum" || unlocked.includes(trophy.id))
+  if (earned && !unlocked.includes("platinum")) {
+    window.setTimeout(() => grant("platinum"), 450)
+  }
+}
+
+export function subscribeTrophies(listener: () => void) {
+  listeners.add(listener)
+  return () => {
+    listeners.delete(listener)
+  }
+}
+
+export function getTrophies() {
+  ensureLoaded()
+  return unlocked
+}
+
+const serverTrophies: TrophyId[] = []
+
+export function getServerTrophies(): TrophyId[] {
+  return serverTrophies
+}
+
+export function useTrophies() {
+  return useSyncExternalStore(subscribeTrophies, getTrophies, getServerTrophies)
+}

@@ -1,15 +1,52 @@
 "use client"
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
-import { columns, defaultItemColor, pathFor, type ItemPatch, type XmbItem } from "@/content/site"
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react"
+import { Toaster } from "@/components/trophies/trophies"
+import {
+  columns,
+  pathFor,
+  type ItemPatch,
+  type PreviewComponent,
+  type XmbItem,
+} from "@/content/site"
+import { getSettings, themeFrom, useSettings } from "@/content/settings"
 import { SpeakerIcon } from "@/components/xmb/icons"
 import { Clock } from "@/components/xmb/Clock"
 import { Column } from "@/components/xmb/Column"
+import GhostFibers from "@/components/xmb/GhostFibers"
 import { DetailPanel } from "@/components/xmb/DetailPanel"
+import { GuideBubble } from "@/components/xmb/GuideBubble"
+import { UiHiddenProvider } from "@/components/xmb/ui-hidden"
 import { getMuted, getServerMuted, setMuted, subscribeMuted } from "@/components/xmb/mute"
 import { playConfirm, playMove } from "@/components/xmb/sounds"
+import { unlockTrophy } from "@/components/trophies/trophies"
 
 const PITCH = 156
+const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"]
+
+function PreviewFrame({
+  preview,
+  close,
+  rootRef,
+}: {
+  preview: { Component: PreviewComponent; leaving: boolean }
+  close: () => void
+  rootRef: RefObject<HTMLDivElement | null>
+}) {
+  const Preview = preview.Component
+  return (
+    <div
+      ref={rootRef}
+      className={`xmb-preview ${preview.leaving ? "is-leaving" : ""}`}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Preview"
+      data-xmb-preview=""
+    >
+      <Preview close={close} />
+    </div>
+  )
+}
 
 function mergeItem(item: XmbItem, overrides: Record<string, ItemPatch>) {
   const patch = overrides[item.id]
@@ -45,6 +82,8 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
   const [panel, setPanel] = useState<{ item: XmbItem; leaving: boolean } | null>(null)
   const [entered, setEntered] = useState(false)
   const muted = useSyncExternalStore(subscribeMuted, getMuted, getServerMuted)
+  const settings = useSettings()
+  const theme = themeFrom(settings)
 
   const columnIndexRef = useRef(initialColumnIndex)
   const itemIndexRef = useRef(initialItemIndex)
@@ -53,6 +92,13 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
   const swallowed = useRef(false)
   const [overrides, setOverrides] = useState<Record<string, ItemPatch>>({})
   const overridesRef = useRef(overrides)
+  const [preview, setPreview] = useState<{ Component: PreviewComponent; leaving: boolean } | null>(null)
+  const uiHidden = Boolean(preview && !preview.leaving)
+  const depthRef = useRef(0.2)
+  const [depthOfField, setDepthOfField] = useState(0.2)
+  const previewRef = useRef<PreviewComponent | null>(null)
+  const previewRoot = useRef<HTMLDivElement>(null)
+  const konamiStep = useRef(0)
 
   if (memory.current === null) {
     memory.current = columns.map((_, index) =>
@@ -63,28 +109,68 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
   const column = columns[columnIndex]
   const sourceItem = column.items[itemIndex] ?? column.items[0]
   const item = mergeItem(sourceItem, overrides)
+  const backdrop = item.color ?? theme.background
   const anchor = wide ? "28vw" : "22vw"
+
+  if (panel && panel.item.id !== sourceItem.id && !panel.leaving) {
+    setPanel({ item: panel.item, leaving: true })
+  }
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => setEntered(true))
-    return () => window.cancelAnimationFrame(frame)
+    const canvas = document.createElement("canvas")
+    canvas.width = 8
+    canvas.height = 8
+    const gl = canvas.getContext("webgl2", { alpha: true }) ?? canvas.getContext("webgl", { alpha: true })
+    gl?.clear(gl.COLOR_BUFFER_BIT)
+    void import("@/components/xmb/PreviewShape")
+    return () => {
+      window.cancelAnimationFrame(frame)
+      gl?.getExtension("WEBGL_lose_context")?.loseContext()
+    }
   }, [])
+
+  useEffect(() => {
+    const to = uiHidden ? 1 : 0.2
+    const from = depthRef.current
+    if (from === to) return
+    const start = performance.now()
+    let frame = 0
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / 320)
+      const value = from + (to - from) * (1 - (1 - t) ** 2)
+      depthRef.current = value
+      setDepthOfField(value)
+      if (t < 1) frame = window.requestAnimationFrame(tick)
+    }
+    frame = window.requestAnimationFrame(tick)
+    return () => window.cancelAnimationFrame(frame)
+  }, [uiHidden])
 
   useEffect(() => {
     const next = mergeItem(sourceItem, overridesRef.current)
     const timer = window.setTimeout(() => {
       setPanel({ item: next, leaving: false })
-    }, 1000)
+    }, 150)
     return () => window.clearTimeout(timer)
   }, [sourceItem])
 
   useEffect(() => {
-    if (!panel?.leaving) return
+    if (!preview?.leaving) return
     const timer = window.setTimeout(() => {
-      setPanel((current) => (current?.leaving ? null : current))
-    }, 120)
+      previewRef.current = null
+      setPreview((current) => (current?.leaving ? null : current))
+    }, 180)
     return () => window.clearTimeout(timer)
-  }, [panel])
+  }, [preview])
+
+  useEffect(() => {
+    if (!preview || preview.leaving) return
+    const frame = window.requestAnimationFrame(() => {
+      previewRoot.current?.querySelector<HTMLElement>("[data-preview-close]")?.focus()
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [preview])
 
   useEffect(() => {
     const source = columns[columnIndex].items[itemIndex]
@@ -97,14 +183,9 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
     document.title = `${current.label} — Portfolio`
   }, [columnIndex, itemIndex, overrides])
 
-  const dismissPreview = useCallback(() => {
-    setPanel((current) => (current && !current.leaving ? { ...current, leaving: true } : current))
-  }, [])
-
   const focusColumn = useCallback((next: number) => {
     const current = columnIndexRef.current
     if (next === current || next < 0 || next >= columns.length || !memory.current) return
-    dismissPreview()
     memory.current[current] = itemIndexRef.current
     const restored = memory.current[next] ?? 0
     columnIndexRef.current = next
@@ -113,20 +194,19 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
     setColumnIndex(next)
     setItemIndex(restored)
     playMove(getMuted())
-  }, [dismissPreview])
+  }, [])
 
   const focusItem = useCallback((next: number) => {
     const items = columns[columnIndexRef.current].items
     if (next < 0 || next >= items.length || next === itemIndexRef.current || !memory.current) {
       return
     }
-    dismissPreview()
     itemIndexRef.current = next
     memory.current[columnIndexRef.current] = next
     setPositions(memory.current.slice())
     setItemIndex(next)
     playMove(getMuted())
-  }, [dismissPreview])
+  }, [])
 
   const updateItem = useCallback((id: string, patch: ItemPatch) => {
     const next = {
@@ -137,6 +217,15 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
     setOverrides(next)
   }, [])
 
+  const present = useCallback((component: PreviewComponent) => {
+    previewRef.current = component
+    setPreview({ Component: component, leaving: false })
+  }, [])
+
+  const closePreview = useCallback(() => {
+    setPreview((current) => (current && !current.leaving ? { ...current, leaving: true } : current))
+  }, [])
+
   const activate = useCallback((index = itemIndexRef.current) => {
     const source = columns[columnIndexRef.current]?.items[index]
     if (!source?.activate) return
@@ -144,8 +233,9 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
     current.activate?.({
       item: current,
       update: (patch) => updateItem(source.id, patch),
+      present,
     })
-  }, [updateItem])
+  }, [present, updateItem])
 
   const toggleMute = useCallback(() => {
     const next = !getMuted()
@@ -154,23 +244,47 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
   }, [])
 
   useEffect(() => {
+    const saved = getSettings()
+    if (saved.themeChanged) unlockTrophy("themeTrophy")
+    if (saved.slowChanged) unlockTrophy("slowTrophy")
+  }, [])
+
+  useEffect(() => {
     function onKey(event: KeyboardEvent) {
       const target = event.target instanceof Element ? event.target : null
+      if (!target?.closest("input, textarea") && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        const key = event.key.length === 1 ? event.key.toLowerCase() : event.key
+        const step = konamiStep.current
+        const next = key === KONAMI[step] ? step + 1 : key === KONAMI[0] ? 1 : 0
+        konamiStep.current = next === KONAMI.length ? 0 : next
+        if (next === KONAMI.length) unlockTrophy("konamiTrophy")
+      }
+      if (previewRef.current) {
+        if (event.key === "Escape") {
+          event.preventDefault()
+          closePreview()
+        }
+        return
+      }
       if (target?.closest("input, textarea")) return
       if (event.metaKey || event.ctrlKey || event.altKey) return
       const onControl = Boolean(target?.closest("a, header button"))
 
       if (event.key === "ArrowLeft") {
         event.preventDefault()
+        unlockTrophy("arrows")
         focusColumn(columnIndexRef.current - 1)
       } else if (event.key === "ArrowRight") {
         event.preventDefault()
+        unlockTrophy("arrows")
         focusColumn(columnIndexRef.current + 1)
       } else if (event.key === "ArrowUp") {
         event.preventDefault()
+        unlockTrophy("arrows")
         focusItem(itemIndexRef.current - 1)
       } else if (event.key === "ArrowDown") {
         event.preventDefault()
+        unlockTrophy("arrows")
         focusItem(itemIndexRef.current + 1)
       } else if (event.key === "Enter" && !onControl) {
         event.preventDefault()
@@ -182,15 +296,18 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
 
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
-  }, [activate, focusColumn, focusItem, toggleMute])
+  }, [activate, closePreview, focusColumn, focusItem, toggleMute])
 
   useEffect(() => {
     const wheel = { x: 0, y: 0, lock: 0 }
 
     function onWheel(event: WheelEvent) {
+      if (previewRef.current) return
       if (event.ctrlKey || event.metaKey) return
       const target = event.target instanceof Element ? event.target : null
       if (target?.closest("input, textarea")) return
+      const scroller = target?.closest(".xmb-panel-body")
+      if (scroller instanceof HTMLElement && scroller.scrollHeight > scroller.clientHeight + 1) return
       event.preventDefault()
 
       const now = performance.now()
@@ -218,12 +335,15 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
 
   return (
     <div
-      className="relative h-dvh overflow-hidden text-white select-none"
+      className="relative h-dvh overflow-hidden select-none"
+      style={{ ["--xmb-item" as string]: theme.item, ["--xmb-text" as string]: theme.text }}
       onTouchStart={(event) => {
+        if (previewRef.current) return
         const point = event.changedTouches[0]
         touch.current = { x: point.clientX, y: point.clientY }
       }}
       onTouchEnd={(event) => {
+        if (previewRef.current) return
         if (!touch.current) return
         const point = event.changedTouches[0]
         const dx = point.clientX - touch.current.x
@@ -244,7 +364,34 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
         event.stopPropagation()
       }}
     >
-      <div className="xmb-backdrop absolute inset-0" style={{ backgroundColor: item.color ?? defaultItemColor }} />
+      <UiHiddenProvider hidden={uiHidden}>
+      <div
+        className={`xmb-world ${preview ? "is-paused" : ""} ${uiHidden ? "is-clear" : ""}`}
+        inert={preview ? true : undefined}
+      >
+      <div className="xmb-backdrop absolute inset-0" style={{ backgroundColor: backdrop }} />
+      {settings.background ? (
+        <div className="xmb-fibers">
+          <GhostFibers
+            glowColor={backdrop}
+            secondaryColor={backdrop}
+            lineColor={backdrop}
+            layers={2}
+            twist={1.2}
+            threads={100}
+            fiberStyle="dashes"
+            depthOfField={depthOfField}
+            focusDepth={1}
+            sparkle={1}
+            brightness={2.6}
+            vignette={0}
+            glow={0}
+            hoverEffect="none"
+            intro={true}
+            mouseInteraction={false}
+          />
+        </div>
+      ) : null}
 
       <header className="absolute top-6 right-7 z-30 flex items-start gap-4">
         <button
@@ -252,12 +399,14 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
           aria-pressed={muted}
           aria-label={muted ? "Unmute interface sounds" : "Mute interface sounds"}
           onClick={toggleMute}
-          className="mt-1 cursor-pointer text-white/80"
+          className="xmb-text-dim mt-1 cursor-pointer"
         >
           <SpeakerIcon muted={muted} />
         </button>
         <Clock />
       </header>
+
+      <GuideBubble />
 
       <p className="sr-only" aria-live="polite">
         {column.label}, {item.label}
@@ -277,7 +426,10 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
               active={index === columnIndex}
               itemIndex={positions[index] ?? 0}
               pitch={PITCH}
+              hasPrevious={index > 0}
+              hasNext={index < columns.length - 1}
               onFocusColumn={() => focusColumn(index)}
+              onStepColumn={(direction) => focusColumn(index + direction)}
               onFocusItem={focusItem}
               onActivate={activate}
             />
@@ -288,6 +440,18 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
       {panel ? (
         <DetailPanel item={panel.item} layout={wide ? "side" : "dock"} leaving={panel.leaving} />
       ) : null}
+      </div>
+      </UiHiddenProvider>
+
+      {preview ? (
+        <PreviewFrame
+          rootRef={previewRoot}
+          preview={preview}
+          close={closePreview}
+        />
+      ) : null}
+
+      <Toaster position="bottom-right" containerStyle={{ zIndex: 100000 }} gutter={12} />
     </div>
   )
 }

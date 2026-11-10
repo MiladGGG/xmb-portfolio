@@ -17,7 +17,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="h-dvh overflow-hidden font-sans">{children}</body>
+      <body className="h-dvh overflow-hidden font-sans" suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }

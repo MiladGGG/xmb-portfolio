@@ -25,8 +25,8 @@ export function Clock() {
 
   return (
     <p className="min-w-28 text-right leading-tight" aria-label={now ? `${date} ${time}` : "Clock"}>
-      <span className="block text-[22px] font-light tracking-wide text-white">{time}</span>
-      <span className="block text-[11px] font-light tracking-[0.14em] text-white/55 uppercase">
+      <span className="xmb-text block text-[22px] font-light tracking-wide">{time}</span>
+      <span className="xmb-text-faint block text-[11px] font-light tracking-[0.14em] uppercase">
         {date}
       </span>
     </p>

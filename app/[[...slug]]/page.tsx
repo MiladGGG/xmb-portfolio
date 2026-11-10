@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: CatchAllProps): Promise<Metad
   if (!location) return { title: { absolute: "Portfolio" } };
   return {
     title: location.item.label,
-    description: location.item.summary ?? location.column.label,
+    description: location.item.description ?? location.column.label,
   };
 }
 

@@ -1,42 +1,62 @@
-import { openLink, setColor } from "@/content/actions"
-import { bounceCube, lookCube, orbitCube, spinCube } from "@/content/models"
+import { AboutPreview } from "@/components/preview/about/AboutPreview"
+import { CounterPreview } from "@/components/preview/about/CounterPreview"
+import { GithubPreview } from "@/components/preview/contact/GithubPreview"
+import { LinkedinPreview } from "@/components/preview/contact/LinkedinPreview"
+import { ChessPreview } from "@/components/preview/fun/ChessPreview"
+import { TrophiesPreview } from "@/components/preview/fun/TrophiesPreview"
+import { FieldnotePreview } from "@/components/preview/projects/FieldnotePreview"
+import { HarborPreview } from "@/components/preview/projects/HarborPreview"
+import { KitePreview } from "@/components/preview/projects/KitePreview"
+import { LumenPreview } from "@/components/preview/projects/LumenPreview"
+import { NorthwindPreview } from "@/components/preview/projects/NorthwindPreview"
+import { PaperweightPreview } from "@/components/preview/projects/PaperweightPreview"
+import { CreditsPreview } from "@/components/preview/system/CreditsPreview"
+import { SettingsPreview } from "@/components/preview/system/SettingsPreview"
+import { copyText, openPreview, setColor } from "@/content/actions"
+import { sampleButtons } from "@/content/sample-buttons"
+import { bounceCube, breatheCube, driftCube, moaiHead, orbitCube, retroMonitor, spinCube, swayCube, trophyCup, boxingGloves, emblem, email, camonote, neuralNetwork, chessPiece} from "@/content/models"
 import type { XmbItem } from "@/content/site"
-
+ 
 export const aboutItems: XmbItem[] = [
   {
     id: "intro",
     label: "Cornelius",
     year: "Portfolio",
-    summary:
+    summary: "Designer",
+    description:
       "Designer and engineer making quiet, precise interfaces. Replace this with a short introduction in your own voice.",
+    summaryExtra: sampleButtons,
     tags: ["Interface", "Engineering"],
     image: "/placeholders/about.svg",
     color: "#10182e",
-    model: orbitCube,
-    activate: setColor("#FFFFFF"),
+    model: retroMonitor,
+    activate: openPreview(AboutPreview),
   },
   {
     id: "practice",
     label: "Practice",
-    summary:
+    description:
       "Product design, front-end engineering, and the narrow space where a control should feel inevitable.",
     tags: ["Design", "TypeScript", "WebGL"],
+    model: moaiHead,
+    activate: openPreview(CounterPreview),
   },
   {
     id: "now",
     label: "Now",
     year: "2026",
-    summary: "Open for selected work. This line is placeholder copy until you describe what you are doing.",
+    description: "Open for selected work. This line is placeholder copy until you describe what you are doing.",
     tags: ["Available"],
     color: "#0c241c",
-    model: spinCube,
+    model: emblem,
   },
   {
     id: "place",
     label: "Based remotely",
-    summary: "Working across time zones. Swap this for the city you want on the menu.",
+    description: "Working across time zones. Swap this for the city you want on the menu.",
     tags: ["Remote"],
     color: "#1c140c",
+    activate: setColor("#440000"),
   },
 ]
 
@@ -44,98 +64,83 @@ export const projectItems: XmbItem[] = [
   {
     id: "northwind",
     label: "Northwind",
-    year: "2025",
-    summary: "A field guide for a family of weather instruments. Readings, histories, and a calm setup flow.",
+    description: "A field guide for a family of weather instruments. Readings, histories, and a calm setup flow.",
     tags: ["Product", "Next.js"],
     image: "/placeholders/northwind.svg",
-    href: "https://example.com/northwind",
+    activate: openPreview(NorthwindPreview),
     color: "#0e2438",
-    model: lookCube,
+    model: camonote,
   },
   {
     id: "lumen",
     label: "Lumen",
-    year: "2025",
-    summary:
+    description:
       "Gallery lighting for a small museum. Scenes crossfade, and the wall labels stay in time with the room.",
     tags: ["Install", "Controls"],
     image: "/placeholders/lumen.svg",
-    href: "https://example.com/lumen",
+    activate: openPreview(LumenPreview),
     color: "#241808",
-    model: bounceCube,
+    model: neuralNetwork,
   },
   {
     id: "harbor",
     label: "Harbor",
-    year: "2024",
-    summary: "A scheduling board for an independent ferry. Departures, crew, and weather on one quiet surface.",
+    summary: "Ferry board",
+    description: "A scheduling board for an independent ferry. Departures, crew, and weather on one quiet surface.",
     tags: ["Operations", "Maps"],
     image: "/placeholders/harbor.svg",
-    href: "https://example.com/harbor",
+    activate: openPreview(HarborPreview),
     color: "#082028",
+    model: swayCube,
   },
   {
     id: "paperweight",
     label: "Paperweight",
-    year: "2024",
-    summary: "A reading archive with margin notes. Long texts, short marks, and a library that stays out of the way.",
+    description: "A reading archive with margin notes. Long texts, short marks, and a library that stays out of the way.",
     tags: ["Editorial", "Archive"],
     image: "/placeholders/paperweight.svg",
-    href: "https://example.com/paperweight",
+    activate: openPreview(PaperweightPreview),
+    model: driftCube,
   },
   {
     id: "kite",
     label: "Kite",
-    year: "2023",
-    summary: "A map of weekend flight paths. Wind, launch sites, and the log of an afternoon in the air.",
+    description: "A map of weekend flight paths. Wind, launch sites, and the log of an afternoon in the air.",
     tags: ["Map", "Mobile"],
     image: "/placeholders/kite.svg",
-    href: "https://example.com/kite",
+    activate: openPreview(KitePreview),
     color: "#1a1024",
     model: spinCube,
   },
   {
     id: "fieldnote",
     label: "Fieldnote",
-    year: "2023",
-    summary: "Offline notes for site visits. Photos, voice, and a timeline that still works when the signal drops.",
+    description: "Offline notes for site visits. Photos, voice, and a timeline that still works when the signal drops.",
     tags: ["Offline", "Notes"],
     image: "/placeholders/fieldnote.svg",
-    href: "https://example.com/fieldnote",
+    activate: openPreview(FieldnotePreview),
     color: "#141c0c",
+    model: breatheCube,
   },
 ]
 
-export const experienceItems: XmbItem[] = [
+export const funItems: XmbItem[] = [
   {
-    id: "studio-north",
-    label: "Studio North",
-    year: "2024 — 2026",
-    summary:
-      "Product designer. Led the interface for a tools company, from the first sketch through the shipped console.",
-    tags: ["Design", "Leadership"],
-    image: "/placeholders/studio.svg",
-    color: "#241018",
-    model: lookCube,
+    id: "chess",
+    label: "Beat me at chess",
+    summary: "Play White",
+    description: "Play White against an opponent rated 1320.",
+    tags: ["Chess"],
+    color: "#331500",
+    model: chessPiece,
+    activate: openPreview(ChessPreview),
   },
   {
-    id: "relay",
-    label: "Relay",
-    year: "2022 — 2024",
-    summary:
-      "Frontend engineer. Built the customer console, the settings cross, and the parts of the product people touch daily.",
-    tags: ["TypeScript", "React"],
-    image: "/placeholders/relay.svg",
-    color: "#121820",
-    model: bounceCube,
-  },
-  {
-    id: "independent",
-    label: "Independent",
-    year: "2019 — 2022",
-    summary:
-      "Selected collaborations with studios and small teams. Identity, product, and the occasional difficult interaction.",
-    tags: ["Freelance"],
+    id: "trophies",
+    label: "Trophies",
+    description: "Bronze, silver, gold, and the one that waits for the rest.",
+    model: trophyCup,
+    activate: openPreview(TrophiesPreview),
   },
 ]
 
@@ -143,26 +148,42 @@ export const contactItems: XmbItem[] = [
   {
     id: "email",
     label: "Email",
-    summary: "hello@example.com. Replace this address before you publish.",
-    tags: ["hello@example.com"],
-    href: "mailto:hello@example.com",
+    description: "hello@cornelius.dev. Replace this address before you publish.",
+    tags: ["hello@cornelius.dev"],
+    activate: copyText("hello@cornelius.dev"),
+    model: email,
     color: "#181428",
   },
   {
     id: "github",
     label: "GitHub",
-    summary: "Code, experiments, and notes. Point this at your profile.",
+    summary: "Code",
+    description: "Code, experiments, and notes. Point this at your profile.",
     tags: ["github.com/example"],
-    href: "https://github.com",
-    model: orbitCube,
-    activate: openLink("https://github.com"),
+    model: boxingGloves,
+    activate: openPreview(GithubPreview),
   },
   {
     id: "linkedin",
     label: "LinkedIn",
-    summary: "A shorter version of the work, for people who look there first.",
+    description: "A shorter version of the work, for people who look there first.",
     tags: ["in/example"],
-    href: "https://www.linkedin.com",
+    activate: openPreview(LinkedinPreview),
     color: "#0c1c18",
+  },
+]
+
+export const systemItems: XmbItem[] = [
+  {
+    id: "settings",
+    label: "Settings",
+    description: "Themes for the background, the column items, and the text. Retro mode quiets the background.",
+    activate: openPreview(SettingsPreview),
+  },
+  {
+    id: "credits",
+    label: "Credits",
+    description: "The models and other work used on this site.",
+    activate: openPreview(CreditsPreview),
   },
 ]

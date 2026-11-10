@@ -27,28 +27,48 @@ function Meta({ item }: { item: XmbItem }) {
   return (
     <>
       {item.year ? (
-        <p className="text-[11px] tracking-[0.18em] text-white/50 uppercase">{item.year}</p>
+        <p className="xmb-text-faint text-[11px] tracking-[0.18em] uppercase">{item.year}</p>
       ) : null}
-      <h2 className="mt-1 text-[28px] font-light leading-none text-white">{item.label}</h2>
-      {item.summary ? (
-        <p className="mt-3 text-sm leading-relaxed font-light text-white/75">{item.summary}</p>
+      <h2 className="xmb-text mt-1 text-[28px] font-light leading-none">{item.label}</h2>
+      {item.description ? (
+        <p className="xmb-text-dim mt-3 text-sm leading-relaxed font-light">{item.description}</p>
       ) : null}
+      {item.summaryExtra}
       {item.tags && item.tags.length > 0 ? (
-        <p className="mt-4 text-[11px] tracking-[0.16em] text-white/45 uppercase">
+        <p className="xmb-text-faint mt-4 text-[11px] tracking-[0.16em] uppercase">
           {item.tags.join("   ")}
         </p>
       ) : null}
-      {item.href ? (
-        <a
-          href={item.href}
-          target={item.href.startsWith("http") ? "_blank" : undefined}
-          rel={item.href.startsWith("http") ? "noreferrer" : undefined}
-          className="mt-5 inline-flex text-sm text-white/85 underline decoration-white/30 underline-offset-4"
-        >
-          {item.href.startsWith("mailto:") ? "Write" : "Open"}
-        </a>
-      ) : null}
     </>
+  )
+}
+
+function ModelSlot({
+  item,
+  leaving,
+  className,
+}: {
+  item: XmbItem
+  leaving: boolean
+  className: string
+}) {
+  const [readyId, setReadyId] = useState<string | null>(null)
+  const [held, setHeld] = useState(Boolean(item.model))
+  const visible = Boolean(item.model)
+  const ready = visible && readyId === item.id
+
+  useEffect(() => {
+    if (item.model) setHeld(true)
+  }, [item.model])
+
+  if (!held) return null
+
+  const shapeClass = `xmb-shape ${ready ? "is-ready" : ""} ${leaving && visible ? "is-leaving" : ""}`
+
+  return (
+    <div className={visible ? `${shapeClass} ${className}` : `xmb-shape-hold ${className}`}>
+      <PreviewShape model={visible ? item.model : undefined} onReady={() => setReadyId(item.id)} />
+    </div>
   )
 }
 
@@ -61,20 +81,14 @@ export function DetailPanel({ item, layout, leaving }: DetailPanelProps) {
   }, [])
 
   const copyClass = `xmb-copy ${leaving ? "is-leaving" : shown ? "is-in" : ""}`
-  const shapeClass = `xmb-shape ${leaving ? "is-leaving" : ""}`
 
   if (layout === "dock") {
     return (
       <aside
-        key={item.id}
         className={`${leaving ? "is-leaving" : ""} absolute inset-x-0 bottom-0 z-20 border-t border-white/10 bg-black/80 px-5 py-4 backdrop-blur-md`}
       >
         <div className="flex items-center gap-4">
-          {item.model ? (
-            <div className={`${shapeClass} h-28 w-28 shrink-0`}>
-              <PreviewShape model={item.model} />
-            </div>
-          ) : null}
+          <ModelSlot item={item} leaving={leaving} className="h-28 w-28 shrink-0" />
           <div className={`${copyClass} flex min-w-0 items-center gap-4`}>
             {item.image ? (
               <div className="h-16 w-24 shrink-0 overflow-hidden">
@@ -83,11 +97,11 @@ export function DetailPanel({ item, layout, leaving }: DetailPanelProps) {
             ) : null}
             <div className="min-w-0">
               {item.year ? (
-                <p className="text-[10px] tracking-[0.16em] text-white/50 uppercase">{item.year}</p>
+                <p className="xmb-text-faint text-[10px] tracking-[0.16em] uppercase">{item.year}</p>
               ) : null}
-              <h2 className="truncate text-lg font-light text-white">{item.label}</h2>
-              {item.summary ? (
-                <p className="line-clamp-2 text-sm font-light text-white/70">{item.summary}</p>
+              <h2 className="xmb-text truncate text-lg font-light">{item.label}</h2>
+              {item.description ? (
+                <p className="xmb-text-dim line-clamp-2 text-sm font-light">{item.description}</p>
               ) : null}
             </div>
           </div>
@@ -98,15 +112,10 @@ export function DetailPanel({ item, layout, leaving }: DetailPanelProps) {
 
   return (
     <aside
-      key={item.id}
-      className={`${leaving ? "is-leaving" : ""} absolute top-[22vh] right-[4vw] z-20 w-[min(420px,36vw)]`}
+      className={`${leaving ? "is-leaving" : ""} absolute right-[4vw] z-20 w-[min(420px,36vw)] ${item.model ? "top-32" : "top-[22vh]"}`}
     >
-      {item.model ? (
-        <div className={`${shapeClass} mb-4 h-52 w-full`}>
-          <PreviewShape model={item.model} />
-        </div>
-      ) : null}
-      <div className={copyClass}>
+      <ModelSlot item={item} leaving={leaving} className="mb-4 h-64 w-full" />
+      <div className={`${copyClass} xmb-panel-body ${item.model ? "has-model" : ""}`}>
         {item.image ? (
           <div className="mb-5 aspect-[16/10] w-full overflow-hidden">
             <ItemImage item={item} />
