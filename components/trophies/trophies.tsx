@@ -91,7 +91,10 @@ export const trophies: Trophy[] = [
 ]
 
 const storageKey = "xmb-trophies"
+const reportedKey = "xmb-trophy-reported"
 const listeners = new Set<() => void>()
+const pendingReports = new Map<TrophyId, Promise<void>>()
+const reportListeners = new Set<() => void>()
 let unlocked: TrophyId[] = []
 let loaded = false
 
@@ -152,12 +155,74 @@ function showTrophy(trophy: Trophy) {
   )
 }
 
+function readReported(): TrophyId[] {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(reportedKey) ?? "[]") as unknown
+    if (!Array.isArray(saved)) return []
+    return saved.filter((id): id is TrophyId => trophies.some((trophy) => trophy.id === id))
+  } catch {
+    return []
+  }
+}
+
+function rememberReported(ids: TrophyId[]) {
+  const next = readReported()
+  for (const id of ids) if (!next.includes(id)) next.push(id)
+  window.localStorage.setItem(reportedKey, JSON.stringify(next))
+}
+
+function sendTrophyCounts(ids: TrophyId[]) {
+  return fetch("/api/trophies", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ids }),
+    cache: "no-store",
+  }).then((response) => {
+    if (!response.ok) return
+    rememberReported(ids)
+    reportListeners.forEach((listener) => listener())
+  })
+}
+
+export function subscribeTrophyReports(listener: () => void) {
+  reportListeners.add(listener)
+  return () => {
+    reportListeners.delete(listener)
+  }
+}
+
+export function reportUnlockedTrophies(ids?: TrophyId[]) {
+  ensureLoaded()
+  const reported = new Set(readReported())
+  const source = ids ?? unlocked
+  const waiting: Promise<void>[] = []
+  const fresh: TrophyId[] = []
+  for (const id of source) {
+    if (!unlocked.includes(id) || reported.has(id)) continue
+    const pending = pendingReports.get(id)
+    if (pending) {
+      waiting.push(pending)
+      continue
+    }
+    fresh.push(id)
+  }
+  if (fresh.length > 0) {
+    const task = sendTrophyCounts(fresh).finally(() => {
+      for (const id of fresh) pendingReports.delete(id)
+    })
+    for (const id of fresh) pendingReports.set(id, task)
+    waiting.push(task)
+  }
+  return Promise.all(waiting).then(() => {})
+}
+
 function grant(id: TrophyId) {
   if (unlocked.includes(id)) return
   unlocked = [...unlocked, id]
   persist()
   const trophy = trophies.find((entry) => entry.id === id)
   if (trophy) showTrophy(trophy)
+  void reportUnlockedTrophies([id])
 }
 
 export function clearTrophies() {

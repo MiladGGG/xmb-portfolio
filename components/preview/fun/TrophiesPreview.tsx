@@ -3,15 +3,43 @@
 import { useEffect, useState } from "react"
 import type { PreviewProps } from "@/content/site"
 import { ClearPreview } from "@/components/preview/ClearPreview"
-import { clearTrophies, trophies, unlockTrophy, useTrophies } from "@/components/trophies/trophies"
+import {
+  clearTrophies,
+  reportUnlockedTrophies,
+  subscribeTrophyReports,
+  trophies,
+  unlockTrophy,
+  useTrophies,
+  type TrophyId,
+} from "@/components/trophies/trophies"
 import { resetSettings } from "@/content/settings"
 
 export function TrophiesPreview({ close }: PreviewProps) {
   const unlocked = useTrophies()
   const [confirming, setConfirming] = useState(false)
+  const [counts, setCounts] = useState<Partial<Record<TrophyId, number | null>>>({})
 
   useEffect(() => {
+    let cancelled = false
+    const load = () => {
+      void fetch("/api/trophies", { cache: "no-store" })
+        .then((response) => (response.ok ? response.json() : null))
+        .then((data: { counts?: Partial<Record<TrophyId, number | null>> } | null) => {
+          if (!cancelled && data?.counts) setCounts(data.counts)
+        })
+        .catch(() => {})
+    }
+    const unsubscribe = subscribeTrophyReports(() => {
+      if (!cancelled) load()
+    })
     unlockTrophy("foundTrophy")
+    void reportUnlockedTrophies().finally(() => {
+      if (!cancelled) load()
+    })
+    return () => {
+      cancelled = true
+      unsubscribe()
+    }
   }, [])
 
   const ranks = ["Bronze", "Silver", "Gold", "Platinum"]
@@ -34,6 +62,9 @@ export function TrophiesPreview({ close }: PreviewProps) {
                       <span className="text-2xl leading-none">{trophy.emoji}</span>
                       <span className="mt-2 block text-base">{trophy.name}</span>
                       <span className="mt-1 block text-sm text-white/55">{earned ? trophy.detail : "Locked"}</span>
+                      <span className="mt-1 block text-xs tabular-nums text-white/45">
+                        {counts[trophy.id] == null ? "-" : `${counts[trophy.id]} users have earned this trophy`}
+                      </span>
                     </li>
                   )
                 })}
@@ -60,7 +91,7 @@ export function TrophiesPreview({ close }: PreviewProps) {
               </button>
               <button
                 type="button"
-                className="xmb-button-quiet"
+                className="xmb-button is-quiet"
                 onClick={() => setConfirming(false)}
               >
                 Cancel
