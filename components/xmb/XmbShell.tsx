@@ -430,7 +430,7 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
         />
       ) : null}
 
-      <Toaster position="bottom-right" containerStyle={{ zIndex: 100000 }} gutter={12} />
+      <Toaster position="top-center" containerStyle={{ zIndex: 100000 }} gutter={12} />
     </div>
   )
 }
