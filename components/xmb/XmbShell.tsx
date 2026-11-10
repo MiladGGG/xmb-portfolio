@@ -9,20 +9,19 @@ import {
   type PreviewComponent,
   type XmbItem,
 } from "@/content/site"
-import { getSettings, themeFrom, useSettings } from "@/content/settings"
+import { SiteBackground } from "@/content/background"
+import { keySequences, onArrowKey } from "@/content/input"
+import { grantStoredSettingTrophies, themeFrom, useSettings } from "@/content/settings"
 import { SpeakerIcon } from "@/components/xmb/icons"
 import { Clock } from "@/components/xmb/Clock"
 import { Column } from "@/components/xmb/Column"
-import GhostFibers from "@/components/xmb/GhostFibers"
 import { DetailPanel } from "@/components/xmb/DetailPanel"
 import { GuideBubble } from "@/components/xmb/GuideBubble"
 import { UiHiddenProvider } from "@/components/xmb/ui-hidden"
 import { getMuted, getServerMuted, setMuted, subscribeMuted } from "@/components/xmb/mute"
 import { playConfirm, playMove } from "@/components/xmb/sounds"
-import { unlockTrophy } from "@/components/trophies/trophies"
 
 const PITCH = 156
-const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"]
 
 function PreviewFrame({
   preview,
@@ -98,7 +97,7 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
   const [depthOfField, setDepthOfField] = useState(0.2)
   const previewRef = useRef<PreviewComponent | null>(null)
   const previewRoot = useRef<HTMLDivElement>(null)
-  const konamiStep = useRef(0)
+  const sequenceSteps = useRef<number[]>([])
 
   if (memory.current === null) {
     memory.current = columns.map((_, index) =>
@@ -244,9 +243,7 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
   }, [])
 
   useEffect(() => {
-    const saved = getSettings()
-    if (saved.themeChanged) unlockTrophy("themeTrophy")
-    if (saved.slowChanged) unlockTrophy("slowTrophy")
+    grantStoredSettingTrophies()
   }, [])
 
   useEffect(() => {
@@ -254,10 +251,13 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
       const target = event.target instanceof Element ? event.target : null
       if (!target?.closest("input, textarea") && !event.metaKey && !event.ctrlKey && !event.altKey) {
         const key = event.key.length === 1 ? event.key.toLowerCase() : event.key
-        const step = konamiStep.current
-        const next = key === KONAMI[step] ? step + 1 : key === KONAMI[0] ? 1 : 0
-        konamiStep.current = next === KONAMI.length ? 0 : next
-        if (next === KONAMI.length) unlockTrophy("konamiTrophy")
+        const steps = sequenceSteps.current
+        keySequences.forEach((sequence, index) => {
+          const step = steps[index] ?? 0
+          const next = key === sequence.keys[step] ? step + 1 : key === sequence.keys[0] ? 1 : 0
+          steps[index] = next === sequence.keys.length ? 0 : next
+          if (next === sequence.keys.length) sequence.onComplete()
+        })
       }
       if (previewRef.current) {
         if (event.key === "Escape") {
@@ -272,19 +272,19 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
 
       if (event.key === "ArrowLeft") {
         event.preventDefault()
-        unlockTrophy("arrows")
+        onArrowKey()
         focusColumn(columnIndexRef.current - 1)
       } else if (event.key === "ArrowRight") {
         event.preventDefault()
-        unlockTrophy("arrows")
+        onArrowKey()
         focusColumn(columnIndexRef.current + 1)
       } else if (event.key === "ArrowUp") {
         event.preventDefault()
-        unlockTrophy("arrows")
+        onArrowKey()
         focusItem(itemIndexRef.current - 1)
       } else if (event.key === "ArrowDown") {
         event.preventDefault()
-        unlockTrophy("arrows")
+        onArrowKey()
         focusItem(itemIndexRef.current + 1)
       } else if (event.key === "Enter" && !onControl) {
         event.preventDefault()
@@ -370,28 +370,7 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
         inert={preview ? true : undefined}
       >
       <div className="xmb-backdrop absolute inset-0" style={{ backgroundColor: backdrop }} />
-      {settings.background ? (
-        <div className="xmb-fibers">
-          <GhostFibers
-            glowColor={backdrop}
-            secondaryColor={backdrop}
-            lineColor={backdrop}
-            layers={2}
-            twist={1.2}
-            threads={100}
-            fiberStyle="dashes"
-            depthOfField={depthOfField}
-            focusDepth={1}
-            sparkle={1}
-            brightness={2.6}
-            vignette={0}
-            glow={0}
-            hoverEffect="none"
-            intro={true}
-            mouseInteraction={false}
-          />
-        </div>
-      ) : null}
+      {settings.background ? <SiteBackground color={backdrop} depthOfField={depthOfField} /> : null}
 
       <header className="absolute top-6 right-7 z-30 flex items-start gap-4">
         <button

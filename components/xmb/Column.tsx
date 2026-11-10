@@ -1,7 +1,7 @@
 "use client"
 
 import type { XmbColumn } from "@/content/site"
-import { columnIcons, ItemIcon } from "@/components/xmb/icons"
+import { ItemIcon } from "@/components/xmb/icons"
 
 const SLOT = 122
 
@@ -52,7 +52,7 @@ export function Column({
   onFocusItem,
   onActivate,
 }: ColumnProps) {
-  const Icon = columnIcons[column.id]
+  const Icon = column.icon
 
   return (
     <div className={`xmb-title ${active ? "active" : ""}`} style={{ width: pitch }}>

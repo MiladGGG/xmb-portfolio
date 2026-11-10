@@ -80,6 +80,12 @@ export function subscribeSettings(listener: () => void) {
   }
 }
 
+export function grantStoredSettingTrophies() {
+  ensureLoaded()
+  if (settings.themeChanged) unlockTrophy("themeTrophy")
+  if (settings.slowChanged) unlockTrophy("slowTrophy")
+}
+
 export function getSettings() {
   ensureLoaded()
   return settings

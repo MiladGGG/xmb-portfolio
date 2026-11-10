@@ -1,5 +1,6 @@
 import type { ComponentType, ReactNode } from "react"
 import type { ModelDef } from "@/content/models"
+import { AboutIcon, ContactIcon, FunIcon, ProjectsIcon, SystemIcon } from "@/content/icons"
 import { aboutItems, contactItems, funItems, projectItems, systemItems } from "@/content/items"
 
 export const defaultItemColor = "#000"
@@ -37,17 +38,18 @@ export type ItemActionContext = {
 }
 
 export type XmbColumn = {
-  id: "about" | "projects" | "fun" | "contact" | "system"
+  id: string
   label: string
+  icon: ComponentType
   items: XmbItem[]
 }
 
 export const columns: XmbColumn[] = [
-  { id: "about", label: "About", items: aboutItems },
-  { id: "projects", label: "Projects", items: projectItems },
-  { id: "contact", label: "Contact", items: contactItems },
-  { id: "fun", label: "Fun", items: funItems },
-  { id: "system", label: "System", items: systemItems },
+  { id: "about", label: "About", icon: AboutIcon, items: aboutItems },
+  { id: "projects", label: "Projects", icon: ProjectsIcon, items: projectItems },
+  { id: "contact", label: "Contact", icon: ContactIcon, items: contactItems },
+  { id: "fun", label: "Fun", icon: FunIcon, items: funItems },
+  { id: "system", label: "System", icon: SystemIcon, items: systemItems },
 ]
 
 export type XmbLocation = {

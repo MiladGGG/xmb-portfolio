@@ -1,7 +1,8 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { getTrophies, useTrophies } from "@/components/trophies/trophies"
+import { guideDismissLabel, guideIsFinished, guideLines } from "@/content/guide"
+import { useTrophies } from "@/components/trophies/trophies"
 
 export function GuideBubble() {
   const trophies = useTrophies()
@@ -9,11 +10,11 @@ export function GuideBubble() {
   const [leaving, setLeaving] = useState(false)
 
   useEffect(() => {
-    if (!getTrophies().includes("arrows")) setVisible(true)
+    if (!guideIsFinished()) setVisible(true)
   }, [])
 
   useEffect(() => {
-    if (visible && trophies.includes("arrows")) setLeaving(true)
+    if (visible && guideIsFinished()) setLeaving(true)
   }, [trophies, visible])
 
   if (!visible) return null
@@ -26,11 +27,11 @@ export function GuideBubble() {
       }}
     >
       <p>
-        <span>← → column</span>
-        <span>↑ ↓ item</span>
-        <span>Enter open</span>
+        {guideLines.map((line) => (
+          <span key={line}>{line}</span>
+        ))}
       </p>
-      <button type="button" aria-label="Dismiss navigation guide" onClick={() => setLeaving(true)}>
+      <button type="button" aria-label={guideDismissLabel} onClick={() => setLeaving(true)}>
         ×
       </button>
     </div>
