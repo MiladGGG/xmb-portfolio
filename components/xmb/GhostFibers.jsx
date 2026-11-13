@@ -701,6 +701,7 @@ const GhostFibers = ({
     };
     let raf = 0;
     let last = 0;
+    let sizedDpr;
     let visible = true;
     let alive = true;
 
@@ -787,6 +788,7 @@ const GhostFibers = ({
       state.width = width;
       state.height = height;
       state.fit = clamp(width / height / 1.5, 0.6, 1);
+      sizedDpr = s.dpr;
       render();
     };
 
@@ -1074,6 +1076,7 @@ const GhostFibers = ({
 
     wakeRef.current = () => {
       const s = settingsRef.current;
+      if (s.dpr !== sizedDpr) resize();
       if (s.introHold && s.intro) {
         state.intro = 0;
         return;

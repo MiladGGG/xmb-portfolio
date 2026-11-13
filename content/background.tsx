@@ -1,6 +1,7 @@
 "use client"
 
 import GhostFibers from "@/components/xmb/GhostFibers"
+import { useSettings } from "@/content/settings"
 
 type SiteBackgroundProps = {
   color: string
@@ -10,10 +11,12 @@ type SiteBackgroundProps = {
 }
 
 export function SiteBackground({ color, depthOfField, introHold = false, onReady }: SiteBackgroundProps) {
+  const { slow } = useSettings()
+
   return (
     <div className="xmb-fibers">
       <GhostFibers
-        dpr={1}
+        dpr={slow ? 0.5 : 1}
         glowColor={color}
         secondaryColor={color}
         lineColor={color}
@@ -21,6 +24,7 @@ export function SiteBackground({ color, depthOfField, introHold = false, onReady
         twist={1.2}
         threads={48}
         density={0.65}
+        rotation={5}
         fiberStyle="dashes"
         depthOfField={depthOfField}
         focusDepth={1}

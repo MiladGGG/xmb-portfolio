@@ -4,6 +4,15 @@ import type { ModelDef } from "@/content/models"
 /** Flip this off to open the site immediately, with no loading screen. */
 export const loadingScreen = true
 
+/** The loading screen uses the same kicker and heading as the first item's clear preview. */
+export function loadingCopy() {
+  const item = columns[0]?.items[0]
+  return {
+    kicker: item?.year ?? "Loading",
+    heading: item?.label ?? "Loading",
+  }
+}
+
 /**
  * Draw every model in the preview canvas while the loading screen is up.
  * Ignored when `loadingScreen` is false.

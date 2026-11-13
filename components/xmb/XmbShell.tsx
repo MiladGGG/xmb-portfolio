@@ -10,7 +10,7 @@ import {
   type XmbItem,
 } from "@/content/site"
 import { SiteBackground } from "@/content/background"
-import { loadingScreen, openingImages, preloadModels } from "@/content/loading"
+import { loadingCopy, loadingScreen, openingImages, openingModelDefs, preloadModels } from "@/content/loading"
 import { keySequences, onArrowKey } from "@/content/input"
 import { grantStoredSettingTrophies, themeFrom, useSettings } from "@/content/settings"
 import { SpeakerIcon } from "@/components/xmb/icons"
@@ -84,9 +84,15 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
   const [uiReady, setUiReady] = useState(!loadingScreen)
   const [backgroundReady, setBackgroundReady] = useState(!loadingScreen)
   const [modelsReady, setModelsReady] = useState(!loadingScreen)
+  const [previewReady, setPreviewReady] = useState(!loadingScreen)
+  const [imagesDone, setImagesDone] = useState(0)
+  const [modelsDrawn, setModelsDrawn] = useState(0)
+  const [loadingLeave, setLoadingLeave] = useState(false)
+  const [loadingGone, setLoadingGone] = useState(!loadingScreen)
   const muted = useSyncExternalStore(subscribeMuted, getMuted, getServerMuted)
   const settings = useSettings()
   const theme = themeFrom(settings)
+  const [settledColor, setSettledColor] = useState(false)
 
   const columnIndexRef = useRef(initialColumnIndex)
   const itemIndexRef = useRef(initialItemIndex)
@@ -103,6 +109,7 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
   const previewRoot = useRef<HTMLDivElement>(null)
   const sequenceSteps = useRef<number[]>([])
   const markModelsReady = useCallback(() => setModelsReady(true), [])
+  const markWarmStep = useCallback((done: number) => setModelsDrawn(done), [])
   const warmModels = loadingScreen && preloadModels && !modelsReady
   const open = uiReady && backgroundReady && modelsReady
   const openRef = useRef(open)
@@ -118,7 +125,19 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
   const sourceItem = column.items[itemIndex] ?? column.items[0]
   const item = mergeItem(sourceItem, overrides)
   const backdrop = item.color ?? theme.background
+  const plate = settledColor ? backdrop : "#000"
   const anchor = wide ? "28vw" : "22vw"
+  const copy = loadingCopy()
+  const imageTotal = openingImages().length
+  const modelTotal = preloadModels ? openingModelDefs().length : 0
+  const loadingTotal = 3 + imageTotal + modelTotal
+  const loadingDone =
+    (uiReady ? 1 : 0) +
+    (backgroundReady ? 1 : 0) +
+    (previewReady ? 1 : 0) +
+    Math.min(imagesDone, imageTotal) +
+    Math.min(modelsDrawn, modelTotal)
+  const percent = Math.min(100, Math.round((loadingDone / loadingTotal) * 100))
 
   if (panel && panel.item.id !== sourceItem.id && !panel.leaving) {
     setPanel({ item: panel.item, leaving: true })
@@ -139,8 +158,11 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
     if (!loadingScreen) return
     const frame = window.requestAnimationFrame(() => setUiReady(true))
     let cancelled = false
-    const finish = () => {
-      if (!cancelled && !preloadModels) setModelsReady(true)
+    const images = openingImages()
+    let pending = 1 + images.length
+    const step = () => {
+      pending -= 1
+      if (!cancelled && pending === 0 && !preloadModels) setModelsReady(true)
     }
     const timer = window.setTimeout(() => {
       if (cancelled) return
@@ -148,11 +170,20 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
       setBackgroundReady(true)
       setModelsReady(true)
     }, preloadModels ? 30000 : 12000)
-    const images = openingImages().map(async (url) => {
-      const response = await fetch(url)
-      if (response.ok) await response.arrayBuffer()
-    })
-    void Promise.all([import("@/components/xmb/PreviewShape"), ...images]).then(finish, finish)
+    const settlePreview = () => {
+      if (!cancelled) setPreviewReady(true)
+      step()
+    }
+    const settleImage = () => {
+      if (!cancelled) setImagesDone((count) => count + 1)
+      step()
+    }
+    void import("@/components/xmb/PreviewShape").then(settlePreview, settlePreview)
+    for (const url of images) {
+      void fetch(url)
+        .then((response) => (response.ok ? response.arrayBuffer() : undefined))
+        .then(settleImage, settleImage)
+    }
     return () => {
       cancelled = true
       window.cancelAnimationFrame(frame)
@@ -161,9 +192,20 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
   }, [])
 
   useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setSettledColor(true))
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
+
+  useEffect(() => {
     if (!open) return
     const frame = window.requestAnimationFrame(() => setEntered(true))
     return () => window.cancelAnimationFrame(frame)
+  }, [open])
+
+  useEffect(() => {
+    if (!loadingScreen || !open) return
+    setLoadingLeave(true)
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setLoadingGone(true)
   }, [open])
 
   useEffect(() => {
@@ -413,7 +455,7 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
         className={`xmb-world ${preview ? "is-paused" : ""} ${uiHidden ? "is-clear" : ""}`}
         inert={preview || !open ? true : undefined}
       >
-      <div className="xmb-backdrop absolute inset-0" style={{ backgroundColor: backdrop }} />
+      <div className="xmb-backdrop absolute inset-0" style={{ backgroundColor: plate }} />
       {settings.background ? (
         <SiteBackground
           color={backdrop}
@@ -474,14 +516,35 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
           leaving={panel.leaving}
           warm={warmModels}
           onModelsReady={markModelsReady}
+          onWarmStep={markWarmStep}
         />
       ) : null}
       </div>
       </UiHiddenProvider>
 
-      {loadingScreen && !open ? (
-        <div className="xmb-loading" role="status" aria-live="polite">
-          <p className="xmb-kicker">Loading</p>
+      {loadingScreen && !loadingGone ? (
+        <div
+          className={`xmb-loading ${loadingLeave ? "animate-custom-leave" : ""}`}
+          style={{ backgroundColor: plate, pointerEvents: loadingLeave ? "none" : undefined }}
+          role="status"
+          aria-live="polite"
+          onAnimationEnd={(event) => {
+            if (event.target === event.currentTarget) setLoadingGone(true)
+          }}
+        >
+          <div className="absolute top-6 right-7">
+            <Clock />
+          </div>
+          <div className="xmb-clear-rule is-top" />
+          <div className="xmb-clear-column">
+            <p className="xmb-kicker">{copy.kicker}</p>
+            <h2 className="xmb-heading">{copy.heading}</h2>
+            <div className="xmb-loading-bar" aria-hidden="true">
+              <span style={{ width: `${percent}%` }} />
+            </div>
+            <p className="xmb-quiet">{percent}%</p>
+          </div>
+          <div className="xmb-clear-rule is-bottom" />
         </div>
       ) : null}
 

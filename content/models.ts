@@ -18,60 +18,9 @@ export type ModelDef = {
   src?: string
   /** Multiplier on the fitted size. `1` matches the default. */
   scale?: number
-  /** Primitive used when `src` is omitted. */
-  shape?: "box"
   /** Runs when the mesh itself is clicked, not the empty space around it. */
   onClick?: () => void
   credit?: ModelCredit
-}
-
-export const orbitCube: ModelDef = {
-  id: "orbit-cube",
-  shape: "box",
-  color: "#8eb6ff",
-  idle: "orbit",
-}
-
-export const spinCube: ModelDef = {
-  id: "spin-cube",
-  shape: "box",
-  color: "#f0a35e",
-  idle: "spin",
-}
-
-export const lookCube: ModelDef = {
-  id: "look-cube",
-  shape: "box",
-  color: "#7dcea0",
-  idle: "look",
-}
-
-export const bounceCube: ModelDef = {
-  id: "bounce-cube",
-  shape: "box",
-  color: "#d7a1e0",
-  idle: "bounce",
-}
-
-export const breatheCube: ModelDef = {
-  id: "breathe-cube",
-  shape: "box",
-  color: "#f2d36b",
-  idle: "breathe",
-}
-
-export const swayCube: ModelDef = {
-  id: "sway-cube",
-  shape: "box",
-  color: "#f07a7a",
-  idle: "sway",
-}
-
-export const driftCube: ModelDef = {
-  id: "drift-cube",
-  shape: "box",
-  color: "#7ec8e3",
-  idle: "drift",
 }
 
 export const trophyCup: ModelDef = {
@@ -191,13 +140,6 @@ export const chessPiece: ModelDef = {
 
 /** Every model the site can show. Add new ones here so their credits are listed. */
 export const models: ModelDef[] = [
-  orbitCube,
-  spinCube,
-  lookCube,
-  bounceCube,
-  breatheCube,
-  swayCube,
-  driftCube,
   trophyCup,
   retroMonitor,
   moaiHead,

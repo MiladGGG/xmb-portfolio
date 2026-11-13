@@ -16,6 +16,7 @@ type DetailPanelProps = {
   leaving: boolean
   warm?: boolean
   onModelsReady?: () => void
+  onWarmStep?: (done: number) => void
 }
 
 function ItemImage({ item }: { item: XmbItem }) {
@@ -52,12 +53,14 @@ function ModelSlot({
   className,
   warm,
   onModelsReady,
+  onWarmStep,
 }: {
   item: XmbItem
   leaving: boolean
   className: string
   warm: boolean
   onModelsReady?: () => void
+  onWarmStep?: (done: number) => void
 }) {
   const models = useMemo(() => (warm ? openingModelDefs() : []), [warm])
   const [cursor, setCursor] = useState(0)
@@ -79,6 +82,11 @@ function ModelSlot({
   useEffect(() => {
     if (item.model || warm) setHeld(true)
   }, [item.model, warm])
+
+  useEffect(() => {
+    if (!warm) return
+    onWarmStep?.(cursor)
+  }, [warm, cursor, onWarmStep])
 
   useEffect(() => {
     if (!warm || cursor < models.length || told.current) return
@@ -110,7 +118,7 @@ function ModelSlot({
   )
 }
 
-export function DetailPanel({ item, layout, leaving, warm = false, onModelsReady }: DetailPanelProps) {
+export function DetailPanel({ item, layout, leaving, warm = false, onModelsReady, onWarmStep }: DetailPanelProps) {
   const [shown, setShown] = useState(false)
 
   useEffect(() => {
@@ -132,6 +140,7 @@ export function DetailPanel({ item, layout, leaving, warm = false, onModelsReady
             className="h-28 w-28 shrink-0"
             warm={warm}
             onModelsReady={onModelsReady}
+            onWarmStep={onWarmStep}
           />
           <div className={`${copyClass} flex min-w-0 items-center gap-4`}>
             {item.image ? (
@@ -164,6 +173,7 @@ export function DetailPanel({ item, layout, leaving, warm = false, onModelsReady
         className="mb-4 h-64 w-full"
         warm={warm}
         onModelsReady={onModelsReady}
+        onWarmStep={onWarmStep}
       />
       <div className={`${copyClass} xmb-panel-body ${item.model ? "has-model" : ""}`}>
         {item.image ? (

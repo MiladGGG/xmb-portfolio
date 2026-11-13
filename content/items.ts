@@ -14,7 +14,7 @@ import { CreditsPreview } from "@/components/preview/system/CreditsPreview"
 import { SettingsPreview } from "@/components/preview/system/SettingsPreview"
 import { copyText, openPreview, setColor } from "@/content/actions"
 import { sampleButtons } from "@/content/sample-buttons"
-import { bounceCube, breatheCube, driftCube, moaiHead, orbitCube, retroMonitor, spinCube, swayCube, trophyCup, boxingGloves, emblem, email, camonote, neuralNetwork, chessPiece} from "@/content/models"
+import { moaiHead, retroMonitor, trophyCup, boxingGloves, emblem, email, camonote, neuralNetwork, chessPiece } from "@/content/models"
 import type { XmbItem } from "@/content/site"
  
 export const aboutItems: XmbItem[] = [
@@ -28,7 +28,6 @@ export const aboutItems: XmbItem[] = [
     summaryExtra: sampleButtons,
     tags: ["Interface", "Engineering"],
     image: "/placeholders/about.svg",
-    color: "#10182e",
     model: retroMonitor,
     activate: openPreview(AboutPreview),
   },
@@ -91,7 +90,6 @@ export const projectItems: XmbItem[] = [
     image: "/placeholders/harbor.svg",
     activate: openPreview(HarborPreview),
     color: "#082028",
-    model: swayCube,
   },
   {
     id: "paperweight",
@@ -100,7 +98,6 @@ export const projectItems: XmbItem[] = [
     tags: ["Editorial", "Archive"],
     image: "/placeholders/paperweight.svg",
     activate: openPreview(PaperweightPreview),
-    model: driftCube,
   },
   {
     id: "kite",
@@ -110,7 +107,6 @@ export const projectItems: XmbItem[] = [
     image: "/placeholders/kite.svg",
     activate: openPreview(KitePreview),
     color: "#1a1024",
-    model: spinCube,
   },
   {
     id: "fieldnote",
@@ -120,7 +116,6 @@ export const projectItems: XmbItem[] = [
     image: "/placeholders/fieldnote.svg",
     activate: openPreview(FieldnotePreview),
     color: "#141c0c",
-    model: breatheCube,
   },
 ]
 

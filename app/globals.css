@@ -70,7 +70,8 @@ body {
   z-index: 80;
   display: grid;
   place-items: center;
-  background: #000;
+  background-color: #000;
+  transition: background-color 420ms ease;
 }
 
 .xmb-world.is-paused {
@@ -108,12 +109,13 @@ body {
 
 .xmb-kicker {
   margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0.1em;
   color: var(--xmb-muted);
 }
+
 
 .xmb-heading {
   margin: 0.75rem 0 0;
@@ -214,6 +216,22 @@ body {
 
 .xmb-clear-rule.is-bottom::before {
   top: 0;
+}
+
+.xmb-loading-bar {
+  width: 7.5rem;
+  height: 0.5rem;
+  margin-top: 1.5rem;
+  overflow: hidden;
+  border-radius: 0.25rem;
+  background: var(--xmb-line);
+}
+
+.xmb-loading-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 0.25rem;
+  background: var(--xmb-text, #f5f8ff);
 }
 
 .xmb-clear-body {
@@ -774,6 +792,7 @@ aside.is-leaving {
 
 @media (prefers-reduced-motion: reduce) {
   .xmb-backdrop,
+  .xmb-loading,
   .xmb-menu,
   .xmb-main,
   .xmb-icon,

@@ -1,7 +1,7 @@
 "use client"
 
 import { Component, Suspense, useEffect, useMemo, useRef, type ReactNode } from "react"
-import { useFrame, useLoader } from "@react-three/fiber"
+import { useFrame, useLoader, useThree } from "@react-three/fiber"
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js"
 import { OBJLoader } from "three/addons/loaders/OBJLoader.js"
 import type { Group } from "three"
@@ -73,17 +73,6 @@ function IdleGroup({ idle, children }: { idle: ModelIdle; children: ReactNode })
   })
 
   return <group ref={ref}>{children}</group>
-}
-
-function BoxShape({ color, scale }: { color: string; scale: number }) {
-  return (
-    <group scale={scale}>
-      <mesh>
-        <boxGeometry args={[1.05, 1.05, 1.05]} />
-        <meshStandardMaterial color={color} metalness={0.25} roughness={0.32} />
-      </mesh>
-    </group>
-  )
 }
 
 function ObjShape({ url, color, scale }: { url: string; color: string; scale: number }) {
@@ -187,9 +176,9 @@ function isGltf(url: string) {
 function ModelBody({ model }: { model: ModelDef }) {
   const color = model.color ?? "#d0d0d0"
   const scale = model.scale ?? 1
-  if (model.src && isGltf(model.src)) return <GltfShape url={model.src} scale={scale} onClick={model.onClick} />
-  if (model.src) return <ObjShape url={model.src} color={color} scale={scale} />
-  return <BoxShape color={color} scale={scale} />
+  if (!model.src) return null
+  if (isGltf(model.src)) return <GltfShape url={model.src} scale={scale} onClick={model.onClick} />
+  return <ObjShape url={model.src} color={color} scale={scale} />
 }
 
 class ModelBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
@@ -206,9 +195,16 @@ class ModelBoundary extends Component<{ children: ReactNode }, { failed: boolean
 }
 
 function ModelReady({ onReady }: { onReady?: () => void }) {
+  const gl = useThree((state) => state.gl)
+  const scene = useThree((state) => state.scene)
+  const camera = useThree((state) => state.camera)
+
   useEffect(() => {
+    gl.compile(scene, camera)
+    gl.render(scene, camera)
     onReady?.()
-  }, [onReady])
+  }, [camera, gl, onReady, scene])
+
   return null
 }
 
@@ -216,7 +212,7 @@ export function ItemModel({ model, onReady }: { model?: ModelDef; onReady?: () =
   if (!model) return null
 
   return (
-    <ModelBoundary key={`${model.id}:${model.src ?? model.shape ?? ""}`}>
+    <ModelBoundary key={`${model.id}:${model.src ?? ""}`}>
       <Suspense fallback={null}>
         <IdleGroup idle={model.idle}>
           <ModelBody model={model} />
