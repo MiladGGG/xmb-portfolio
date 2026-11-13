@@ -67,7 +67,7 @@ export function PreviewShape({ model, onReady }: PreviewShapeProps) {
       camera={{ position: [0, 0, 3.4], fov: 38 }}
       dpr={slow ? SLOW_DPR : NORMAL_DPR}
       frameloop={running && !slow && !uiHidden ? "always" : "demand"}
-      gl={{ alpha: true, antialias: !slow }}
+      gl={{ alpha: true, antialias: !slow, powerPreference: "high-performance" }}
       onCreated={({ gl }) => {
         gl.setClearColor(0x000000, 0)
         gl.toneMapping = THREE.ACESFilmicToneMapping

@@ -637,7 +637,9 @@ const GhostFibers = ({
       premultipliedAlpha: true,
       antialias: false,
       depth: false,
-      stencil: false
+      stencil: false,
+      powerPreference: 'high-performance',
+      desynchronized: true
     });
     if (!container || !canvas || !gl) return undefined;
 
@@ -950,6 +952,11 @@ const GhostFibers = ({
       raf = 0;
       if (!alive || !visible || document.hidden) return;
       const s = settingsRef.current;
+      if (s.introHold && s.intro) {
+        state.intro = 0;
+        last = 0;
+        return;
+      }
       const elapsed = last ? (now - last) / 1000 : 1 / 60;
       const dt = Math.min(0.05, elapsed);
       last = now;
@@ -959,8 +966,7 @@ const GhostFibers = ({
         state.time += dt * s.speed;
         state.roll += dt * s.speed * s.rollSpeed;
         state.flow += dt * s.flow * 12;
-        if (s.introHold && s.intro) state.intro = 0;
-        else state.intro += Math.min(elapsed, 1);
+        state.intro += Math.min(elapsed, 1);
       } else if (state.intro < INTRO_SECONDS) {
         state.intro = INTRO_SECONDS;
       }
@@ -1010,6 +1016,7 @@ const GhostFibers = ({
     };
 
     const onPointerMove = event => {
+      if (!settingsRef.current.mouseInteraction) return;
       const rect = container.getBoundingClientRect();
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
@@ -1037,6 +1044,7 @@ const GhostFibers = ({
     };
 
     const onPointerLeave = () => {
+      if (!settingsRef.current.mouseInteraction || !state.pointer.inside) return;
       state.pointer.inside = false;
       wake();
     };
@@ -1065,6 +1073,11 @@ const GhostFibers = ({
     wake();
 
     wakeRef.current = () => {
+      const s = settingsRef.current;
+      if (s.introHold && s.intro) {
+        state.intro = 0;
+        return;
+      }
       if (!raf) render();
       wake();
     };
