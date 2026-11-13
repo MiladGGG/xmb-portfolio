@@ -1,8 +1,9 @@
 "use client"
 
 import dynamic from "next/dynamic"
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import type { XmbItem } from "@/content/site"
+import { openingModelDefs } from "@/content/loading"
 
 const PreviewShape = dynamic(
   () => import("@/components/xmb/PreviewShape").then((mod) => mod.PreviewShape),
@@ -13,6 +14,8 @@ type DetailPanelProps = {
   item: XmbItem
   layout: "side" | "dock"
   leaving: boolean
+  warm?: boolean
+  onModelsReady?: () => void
 }
 
 function ItemImage({ item }: { item: XmbItem }) {
@@ -47,32 +50,67 @@ function ModelSlot({
   item,
   leaving,
   className,
+  warm,
+  onModelsReady,
 }: {
   item: XmbItem
   leaving: boolean
   className: string
+  warm: boolean
+  onModelsReady?: () => void
 }) {
+  const models = useMemo(() => (warm ? openingModelDefs() : []), [warm])
+  const [cursor, setCursor] = useState(0)
   const [readyId, setReadyId] = useState<string | null>(null)
-  const [held, setHeld] = useState(Boolean(item.model))
+  const [held, setHeld] = useState(Boolean(item.model) || warm)
+  const seen = useRef(new Set<string>())
+  const told = useRef(false)
+  const warming = warm && cursor < models.length
+  const warmingRef = useRef(warming)
+  const modelsRef = useRef(models)
+  const cursorRef = useRef(cursor)
+  warmingRef.current = warming
+  modelsRef.current = models
+  cursorRef.current = cursor
   const visible = Boolean(item.model)
-  const ready = visible && readyId === item.id
+  const display = warming ? models[cursor] : visible ? item.model : undefined
+  const ready = !warming && visible && readyId === item.id
 
   useEffect(() => {
-    if (item.model) setHeld(true)
-  }, [item.model])
+    if (item.model || warm) setHeld(true)
+  }, [item.model, warm])
+
+  useEffect(() => {
+    if (!warm || cursor < models.length || told.current) return
+    told.current = true
+    onModelsReady?.()
+    if (item.model) setReadyId(item.id)
+  }, [warm, cursor, models.length, item.model, onModelsReady])
+
+  const onReady = useCallback(() => {
+    if (warmingRef.current) {
+      const current = modelsRef.current[cursorRef.current]
+      const key = `${current?.src ?? current?.id ?? ""}@${current?.scale ?? 1}`
+      if (!key || seen.current.has(key)) return
+      seen.current.add(key)
+      setCursor((value) => value + 1)
+      return
+    }
+    setReadyId(item.id)
+  }, [item.id])
 
   if (!held) return null
 
-  const shapeClass = `xmb-shape ${ready ? "is-ready" : ""} ${leaving && visible ? "is-leaving" : ""}`
+  const shapeClass = `xmb-shape ${ready ? "is-ready" : ""} ${leaving && visible && !warming ? "is-leaving" : ""}`
 
   return (
-    <div className={visible ? `${shapeClass} ${className}` : `xmb-shape-hold ${className}`}>
-      <PreviewShape model={visible ? item.model : undefined} onReady={() => setReadyId(item.id)} />
+    <div className={display ? `${shapeClass} ${className}` : `xmb-shape-hold ${className}`}>
+      <PreviewShape model={display} onReady={onReady} />
     </div>
   )
 }
 
-export function DetailPanel({ item, layout, leaving }: DetailPanelProps) {
+export function DetailPanel({ item, layout, leaving, warm = false, onModelsReady }: DetailPanelProps) {
   const [shown, setShown] = useState(false)
 
   useEffect(() => {
@@ -88,7 +126,13 @@ export function DetailPanel({ item, layout, leaving }: DetailPanelProps) {
         className={`${leaving ? "is-leaving" : ""} absolute inset-x-0 bottom-0 z-20 border-t border-white/10 bg-black/80 px-5 py-4 backdrop-blur-md`}
       >
         <div className="flex items-center gap-4">
-          <ModelSlot item={item} leaving={leaving} className="h-28 w-28 shrink-0" />
+          <ModelSlot
+            item={item}
+            leaving={leaving}
+            className="h-28 w-28 shrink-0"
+            warm={warm}
+            onModelsReady={onModelsReady}
+          />
           <div className={`${copyClass} flex min-w-0 items-center gap-4`}>
             {item.image ? (
               <div className="h-16 w-24 shrink-0 overflow-hidden">
@@ -114,7 +158,13 @@ export function DetailPanel({ item, layout, leaving }: DetailPanelProps) {
     <aside
       className={`${leaving ? "is-leaving" : ""} absolute right-[4vw] z-20 w-[min(420px,36vw)] ${item.model ? "top-32" : "top-[22vh]"}`}
     >
-      <ModelSlot item={item} leaving={leaving} className="mb-4 h-64 w-full" />
+      <ModelSlot
+        item={item}
+        leaving={leaving}
+        className="mb-4 h-64 w-full"
+        warm={warm}
+        onModelsReady={onModelsReady}
+      />
       <div className={`${copyClass} xmb-panel-body ${item.model ? "has-model" : ""}`}>
         {item.image ? (
           <div className="mb-5 aspect-[16/10] w-full overflow-hidden">

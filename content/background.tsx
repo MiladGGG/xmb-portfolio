@@ -5,12 +5,15 @@ import GhostFibers from "@/components/xmb/GhostFibers"
 type SiteBackgroundProps = {
   color: string
   depthOfField: number
+  introHold?: boolean
+  onReady?: () => void
 }
 
-export function SiteBackground({ color, depthOfField }: SiteBackgroundProps) {
+export function SiteBackground({ color, depthOfField, introHold = false, onReady }: SiteBackgroundProps) {
   return (
     <div className="xmb-fibers">
       <GhostFibers
+        dpr={1}
         glowColor={color}
         secondaryColor={color}
         lineColor={color}
@@ -26,6 +29,8 @@ export function SiteBackground({ color, depthOfField }: SiteBackgroundProps) {
         glow={0}
         hoverEffect="none"
         intro={true}
+        introHold={introHold}
+        onReady={onReady}
         mouseInteraction={false}
       />
     </div>

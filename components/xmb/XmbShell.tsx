@@ -10,6 +10,7 @@ import {
   type XmbItem,
 } from "@/content/site"
 import { SiteBackground } from "@/content/background"
+import { loadingScreen, openingImages, preloadModels } from "@/content/loading"
 import { keySequences, onArrowKey } from "@/content/input"
 import { grantStoredSettingTrophies, themeFrom, useSettings } from "@/content/settings"
 import { SpeakerIcon } from "@/components/xmb/icons"
@@ -80,6 +81,9 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
   )
   const [panel, setPanel] = useState<{ item: XmbItem; leaving: boolean } | null>(null)
   const [entered, setEntered] = useState(false)
+  const [uiReady, setUiReady] = useState(!loadingScreen)
+  const [backgroundReady, setBackgroundReady] = useState(!loadingScreen)
+  const [modelsReady, setModelsReady] = useState(!loadingScreen)
   const muted = useSyncExternalStore(subscribeMuted, getMuted, getServerMuted)
   const settings = useSettings()
   const theme = themeFrom(settings)
@@ -98,6 +102,11 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
   const previewRef = useRef<PreviewComponent | null>(null)
   const previewRoot = useRef<HTMLDivElement>(null)
   const sequenceSteps = useRef<number[]>([])
+  const markModelsReady = useCallback(() => setModelsReady(true), [])
+  const warmModels = loadingScreen && preloadModels && !modelsReady
+  const open = uiReady && backgroundReady && modelsReady
+  const openRef = useRef(open)
+  openRef.current = open
 
   if (memory.current === null) {
     memory.current = columns.map((_, index) =>
@@ -116,18 +125,51 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
   }
 
   useEffect(() => {
-    const frame = window.requestAnimationFrame(() => setEntered(true))
     const canvas = document.createElement("canvas")
     canvas.width = 8
     canvas.height = 8
     const gl = canvas.getContext("webgl2", { alpha: true }) ?? canvas.getContext("webgl", { alpha: true })
     gl?.clear(gl.COLOR_BUFFER_BIT)
-    void import("@/components/xmb/PreviewShape")
     return () => {
-      window.cancelAnimationFrame(frame)
       gl?.getExtension("WEBGL_lose_context")?.loseContext()
     }
   }, [])
+
+  useEffect(() => {
+    if (!loadingScreen) return
+    const frame = window.requestAnimationFrame(() => setUiReady(true))
+    let cancelled = false
+    const finish = () => {
+      if (!cancelled && !preloadModels) setModelsReady(true)
+    }
+    const timer = window.setTimeout(() => {
+      if (cancelled) return
+      setUiReady(true)
+      setBackgroundReady(true)
+      setModelsReady(true)
+    }, preloadModels ? 30000 : 12000)
+    const images = openingImages().map(async (url) => {
+      const response = await fetch(url)
+      if (response.ok) await response.arrayBuffer()
+    })
+    void Promise.all([import("@/components/xmb/PreviewShape"), ...images]).then(finish, finish)
+    return () => {
+      cancelled = true
+      window.cancelAnimationFrame(frame)
+      window.clearTimeout(timer)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!open) return
+    const frame = window.requestAnimationFrame(() => setEntered(true))
+    return () => window.cancelAnimationFrame(frame)
+  }, [open])
+
+  useEffect(() => {
+    if (!loadingScreen || settings.background) return
+    setBackgroundReady(true)
+  }, [settings.background])
 
   useEffect(() => {
     const to = uiHidden ? 1 : 0.2
@@ -248,6 +290,7 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
+      if (!openRef.current) return
       const target = event.target instanceof Element ? event.target : null
       if (!target?.closest("input, textarea") && !event.metaKey && !event.ctrlKey && !event.altKey) {
         const key = event.key.length === 1 ? event.key.toLowerCase() : event.key
@@ -302,6 +345,7 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
     const wheel = { x: 0, y: 0, lock: 0 }
 
     function onWheel(event: WheelEvent) {
+      if (!openRef.current) return
       if (previewRef.current) return
       if (event.ctrlKey || event.metaKey) return
       const target = event.target instanceof Element ? event.target : null
@@ -338,12 +382,12 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
       className="relative h-dvh overflow-hidden select-none"
       style={{ ["--xmb-item" as string]: theme.item, ["--xmb-text" as string]: theme.text }}
       onTouchStart={(event) => {
-        if (previewRef.current) return
+        if (!openRef.current || previewRef.current) return
         const point = event.changedTouches[0]
         touch.current = { x: point.clientX, y: point.clientY }
       }}
       onTouchEnd={(event) => {
-        if (previewRef.current) return
+        if (!openRef.current || previewRef.current) return
         if (!touch.current) return
         const point = event.changedTouches[0]
         const dx = point.clientX - touch.current.x
@@ -367,10 +411,17 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
       <UiHiddenProvider hidden={uiHidden}>
       <div
         className={`xmb-world ${preview ? "is-paused" : ""} ${uiHidden ? "is-clear" : ""}`}
-        inert={preview ? true : undefined}
+        inert={preview || !open ? true : undefined}
       >
       <div className="xmb-backdrop absolute inset-0" style={{ backgroundColor: backdrop }} />
-      {settings.background ? <SiteBackground color={backdrop} depthOfField={depthOfField} /> : null}
+      {settings.background ? (
+        <SiteBackground
+          color={backdrop}
+          depthOfField={depthOfField}
+          introHold={loadingScreen && !open}
+          onReady={() => setBackgroundReady(true)}
+        />
+      ) : null}
 
       <header className="absolute top-6 right-7 z-30 flex items-start gap-4">
         <button
@@ -416,11 +467,23 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
         </div>
       </div>
 
-      {panel ? (
-        <DetailPanel item={panel.item} layout={wide ? "side" : "dock"} leaving={panel.leaving} />
+      {(open || warmModels) && panel ? (
+        <DetailPanel
+          item={panel.item}
+          layout={wide ? "side" : "dock"}
+          leaving={panel.leaving}
+          warm={warmModels}
+          onModelsReady={markModelsReady}
+        />
       ) : null}
       </div>
       </UiHiddenProvider>
+
+      {loadingScreen && !open ? (
+        <div className="xmb-loading" role="status" aria-live="polite">
+          <p className="xmb-kicker">Loading</p>
+        </div>
+      ) : null}
 
       {preview ? (
         <PreviewFrame

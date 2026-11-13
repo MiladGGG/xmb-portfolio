@@ -574,6 +574,8 @@ const GhostFibers = ({
   mouseStrength = 1,
   pulseOnClick = true,
   intro = true,
+  introHold = false,
+  onReady,
   lightMode = false,
   paused = false,
   dpr,
@@ -617,12 +619,15 @@ const GhostFibers = ({
     mouseStrength: Math.max(0, mouseStrength),
     pulseOnClick,
     intro,
+    introHold,
     lightMode,
     paused,
     dpr
   };
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
+  const readyRef = useRef(onReady);
+  readyRef.current = onReady;
 
   useEffect(() => {
     const container = containerRef.current;
@@ -954,7 +959,8 @@ const GhostFibers = ({
         state.time += dt * s.speed;
         state.roll += dt * s.speed * s.rollSpeed;
         state.flow += dt * s.flow * 12;
-        state.intro += Math.min(elapsed, 1);
+        if (s.introHold && s.intro) state.intro = 0;
+        else state.intro += Math.min(elapsed, 1);
       } else if (state.intro < INTRO_SECONDS) {
         state.intro = INTRO_SECONDS;
       }
@@ -1055,6 +1061,7 @@ const GhostFibers = ({
     document.documentElement.addEventListener('pointerleave', onPointerLeave);
     document.addEventListener('visibilitychange', onVisibility);
     resize();
+    readyRef.current?.();
     wake();
 
     wakeRef.current = () => {

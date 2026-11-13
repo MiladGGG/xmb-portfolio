@@ -88,21 +88,35 @@ function BoxShape({ color, scale }: { color: string; scale: number }) {
 
 function ObjShape({ url, color, scale }: { url: string; color: string; scale: number }) {
   const source = useLoader(OBJLoader, url)
-  const object = useMemo(() => {
-    const clone = fit(source, scale)
-    clone.traverse((child) => {
-      if (child instanceof THREE.Mesh) {
-        child.material = new THREE.MeshStandardMaterial({
-          color,
-          metalness: 0.25,
-          roughness: 0.32,
+  const object = useMemo(
+    () =>
+      cachedFit(`${url}@${scale}@${color}`, () => {
+        const clone = fit(source, scale)
+        clone.traverse((child) => {
+          if (child instanceof THREE.Mesh) {
+            child.material = new THREE.MeshStandardMaterial({
+              color,
+              metalness: 0.25,
+              roughness: 0.32,
+            })
+          }
         })
-      }
-    })
-    return clone
-  }, [source, color, scale])
+        return clone
+      }),
+    [source, color, scale, url],
+  )
 
   return <primitive object={object} />
+}
+
+const fittedCache = new Map<string, THREE.Object3D>()
+
+function cachedFit(key: string, build: () => THREE.Object3D) {
+  const existing = fittedCache.get(key)
+  if (existing) return existing
+  const next = build()
+  fittedCache.set(key, next)
+  return next
 }
 
 function fit(scene: THREE.Object3D, scale = 1) {
@@ -151,11 +165,15 @@ function meshClick(onClick?: () => void) {
 
 function GltfShape({ url, scale, onClick }: { url: string; scale: number; onClick?: () => void }) {
   const gltf = useLoader(GLTFLoader, url)
-  const object = useMemo(() => {
-    const fitted = fit(gltf.scene, scale)
-    showSolid(fitted)
-    return fitted
-  }, [gltf, scale])
+  const object = useMemo(
+    () =>
+      cachedFit(`${url}@${scale}`, () => {
+        const fitted = fit(gltf.scene, scale)
+        showSolid(fitted)
+        return fitted
+      }),
+    [gltf, scale, url],
+  )
   useEffect(() => () => {
     document.body.style.cursor = ""
   }, [])

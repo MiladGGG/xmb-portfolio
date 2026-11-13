@@ -64,6 +64,15 @@ body {
   opacity: 1;
 }
 
+.xmb-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  background: #000;
+}
+
 .xmb-world.is-paused {
   pointer-events: none;
 }

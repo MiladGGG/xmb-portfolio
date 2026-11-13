@@ -43,3 +43,6 @@ next-env.d.ts
 
 # local blender working files
 /3D-saves/
+
+# local Cursor rules
+/.cursor/
