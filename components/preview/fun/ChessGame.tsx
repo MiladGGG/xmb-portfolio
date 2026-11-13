@@ -4,11 +4,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Chess } from "chess.js"
 import { Chessboard } from "react-chessboard"
 import { unlockTrophy } from "@/components/trophies/trophies"
+import { chessElo, chessThinkMs, type ChessRemark } from "@/content/chess"
 
 const ENGINE = "/engine/stockfish-19-lite-single.js"
-const ENGINE_ELO = 1320
 
-export type ChessRemark = "start" | "check" | "win" | "lose"
+export type { ChessRemark }
 export type ChessResult = "win" | "lose"
 
 function remarkFor(game: Chess): ChessRemark | null {
@@ -43,7 +43,7 @@ export function ChessGame({
   const search = useCallback((worker: Worker, fen: string) => {
     setThinking(true)
     worker.postMessage(`position fen ${fen}`)
-    worker.postMessage("go movetime 400")
+    worker.postMessage(`go movetime ${chessThinkMs}`)
   }, [])
 
   const askEngine = useCallback(
@@ -69,7 +69,7 @@ export function ChessGame({
 
       if (line === "uciok") {
         worker.postMessage("setoption name UCI_LimitStrength value true")
-        worker.postMessage(`setoption name UCI_Elo value ${ENGINE_ELO}`)
+        worker.postMessage(`setoption name UCI_Elo value ${chessElo}`)
         worker.postMessage("isready")
       }
 

@@ -4,15 +4,15 @@ import type { PreviewProps } from "@/content/site"
 import { ClearPreview } from "@/components/preview/ClearPreview"
 import { selectTheme, setBackground, setSlowMode, themeFrom, themes, useSettings } from "@/content/settings"
 
-export function SettingsPreview({ close }: PreviewProps) {
+export function SettingsPreview({ close, item, column }: PreviewProps) {
   const settings = useSettings()
   const theme = themeFrom(settings)
 
   return (
     <ClearPreview close={close}>
-      <p className="xmb-kicker">System</p>
-      <h2 className="xmb-heading">Settings</h2>
-      <p className="xmb-quiet">Background, column items, and text.</p>
+      <p className="xmb-kicker">{item.year ?? column.label}</p>
+      <h2 className="xmb-heading">{item.label}</h2>
+      {item.description ? <p className="xmb-quiet">{item.description}</p> : null}
       <ul className="mt-5 flex w-full flex-col gap-2">
         {themes.map((entry) => {
           const selected = entry.id === theme.id

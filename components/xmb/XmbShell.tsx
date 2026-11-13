@@ -5,8 +5,10 @@ import { Toaster } from "@/components/trophies/trophies"
 import {
   columns,
   pathFor,
+  siteTitle,
   type ItemPatch,
   type PreviewComponent,
+  type XmbColumn,
   type XmbItem,
 } from "@/content/site"
 import { SiteBackground } from "@/content/background"
@@ -29,7 +31,7 @@ function PreviewFrame({
   close,
   rootRef,
 }: {
-  preview: { Component: PreviewComponent; item: XmbItem; leaving: boolean }
+  preview: { Component: PreviewComponent; item: XmbItem; column: XmbColumn; leaving: boolean }
   close: () => void
   rootRef: RefObject<HTMLDivElement | null>
 }) {
@@ -43,7 +45,7 @@ function PreviewFrame({
       aria-label="Preview"
       data-xmb-preview=""
     >
-      <Preview close={close} item={preview.item} />
+      <Preview close={close} item={preview.item} column={preview.column} />
     </div>
   )
 }
@@ -101,7 +103,12 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
   const swallowed = useRef(false)
   const [overrides, setOverrides] = useState<Record<string, ItemPatch>>({})
   const overridesRef = useRef(overrides)
-  const [preview, setPreview] = useState<{ Component: PreviewComponent; item: XmbItem; leaving: boolean } | null>(null)
+  const [preview, setPreview] = useState<{
+    Component: PreviewComponent
+    item: XmbItem
+    column: XmbColumn
+    leaving: boolean
+  } | null>(null)
   const uiHidden = Boolean(preview && !preview.leaving)
   const depthRef = useRef(0.2)
   const [depthOfField, setDepthOfField] = useState(0.2)
@@ -263,7 +270,7 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
     if (window.location.pathname !== path) {
       window.history.replaceState(null, "", path)
     }
-    document.title = `${current.label} — Portfolio`
+    document.title = `${current.label} — ${siteTitle}`
   }, [columnIndex, itemIndex, overrides])
 
   const focusColumn = useCallback((next: number) => {
@@ -301,8 +308,10 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
   }, [])
 
   const present = useCallback((component: PreviewComponent, item: XmbItem) => {
+    const column = columns[columnIndexRef.current]
+    if (!column) return
     previewRef.current = component
-    setPreview({ Component: component, item, leaving: false })
+    setPreview({ Component: component, item, column, leaving: false })
   }, [])
 
   const closePreview = useCallback(() => {

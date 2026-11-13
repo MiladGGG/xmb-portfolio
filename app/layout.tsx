@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
+import { siteDescription, siteTitle } from "@/content/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Portfolio",
-    template: "%s — Portfolio",
+    default: siteTitle,
+    template: `%s — ${siteTitle}`,
   },
-  description: "A personal portfolio in the shape of a cross media bar.",
+  description: siteDescription,
 };
 
 export const viewport: Viewport = {

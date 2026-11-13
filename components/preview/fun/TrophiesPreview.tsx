@@ -14,7 +14,7 @@ import {
 } from "@/components/trophies/trophies"
 import { resetSettings } from "@/content/settings"
 
-export function TrophiesPreview({ close }: PreviewProps) {
+export function TrophiesPreview({ close, item, column }: PreviewProps) {
   const unlocked = useTrophies()
   const [confirming, setConfirming] = useState(false)
   const [counts, setCounts] = useState<Partial<Record<TrophyId, number | null>>>({})
@@ -42,12 +42,15 @@ export function TrophiesPreview({ close }: PreviewProps) {
     }
   }, [])
 
-  const ranks = ["Bronze", "Silver", "Gold", "Platinum"]
+  const ranks = trophies.reduce<string[]>((list, trophy) => {
+    if (!list.includes(trophy.rank)) list.push(trophy.rank)
+    return list
+  }, [])
 
   return (
     <ClearPreview close={close} wide>
-      <p className="xmb-kicker">Trophies</p>
-      <h2 className="xmb-heading">Collection</h2>
+      <p className="xmb-kicker">{item.year ?? column.label}</p>
+      <h2 className="xmb-heading">{item.label}</h2>
       <div className="mt-8 grid w-full grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
         {ranks.map((rank) => (
           <section key={rank}>

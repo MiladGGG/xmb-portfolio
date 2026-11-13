@@ -1,22 +1,19 @@
 import { AboutPreview } from "@/components/preview/about/AboutPreview"
 import { CounterPreview } from "@/components/preview/about/CounterPreview"
-import { GithubPreview } from "@/components/preview/contact/GithubPreview"
-import { LinkedinPreview } from "@/components/preview/contact/LinkedinPreview"
+import { LinkPreview } from "@/components/preview/contact/LinkPreview"
 import { ChessPreview } from "@/components/preview/fun/ChessPreview"
 import { TrophiesPreview } from "@/components/preview/fun/TrophiesPreview"
-import { FieldnotePreview } from "@/components/preview/projects/FieldnotePreview"
-import { HarborPreview } from "@/components/preview/projects/HarborPreview"
-import { KitePreview } from "@/components/preview/projects/KitePreview"
-import { LumenPreview } from "@/components/preview/projects/LumenPreview"
-import { NorthwindPreview } from "@/components/preview/projects/NorthwindPreview"
-import { PaperweightPreview } from "@/components/preview/projects/PaperweightPreview"
+import { ProjectPreview } from "@/components/preview/projects/ProjectPreview"
 import { CreditsPreview } from "@/components/preview/system/CreditsPreview"
 import { SettingsPreview } from "@/components/preview/system/SettingsPreview"
 import { copyText, openPreview, setColor } from "@/content/actions"
+import { chessElo } from "@/content/chess"
 import { sampleButtons } from "@/content/sample-buttons"
 import { moaiHead, retroMonitor, trophyCup, boxingGloves, emblem, email, camonote, neuralNetwork, chessPiece } from "@/content/models"
 import type { XmbItem } from "@/content/site"
- 
+
+const emailAddress = "hello@cornelius.dev"
+
 export const aboutItems: XmbItem[] = [
   {
     id: "intro",
@@ -28,6 +25,7 @@ export const aboutItems: XmbItem[] = [
     summaryExtra: sampleButtons,
     tags: ["Interface", "Engineering"],
     image: "/placeholders/about.svg",
+    resume: { href: "/resume.pdf", label: "Download resume" },
     model: retroMonitor,
     activate: openPreview(AboutPreview),
   },
@@ -66,7 +64,9 @@ export const projectItems: XmbItem[] = [
     description: "A field guide for a family of weather instruments. Readings, histories, and a calm setup flow.",
     tags: ["Product", "Next.js"],
     image: "/placeholders/northwind.svg",
-    activate: openPreview(NorthwindPreview),
+    href: "https://example.com/northwind",
+    source: "https://github.com/example/northwind",
+    activate: openPreview(ProjectPreview),
     color: "#0e2438",
     model: camonote,
   },
@@ -77,7 +77,9 @@ export const projectItems: XmbItem[] = [
       "Gallery lighting for a small museum. Scenes crossfade, and the wall labels stay in time with the room.",
     tags: ["Install", "Controls"],
     image: "/placeholders/lumen.svg",
-    activate: openPreview(LumenPreview),
+    href: "https://example.com/lumen",
+    source: "https://github.com/example/lumen",
+    activate: openPreview(ProjectPreview),
     color: "#241808",
     model: neuralNetwork,
   },
@@ -88,7 +90,9 @@ export const projectItems: XmbItem[] = [
     description: "A scheduling board for an independent ferry. Departures, crew, and weather on one quiet surface.",
     tags: ["Operations", "Maps"],
     image: "/placeholders/harbor.svg",
-    activate: openPreview(HarborPreview),
+    href: "https://example.com/harbor",
+    source: "https://github.com/example/harbor",
+    activate: openPreview(ProjectPreview),
     color: "#082028",
   },
   {
@@ -97,7 +101,9 @@ export const projectItems: XmbItem[] = [
     description: "A reading archive with margin notes. Long texts, short marks, and a library that stays out of the way.",
     tags: ["Editorial", "Archive"],
     image: "/placeholders/paperweight.svg",
-    activate: openPreview(PaperweightPreview),
+    href: "https://example.com/paperweight",
+    source: "https://github.com/example/paperweight",
+    activate: openPreview(ProjectPreview),
   },
   {
     id: "kite",
@@ -105,7 +111,9 @@ export const projectItems: XmbItem[] = [
     description: "A map of weekend flight paths. Wind, launch sites, and the log of an afternoon in the air.",
     tags: ["Map", "Mobile"],
     image: "/placeholders/kite.svg",
-    activate: openPreview(KitePreview),
+    href: "https://example.com/kite",
+    source: "https://github.com/example/kite",
+    activate: openPreview(ProjectPreview),
     color: "#1a1024",
   },
   {
@@ -114,7 +122,9 @@ export const projectItems: XmbItem[] = [
     description: "Offline notes for site visits. Photos, voice, and a timeline that still works when the signal drops.",
     tags: ["Offline", "Notes"],
     image: "/placeholders/fieldnote.svg",
-    activate: openPreview(FieldnotePreview),
+    href: "https://example.com/fieldnote",
+    source: "https://github.com/example/fieldnote",
+    activate: openPreview(ProjectPreview),
     color: "#141c0c",
   },
 ]
@@ -124,7 +134,7 @@ export const funItems: XmbItem[] = [
     id: "chess",
     label: "Beat me at chess",
     summary: "Play White",
-    description: "Play White against an opponent rated 1320.",
+    description: `Play White against an opponent rated ${chessElo}.`,
     tags: ["Chess"],
     color: "#331500",
     model: chessPiece,
@@ -143,9 +153,9 @@ export const contactItems: XmbItem[] = [
   {
     id: "email",
     label: "Email",
-    description: "hello@cornelius.dev. Replace this address before you publish.",
-    tags: ["hello@cornelius.dev"],
-    activate: copyText("hello@cornelius.dev"),
+    description: `${emailAddress}. Replace this address before you publish.`,
+    tags: [emailAddress],
+    activate: copyText(emailAddress),
     model: email,
     color: "#181428",
   },
@@ -155,15 +165,17 @@ export const contactItems: XmbItem[] = [
     summary: "Code",
     description: "Code, experiments, and notes. Point this at your profile.",
     tags: ["github.com/example"],
+    href: "https://github.com/example",
     model: boxingGloves,
-    activate: openPreview(GithubPreview),
+    activate: openPreview(LinkPreview),
   },
   {
     id: "linkedin",
     label: "LinkedIn",
     description: "A shorter version of the work, for people who look there first.",
     tags: ["in/example"],
-    activate: openPreview(LinkedinPreview),
+    href: "https://www.linkedin.com/in/example",
+    activate: openPreview(LinkPreview),
     color: "#0c1c18",
   },
 ]

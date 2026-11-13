@@ -27,14 +27,14 @@ function CreditLine({ credit }: { credit: ModelCredit }) {
   )
 }
 
-export function CreditsPreview({ close }: PreviewProps) {
+export function CreditsPreview({ close, item, column }: PreviewProps) {
   const credited = models.filter((model) => model.credit)
 
   return (
     <ClearPreview close={close}>
       <div className="w-full">
-        <p className="xmb-kicker text-center">System</p>
-        <h2 className="xmb-heading text-center">Credits</h2>
+        <p className="xmb-kicker text-center">{item.year ?? column.label}</p>
+        <h2 className="xmb-heading text-center">{item.label}</h2>
         <h3 className="xmb-section">3D Models</h3>
         {credited.length === 0 ? (
           <p className="xmb-quiet">No model credits yet.</p>

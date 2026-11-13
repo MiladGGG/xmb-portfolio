@@ -5,7 +5,7 @@ import type { PreviewProps } from "@/content/site"
 import { ClearPreview } from "@/components/preview/ClearPreview"
 import { unlockTrophy } from "@/components/trophies/trophies"
 
-export function CounterPreview({ close }: PreviewProps) {
+export function CounterPreview({ close, item, column }: PreviewProps) {
   const [count, setCount] = useState(0)
 
   useEffect(() => {
@@ -14,7 +14,8 @@ export function CounterPreview({ close }: PreviewProps) {
 
   return (
     <ClearPreview close={close}>
-      <p className="xmb-kicker">Counter</p>
+      <p className="xmb-kicker">{item.year ?? column.label}</p>
+      <h2 className="xmb-heading">{item.label}</h2>
       <p className="mt-4 text-8xl tabular-nums">{count}</p>
       <button
         type="button"

@@ -3,6 +3,12 @@ import type { ModelDef } from "@/content/models"
 import { AboutIcon, ContactIcon, FunIcon, ProjectsIcon, SystemIcon } from "@/content/icons"
 import { aboutItems, contactItems, funItems, projectItems, systemItems } from "@/content/items"
 
+/** Browser tab title, and the suffix after an item name. */
+export const siteTitle = "Portfolio"
+
+/** Default description in the page metadata. */
+export const siteDescription = "A personal portfolio in the shape of a cross media bar."
+
 export const defaultItemColor = "#000"
 
 export type XmbItem = {
@@ -18,6 +24,12 @@ export type XmbItem = {
   tags?: string[]
   image?: string
   color?: string
+  /** Opened by link and project previews. */
+  href?: string
+  /** Source repository, shown beside `href` on a project preview. */
+  source?: string
+  /** Download offered by the about preview. Omit it to hide the button. */
+  resume?: { href: string; label: string }
   /** A model declared in `content/models.ts`. Omit it and the preview has no object. */
   model?: ModelDef
   activate?: (context: ItemActionContext) => void
@@ -28,6 +40,7 @@ export type ItemPatch = Partial<Omit<XmbItem, "id" | "activate">>
 export type PreviewProps = {
   close: () => void
   item: XmbItem
+  column: XmbColumn
 }
 
 export type PreviewComponent = ComponentType<PreviewProps>
@@ -98,7 +111,7 @@ export function findLocation(slug?: string[]): XmbLocation | null {
 }
 
 export function pathFor(columnId: string, itemId: string, itemIndex: number) {
-  if (columnId === "about" && itemIndex === 0) return "/"
+  if (columnId === columns[0]?.id && itemIndex === 0) return "/"
   if (itemIndex === 0) return `/${columnId}`
   return `/${columnId}/${itemId}`
 }
