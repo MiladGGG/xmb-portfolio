@@ -9,13 +9,13 @@ export const chessPortrait = "/placeholders/portrait.svg"
 export const chessElo = 1320
 
 /** How long the engine may think, in milliseconds. */
-export const chessThinkMs = 400
+export const chessThinkMs = 10
 
 export const chessInfo = "This is a chess engine, tuned to my skill level. Good luck..."
 
 export const chessRemarks: Record<ChessRemark, string> = {
   start: "You have White. I'll take Black.",
-  check: "I have you in check.",
+  check: "CHECK! 😏",
   win: "That's mate. You got me.",
   lose: "That's mate. I have this one.",
 }
