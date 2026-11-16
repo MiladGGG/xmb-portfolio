@@ -5,6 +5,9 @@ const threeEntry = path.join(process.cwd(), "lib/three-entry.mjs");
 
 const nextConfig: NextConfig = {
   /* config options here */
+  experimental: {
+    agentUpgrade: "security",
+  },
   allowedDevOrigins: ['127.62.170.85'],
 
   cacheComponents: true,
