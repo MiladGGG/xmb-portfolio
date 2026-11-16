@@ -9,7 +9,7 @@ export const chessPortrait = "/placeholders/portrait.svg"
 export const chessElo = 1320
 
 /** How long the engine may think, in milliseconds. */
-export const chessThinkMs = 10
+export const chessThinkMs = 100
 
 export const chessInfo = "This is a chess engine, tuned to my skill level. Good luck..."
 
