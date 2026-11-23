@@ -1,31 +1,5 @@
 @import "tailwindcss";
 
-/* Installed Helvetica is used when the machine has it. Otherwise TeX Gyre Heros. */
-@font-face {
-  font-family: Helvetica;
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src:
-    local("Helvetica"),
-    local("Helvetica Neue"),
-    local("HelveticaNeue"),
-    url("/fonts/texgyreheros-regular.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: Helvetica;
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src:
-    local("Helvetica Bold"),
-    local("Helvetica-Bold"),
-    local("Helvetica Neue Bold"),
-    local("HelveticaNeue-Bold"),
-    url("/fonts/texgyreheros-bold.woff2") format("woff2");
-}
-
 :root {
   --background: #000;
   --foreground: #dadada;
