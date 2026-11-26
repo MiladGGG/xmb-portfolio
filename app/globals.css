@@ -585,7 +585,6 @@ body {
   left: 0;
   color: var(--xmb-text, #f5f8ff);
   max-width: 360px;
-  overflow: hidden;
   font-size: 14px;
   line-height: 1;
   letter-spacing: 0.3px;
