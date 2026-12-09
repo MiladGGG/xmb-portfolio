@@ -35,15 +35,15 @@ export function AboutPreview({ close, item }: PreviewProps) {
     <ClearPreview close={close}>
       {item.year ? <p className="xmb-kicker">{item.year}</p> : null}
       <h2 className="xmb-heading">{item.label}</h2>
-      {item.summary ? <p className="mt-3 text-sm text-white/60">{item.summary}</p> : null}
+      {item.summary ? <p className="xmb-quiet">{item.summary}</p> : null}
       {item.image ? (
         <img src={item.image} alt="" className="mt-6 h-40 w-full max-w-md object-cover" />
       ) : null}
       {item.description ? (
-        <p className="mt-4 max-w-md text-center text-lg leading-relaxed text-white/78">{item.description}</p>
+        <p className="xmb-prose mt-4 max-w-md text-center">{item.description}</p>
       ) : null}
       {item.tags && item.tags.length > 0 ? (
-        <p className="mt-4 text-sm text-white/50">{item.tags.join("   ")}</p>
+        <p className="xmb-kicker mt-4">{item.tags.join("   ")}</p>
       ) : null}
       {resume ? (
         <button type="button" className="xmb-button is-follow" onClick={() => void downloadResume(resume.href)}>

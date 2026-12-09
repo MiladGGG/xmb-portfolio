@@ -19,13 +19,6 @@ type DetailPanelProps = {
   onWarmStep?: (done: number) => void
 }
 
-function ItemImage({ item }: { item: XmbItem }) {
-  if (!item.image) return null
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={item.image} alt="" className="h-full w-full object-cover" />
-  )
-}
 
 function Meta({ item }: { item: XmbItem }) {
   return (
@@ -38,6 +31,11 @@ function Meta({ item }: { item: XmbItem }) {
         <p className="xmb-text-dim mt-3 text-sm leading-relaxed font-light">{item.description}</p>
       ) : null}
       {item.summaryExtra}
+      {item.image ? (
+        <div className="my-5 w-full ">
+          <img src={item.image} alt="image preview" className="p-1 h-full bg-white/20 rounded-xl "/>
+        </div>
+      ) : null}
       {item.tags && item.tags.length > 0 ? (
         <p className="xmb-text-faint mt-4 text-[11px] tracking-[0.16em] uppercase">
           {item.tags.join("   ")}
@@ -143,11 +141,6 @@ export function DetailPanel({ item, layout, leaving, warm = false, onModelsReady
             onWarmStep={onWarmStep}
           />
           <div className={`${copyClass} flex min-w-0 items-center gap-4`}>
-            {item.image ? (
-              <div className="h-16 w-24 shrink-0 overflow-hidden">
-                <ItemImage item={item} />
-              </div>
-            ) : null}
             <div className="min-w-0">
               {item.year ? (
                 <p className="xmb-text-faint text-[10px] tracking-[0.16em] uppercase">{item.year}</p>
@@ -175,12 +168,9 @@ export function DetailPanel({ item, layout, leaving, warm = false, onModelsReady
         onModelsReady={onModelsReady}
         onWarmStep={onWarmStep}
       />
-      <div className={`${copyClass} xmb-panel-body ${item.model ? "has-model" : ""}`}>
-        {item.image ? (
-          <div className="mb-5 aspect-[16/10] w-full overflow-hidden">
-            <ItemImage item={item} />
-          </div>
-        ) : null}
+      <div
+        className={`${copyClass} xmb-panel-body ${item.model ? "has-model" : ""} rounded-2xl border border-white/10 bg-black/65 p-5 shadow-2xl`}
+      >
         <Meta item={item} />
       </div>
     </aside>

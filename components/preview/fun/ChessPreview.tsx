@@ -47,41 +47,46 @@ export function ChessPreview({ close, item }: PreviewProps) {
   return (
     <ClearPreview close={close}>
       <p className="xmb-kicker">{item.label}</p>
-      <p className="mt-2 text-sm tracking-[0.14em] text-white/60 uppercase tabular-nums">
-        Won {score.wins ?? "—"} · Lost {score.losses ?? "—"}
-      </p>
-      <div className="relative mt-14 flex items-center gap-3">
-        <img src={chessPortrait} alt="" className="h-12 w-12" />
-        {remark ? (
-          <p
-            key={remark.id}
-            className={`xmb-remark ${remark.kind === "win" || remark.kind === "lose" ? "is-final" : ""}`}
-            onAnimationEnd={() => setRemark((current) => (current?.id === remark.id ? null : current))}
-          >
-            {chessRemarks[remark.kind]}
-          </p>
-        ) : null}
-        <p className="text-lg font-light">{chessOpponent}</p>
-        <span className="group relative">
-          <button
-            type="button"
-            aria-describedby="chess-opponent-info"
-            className="xmb-button is-quiet is-icon"
-          >
-            i
-          </button>
-          <span
-            id="chess-opponent-info"
-            role="tooltip"
-            className="invisible absolute top-7 left-1/2 z-10 w-56 -translate-x-1/2 rounded-lg bg-white px-3 py-2 text-left text-xs leading-relaxed text-black group-hover:visible group-focus-within:visible"
-          >
-            {chessInfo}
-          </span>
-        </span>
+      <div className="flex items-center gap-10 justify-center p-3">
+
+
+              
+              <div className="relative flex items-center gap-3">
+                <img src={chessPortrait} alt="" className="h-12 w-12" />
+                {remark ? (
+                  <p
+                    key={remark.id}
+                    className={`xmb-remark ${remark.kind === "win" || remark.kind === "lose" ? "is-final" : ""}`}
+                    onAnimationEnd={() => setRemark((current) => (current?.id === remark.id ? null : current))}
+                  >
+                    {chessRemarks[remark.kind]}
+                  </p>
+                ) : null}
+                <p className="text-lg font-light">{chessOpponent}</p>
+                <span className="group relative">
+                  <button
+                    type="button"
+                    aria-describedby="chess-opponent-info"
+                    className="xmb-button is-quiet is-icon"
+                  >
+                    i
+                  </button>
+                  <span
+                    id="chess-opponent-info"
+                    role="tooltip"
+                    className="invisible absolute top-7 left-1/2 z-10 w-56 -translate-x-1/2 rounded-lg bg-white px-3 py-2 text-left text-xs leading-relaxed text-black group-hover:visible group-focus-within:visible"
+                  >
+                    {chessInfo}
+                  </span>
+                </span>
+              </div>
+
+        <p className="mt-2 text-sm tracking-[0.14em] text-white/60 uppercase tabular-nums">
+                Won {score.wins ?? "—"} · Lost {score.losses ?? "—"}
+              </p>
       </div>
-        <div className="mt-2 w-[min(58vh,520px)]">
-        <ChessGame onRemark={onRemark} onResult={onResult} />
-      </div>
+    <ChessGame onRemark={onRemark} onResult={onResult} />
+
     </ClearPreview>
   )
 }

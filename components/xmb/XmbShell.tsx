@@ -133,7 +133,7 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
   const item = mergeItem(sourceItem, overrides)
   const backdrop = item.color ?? theme.background
   const plate = settledColor ? backdrop : "#000"
-  const anchor = wide ? "28vw" : "22vw"
+  const anchor = wide ? "clamp(130px, 18vw, 280px)" : "22vw"
   const copy = loadingCopy()
   const imageTotal = openingImages().length
   const modelTotal = preloadModels ? openingModelDefs().length : 0
