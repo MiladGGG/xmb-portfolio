@@ -1,16 +1,10 @@
 "use client"
 
 import type { PreviewProps } from "@/content/site"
+import { CopyIcon } from "@/components/preview/CopyIcon"
+import { OpenLinkIcon } from "@/components/preview/OpenLinkIcon"
 import { PromptShell } from "@/components/preview/PromptShell"
 import { copyText } from "@/content/actions"
-
-function PlaceholderIcon() {
-  return (
-    <svg className="xmb-button-icon" viewBox="0 0 16 16" aria-hidden="true">
-      <rect x="2" y="2" width="12" height="12" rx="2" fill="currentColor" opacity="0.45" />
-    </svg>
-  )
-}
 
 export type LinkPreviewProps = PreviewProps & {
   link?: string | false
@@ -46,7 +40,7 @@ export function LinkPreview({ close, item, column, link, source, copy }: LinkPre
                   close()
                 }}
               >
-                <PlaceholderIcon />
+                <OpenLinkIcon />
                 Open in new tab
               </button>
             ) : null}
@@ -58,7 +52,7 @@ export function LinkPreview({ close, item, column, link, source, copy }: LinkPre
                 className="xmb-button is-source"
                 onClick={close}
               >
-                <PlaceholderIcon />
+                <OpenLinkIcon />
                 Open source
               </a>
             ) : null}
@@ -68,7 +62,7 @@ export function LinkPreview({ close, item, column, link, source, copy }: LinkPre
                 className="xmb-button !bg-white/15 !text-white"
                 onClick={copyText(copyValue)}
               >
-                <PlaceholderIcon />
+                <CopyIcon />
                 Copy to clipboard
               </button>
             ) : null}

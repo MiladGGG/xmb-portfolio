@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import type { PreviewProps } from "@/content/site"
 import { ChessGame, type ChessResult } from "@/components/preview/fun/ChessGame"
 import { ClearPreview } from "@/components/preview/ClearPreview"
-import { chessInfo, chessOpponent, chessPortrait, chessRemarks, type ChessRemark } from "@/content/chess"
+import { OverviewIcon } from "@/components/xmb/icons"
+import { chessOpponent, chessRemarks, type ChessRemark } from "@/content/chess"
 
 type ChessScore = { wins: number | null; losses: number | null }
 
@@ -52,7 +53,9 @@ export function ChessPreview({ close, item }: PreviewProps) {
 
               
               <div className="relative flex items-center gap-3">
-                <img src={chessPortrait} alt="" className="h-12 w-12" />
+                <span className="grid h-12 w-12 place-items-center text-white">
+                  <OverviewIcon />
+                </span>
                 {remark ? (
                   <p
                     key={remark.id}
@@ -63,22 +66,6 @@ export function ChessPreview({ close, item }: PreviewProps) {
                   </p>
                 ) : null}
                 <p className="text-lg font-light">{chessOpponent}</p>
-                <span className="group relative">
-                  <button
-                    type="button"
-                    aria-describedby="chess-opponent-info"
-                    className="xmb-button is-quiet is-icon"
-                  >
-                    i
-                  </button>
-                  <span
-                    id="chess-opponent-info"
-                    role="tooltip"
-                    className="invisible absolute top-7 left-1/2 z-10 w-56 -translate-x-1/2 rounded-lg bg-white px-3 py-2 text-left text-xs leading-relaxed text-black group-hover:visible group-focus-within:visible"
-                  >
-                    {chessInfo}
-                  </span>
-                </span>
               </div>
 
         <p className="mt-2 text-sm tracking-[0.14em] text-white/60 uppercase tabular-nums">

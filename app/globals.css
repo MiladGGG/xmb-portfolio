@@ -488,36 +488,6 @@ body {
   color: color-mix(in srgb, var(--xmb-text, #f5f8ff) 48%, transparent);
 }
 
-.xmb-controls {
-  position: absolute;
-  z-index: 30;
-  bottom: 1.75rem;
-  left: 1.75rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--xmb-text, #f5f8ff);
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  text-shadow: 1px 1px 3px black;
-  opacity: 0.75;
-  transition: opacity 420ms ease;
-}
-
-.xmb-controls.is-faded {
-  opacity: 0.35;
-}
-
-.xmb-control {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
 .xmb-keycap {
   display: inline-flex;
   align-items: center;
@@ -531,28 +501,6 @@ body {
   font-size: 0.7rem;
   letter-spacing: 0.04em;
   white-space: nowrap;
-}
-
-.xmb-control .is-touch {
-  display: none;
-}
-
-@media (pointer: coarse) {
-  .xmb-control .is-keys {
-    display: none;
-  }
-
-  .xmb-control .is-touch {
-    display: inline;
-  }
-}
-
-@media (max-width: 1099px) {
-  .xmb-controls {
-    top: 1.5rem;
-    bottom: auto;
-    left: 1.75rem;
-  }
 }
 
 @media (max-width: 1099px) {
@@ -669,6 +617,10 @@ body {
   opacity: 1;
 }
 
+.xmb-copy.is-action {
+  cursor: pointer;
+}
+
 .xmb-copy.is-leaving,
 .xmb-shape.is-leaving {
   opacity: 0;
@@ -756,7 +708,7 @@ aside.is-leaving {
   bottom: calc(100% + 10px);
   left: 0;
   width: max-content;
-  max-width: 230px;
+  max-width: 380px;
   margin: 0;
   padding: 9px 13px 10px;
   border: 1px solid rgba(255, 255, 255, 0.16);

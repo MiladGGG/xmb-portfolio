@@ -28,23 +28,19 @@ export function ProjectsIcon() {
 
 export function FunIcon() {
   return (
-    <Glyph>
-      <path d="M21 6.2 24.4 16.4h10.6L26.6 22.6 29.8 32.8 21 26.8 12.2 32.8 15.4 22.6 7 16.4h10.6z" />
+    <Glyph viewBox="-117.4 -117.4 1258.8 1258.8">
+      <path d="M512 800l-218.688 114.944a41.6 41.6 0 0 1-60.288-43.776l41.792-243.52-176.96-172.416a41.6 41.6 0 0 1 23.04-70.912l244.48-35.52L474.688 127.36a41.6 41.6 0 0 1 74.56 0l109.376 221.504 244.48 35.52a41.6 41.6 0 0 1 23.04 70.912l-176.96 172.416 41.792 243.52a41.6 41.6 0 0 1-60.352 43.776L512 800z" />
     </Glyph>
   )
 }
 
 export function SystemIcon() {
   return (
-    <Glyph>
-      <circle cx="21" cy="21" r="4" />
-      <path
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        d="M21 7.2v3.4M21 31.4V34.8M7.2 21h3.4M31.4 21h3.4M11.2 11.2l2.4 2.4M28.4 28.4l2.4 2.4M30.8 11.2l-2.4 2.4M13.6 28.4l-2.4 2.4"
-      />
+    <Glyph fill="none">
+      <path d="M8 14h26M8 21h26M8 28h26" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      <circle cx="15.2" cy="14" r="2.6" fill="currentColor" />
+      <circle cx="26.2" cy="21" r="2.6" fill="currentColor" />
+      <circle cx="18.6" cy="28" r="2.6" fill="currentColor" />
     </Glyph>
   )
 }
@@ -52,7 +48,8 @@ export function SystemIcon() {
 export function ContactIcon() {
   return (
     <Glyph>
-      <path fillRule="evenodd" d="M5.5 11.5h31v19h-31v-19zm3.2 3.1 12.3 8.1 12.3-8.1V27h-24.6V14.6z" />
+      <path d="M7.2 10.4c0-1.3 1.1-2.4 2.4-2.4h13.2c1.3 0 2.4 1.1 2.4 2.4v8.2c0 1.3-1.1 2.4-2.4 2.4h-5.4l-4.8 4.2v-4.2H9.6c-1.3 0-2.4-1.1-2.4-2.4v-8.2z" />
+      <path d="M18.6 16.8c0-1.2 1-2.2 2.2-2.2h12c1.2 0 2.2 1 2.2 2.2v7.4c0 1.2-1 2.2-2.2 2.2h-3.4v3.6l-4.2-3.6h-4.4c-1.2 0-2.2-1-2.2-2.2v-7.4z" />
     </Glyph>
   )
 }

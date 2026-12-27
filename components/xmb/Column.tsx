@@ -1,7 +1,6 @@
 "use client"
 
 import type { XmbColumn } from "@/content/site"
-import { ItemIcon } from "@/components/xmb/icons"
 
 const SLOT = 122
 
@@ -98,6 +97,7 @@ export function Column({
           {column.items.map((item, index) => {
             const selected = active && index === itemIndex
             const distance = index - itemIndex
+            const Icon = item.icon
             return (
               <button
                 key={item.id}
@@ -121,7 +121,7 @@ export function Column({
                 onPointerEnter={pulse}
               >
                 <span className="mark">
-                  <ItemIcon />
+                  <Icon />
                 </span>
                 <span className="copy">
                   <span className="label-row">

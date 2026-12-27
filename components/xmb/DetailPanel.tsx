@@ -15,6 +15,7 @@ type DetailPanelProps = {
   layout: "side" | "dock"
   leaving: boolean
   warm?: boolean
+  onActivate?: () => void
   onModelsReady?: () => void
   onWarmStep?: (done: number) => void
 }
@@ -116,15 +117,43 @@ function ModelSlot({
   )
 }
 
-export function DetailPanel({ item, layout, leaving, warm = false, onModelsReady, onWarmStep }: DetailPanelProps) {
+function usePanelActivate(enabled: boolean, onActivate?: () => void) {
+  const start = useRef<{ x: number; y: number } | null>(null)
+
+  return {
+    onPointerDown(event: { clientX: number; clientY: number }) {
+      start.current = { x: event.clientX, y: event.clientY }
+    },
+    onClick(event: { clientX: number; clientY: number }) {
+      if (!enabled || !onActivate) return
+      const origin = start.current
+      start.current = null
+      if (origin && Math.hypot(event.clientX - origin.x, event.clientY - origin.y) > 6) return
+      if (window.getSelection()?.toString()) return
+      onActivate()
+    },
+  }
+}
+
+export function DetailPanel({
+  item,
+  layout,
+  leaving,
+  warm = false,
+  onActivate,
+  onModelsReady,
+  onWarmStep,
+}: DetailPanelProps) {
   const [shown, setShown] = useState(false)
+  const canActivate = Boolean(item.activate) && !leaving
+  const panelActivate = usePanelActivate(canActivate, onActivate)
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => setShown(true))
     return () => window.cancelAnimationFrame(frame)
   }, [])
 
-  const copyClass = `xmb-copy ${leaving ? "is-leaving" : shown ? "is-in" : ""}`
+  const copyClass = `xmb-copy ${leaving ? "is-leaving" : shown ? "is-in" : ""} ${canActivate ? "is-action" : ""}`
 
   if (layout === "dock") {
     return (
@@ -140,7 +169,11 @@ export function DetailPanel({ item, layout, leaving, warm = false, onModelsReady
             onModelsReady={onModelsReady}
             onWarmStep={onWarmStep}
           />
-          <div className={`${copyClass} flex min-w-0 items-center gap-4`}>
+          <div
+            className={`${copyClass} flex min-w-0 items-center gap-4`}
+            onPointerDown={panelActivate.onPointerDown}
+            onClick={panelActivate.onClick}
+          >
             <div className="min-w-0">
               {item.year ? (
                 <p className="xmb-text-faint text-[10px] tracking-[0.16em] uppercase">{item.year}</p>
@@ -170,6 +203,8 @@ export function DetailPanel({ item, layout, leaving, warm = false, onModelsReady
       />
       <div
         className={`${copyClass} xmb-panel-body ${item.model ? "has-model" : ""} rounded-2xl border border-white/10 bg-black/65 p-5 shadow-2xl`}
+        onPointerDown={panelActivate.onPointerDown}
+        onClick={panelActivate.onClick}
       >
         <Meta item={item} />
       </div>

@@ -1,5 +1,5 @@
 import { columns } from "@/content/site"
-import type { ModelDef } from "@/content/models"
+import { models as registeredModels, type ModelDef } from "@/content/models"
 
 /** Flip this off to open the site immediately, with no loading screen. */
 export const loadingScreen = true
@@ -22,16 +22,17 @@ export const preloadModels = true
 export function openingModelDefs() {
   const models: ModelDef[] = []
   const seen = new Set<string>()
-  for (const column of columns) {
-    for (const item of column.items) {
-      const model = item.model
-      if (!model?.src) continue
-      const key = `${model.src}@${model.scale ?? 1}`
-      if (seen.has(key)) continue
-      seen.add(key)
-      models.push(model)
-    }
+  const add = (model?: ModelDef) => {
+    if (!model?.src) return
+    const key = `${model.src}@${model.scale ?? 1}`
+    if (seen.has(key)) return
+    seen.add(key)
+    models.push(model)
   }
+  for (const column of columns) {
+    for (const item of column.items) add(item.model)
+  }
+  for (const model of registeredModels) add(model)
   return models
 }
 

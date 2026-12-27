@@ -1,6 +1,4 @@
-function IconPlaceholder() {
-  return <span aria-hidden className="xmb-button-icon" />
-}
+import { OpenLinkIcon } from "@/components/preview/OpenLinkIcon"
 
 type ProjectActionsProps = {
   link?: string
@@ -19,7 +17,7 @@ export function ProjectActions({ link, source }: ProjectActionsProps) {
           rel="noreferrer"
           className="xmb-button"
         >
-          <IconPlaceholder />
+          <OpenLinkIcon />
           Open link
         </a>
       ) : null}
@@ -30,7 +28,7 @@ export function ProjectActions({ link, source }: ProjectActionsProps) {
           rel="noreferrer"
           className="xmb-button is-source"
         >
-          <IconPlaceholder />
+          <OpenLinkIcon />
           Open source
         </a>
       ) : null}

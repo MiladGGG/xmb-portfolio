@@ -32,6 +32,8 @@ export type XmbItem = {
   resume?: { href: string; label: string }
   /** A model declared in `content/models.ts`. Omit it and the preview has no object. */
   model?: ModelDef
+  /** Icon shown beside the item in the column. */
+  icon: ComponentType
   activate?: (context: ItemActionContext) => void
 }
 

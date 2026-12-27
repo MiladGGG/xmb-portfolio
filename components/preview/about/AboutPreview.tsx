@@ -28,8 +28,8 @@ async function downloadResume(href: string) {
 export function AboutPreview({ close, item }: PreviewProps) {
   const resume = item.resume
   useEffect(() => {
-    unlockTrophy("aboutTrophy")
-  }, [])
+    if (item.id === "intro") unlockTrophy("aboutTrophy")
+  }, [item.id])
 
   return (
     <ClearPreview close={close}>
@@ -45,6 +45,7 @@ export function AboutPreview({ close, item }: PreviewProps) {
       {item.tags && item.tags.length > 0 ? (
         <p className="xmb-kicker mt-4">{item.tags.join("   ")}</p>
       ) : null}
+      {item.summaryExtra}
       {resume ? (
         <button type="button" className="xmb-button is-follow" onClick={() => void downloadResume(resume.href)}>
           <svg className="xmb-button-icon" viewBox="0 0 16 16" aria-hidden="true">
@@ -56,7 +57,6 @@ export function AboutPreview({ close, item }: PreviewProps) {
           {resume.label}
         </button>
       ) : null}
-      {item.summaryExtra}
     </ClearPreview>
   )
 }

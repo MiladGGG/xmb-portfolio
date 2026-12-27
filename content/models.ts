@@ -1,6 +1,13 @@
-import toast from "react-hot-toast"
+import { unlockTrophy } from "@/components/trophies/trophies"
 
 export type ModelIdle = "orbit" | "spin" | "look" | "bounce" | "breathe" | "sway" | "drift"
+
+type ModelSwap = () => void
+let modelSwap: ModelSwap | null = null
+
+export function setModelSwap(handler: ModelSwap | null) {
+  modelSwap = handler
+}
 
 export type ModelCredit = {
   title: string
@@ -42,7 +49,10 @@ export const retroMonitor: ModelDef = {
   src: "/models/face-screen.glb",
   idle: "look",
   scale: 1.0,
-  onClick: () => toast.success("Monitor"),
+  onClick: () => {
+    unlockTrophy("bsodTrophy")
+    modelSwap?.()
+  },
   credit: {
     title: "Retro Computer Monitor",
     author: "Griffin Keller",
@@ -52,25 +62,18 @@ export const retroMonitor: ModelDef = {
   },
 }
 
-export const moaiHead: ModelDef = {
-  id: "moai-head",
-  src: "/models/moai.glb",
+export const bsodMonitor: ModelDef = {
+  id: "bsod-monitor",
+  src: "/models/bsod.glb",
   idle: "look",
-  scale: 1.5,
-  credit: {
-    title: "Moai Stylized Hard Surface Stone Head Game Ready",
-    author: "Pit.cl0103",
-    sourceUrl: "https://skfb.ly/pOowo",
-    license: "Creative Commons Attribution",
-    licenseUrl: "http://creativecommons.org/licenses/by/4.0/",
-  },
+  scale: 1.0,
 }
 
 export const email: ModelDef = {
   id: "email",
-  src: "/models/3d_icons__email.glb",
-  idle: "orbit",
-  scale: 1.3,
+  src: "/models/email.glb",
+  idle: "sway",
+  scale: 1.1,
   credit: {
     title: "3D icons / Email",
     author: "Sparrow",
@@ -78,6 +81,20 @@ export const email: ModelDef = {
     license: "Creative Commons Attribution",
     licenseUrl: "http://creativecommons.org/licenses/by/4.0/",
   },
+}
+
+export const linkedin: ModelDef = {
+  id: "linkedin",
+  src: "/models/linkedin.glb",
+  idle: "sway",
+  scale: 1.1,
+}
+
+export const github: ModelDef = {
+  id: "github",
+  src: "/models/github.glb",
+  idle: "sway",
+  scale: 1.1,
 }
 
 export const boxingGloves: ModelDef = {
@@ -123,6 +140,41 @@ export const neuralNetwork: ModelDef = {
 }
 
 
+export const laptop: ModelDef = {
+  id: "laptop",
+  src: "/models/laptop.glb",
+  idle: "bounce",
+  scale: 1.4,
+  credit: {
+    title: "Laptop",
+    author: "senthil123",
+    sourceUrl: "https://skfb.ly/oVx9z",
+    license: "Creative Commons Attribution",
+    licenseUrl: "http://creativecommons.org/licenses/by/4.0/",
+  },
+}
+
+export const kangaroo: ModelDef = {
+  id: "kangaroo",
+  src: "/models/kangaroo.glb",
+  idle: "spin",
+  scale: 1.5,
+  credit: {
+    title: "Kangaroo",
+    author: "rinaskylark",
+    sourceUrl: "https://skfb.ly/oTuLA",
+    license: "Creative Commons Attribution",
+    licenseUrl: "http://creativecommons.org/licenses/by/4.0/",
+  },
+}
+
+export const settingsCog: ModelDef = {
+  id: "settings-cog",
+  src: "/models/gear.glb",
+  idle: "spin",
+  scale: 1.2,
+}
+
 export const chessPiece: ModelDef = {
   id: "chess-piece",
   src: "/models/chess_pawn.glb",
@@ -140,13 +192,18 @@ export const chessPiece: ModelDef = {
 
 /** Every model the site can show. Add new ones here so their credits are listed. */
 export const models: ModelDef[] = [
-  trophyCup,
   retroMonitor,
-  moaiHead,
-  email,
-  boxingGloves,
+  bsodMonitor,
   emblem,
+  boxingGloves,
   camonote,
   neuralNetwork,
   chessPiece,
+  trophyCup,
+  email,
+  github,
+  linkedin,
+  laptop,
+  kangaroo,
+  settingsCog,
 ]

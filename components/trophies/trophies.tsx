@@ -29,7 +29,6 @@ function ensureLoaded() {
         bronze: "aboutTrophy",
         arrows: "arrowsTrophy",
         silver: "foundTrophy",
-        gold: "counterTrophy",
         platinum: "platinumTrophy",
       }
       const mapped = legacy[id] ?? id

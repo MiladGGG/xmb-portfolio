@@ -6,9 +6,9 @@ export type TrophyId =
   | "foundTrophy"
   | "themeTrophy"
   | "slowTrophy"
-  | "counterTrophy"
   | "konamiTrophy"
   | "chessTrophy"
+  | "bsodTrophy"
   | "platinumTrophy"
 
 export type Trophy = {
@@ -56,13 +56,6 @@ export const trophies: Trophy[] = [
     emoji: "🥈",
   },
   {
-    id: "counterTrophy",
-    rank: "Gold",
-    name: "Counted to 10",
-    detail: "The counter reached 10.",
-    emoji: "🥇",
-  },
-  {
     id: "konamiTrophy",
     rank: "Gold",
     name: "Konami code",
@@ -74,6 +67,13 @@ export const trophies: Trophy[] = [
     rank: "Gold",
     name: "Won at chess",
     detail: `Checkmated the ${chessElo}-rated opponent.`,
+    emoji: "🥇",
+  },
+  {
+    id: "bsodTrophy",
+    rank: "Gold",
+    name: "Blue Screen of Death",
+    detail: "What have you done?",
     emoji: "🥇",
   },
   {
