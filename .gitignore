@@ -46,3 +46,6 @@ next-env.d.ts
 
 # local Cursor rules
 /.cursor/
+
+# local VSCode settings
+.vscode/

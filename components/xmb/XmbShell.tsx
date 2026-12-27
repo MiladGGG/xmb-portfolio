@@ -19,7 +19,7 @@ import { SpeakerIcon } from "@/components/xmb/icons"
 import { Clock } from "@/components/xmb/Clock"
 import { Column } from "@/components/xmb/Column"
 import { DetailPanel } from "@/components/xmb/DetailPanel"
-import { GuideBubble } from "@/components/xmb/GuideBubble"
+import { ControlBar } from "@/components/xmb/ControlBar"
 import { UiHiddenProvider } from "@/components/xmb/ui-hidden"
 import { getMuted, getServerMuted, setMuted, subscribeMuted } from "@/components/xmb/mute"
 import { playConfirm, playMove } from "@/components/xmb/sounds"
@@ -95,6 +95,7 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
   const settings = useSettings()
   const theme = themeFrom(settings)
   const [settledColor, setSettledColor] = useState(false)
+  const [openedOnce, setOpenedOnce] = useState(false)
 
   const columnIndexRef = useRef(initialColumnIndex)
   const itemIndexRef = useRef(initialItemIndex)
@@ -321,6 +322,7 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
   const activate = useCallback((index = itemIndexRef.current) => {
     const source = columns[columnIndexRef.current]?.items[index]
     if (!source?.activate) return
+    setOpenedOnce(true)
     const current = mergeItem(source, overridesRef.current)
     current.activate?.({
       item: current,
@@ -487,8 +489,6 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
         <Clock />
       </header>
 
-      <GuideBubble />
-
       <p className="sr-only" aria-live="polite">
         {column.label}, {item.label}
       </p>
@@ -517,6 +517,8 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
           ))}
         </div>
       </div>
+
+      <ControlBar faded={openedOnce} />
 
       {(open || warmModels) && panel ? (
         <DetailPanel
