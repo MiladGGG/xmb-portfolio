@@ -1,5 +1,3 @@
-import { chessElo } from "@/content/chess"
-
 export type TrophyId =
   | "aboutTrophy"
   | "arrowsTrophy"
@@ -30,7 +28,7 @@ export const trophies: Trophy[] = [
   {
     id: "arrowsTrophy",
     rank: "Bronze",
-    name: "Used the arrows",
+    name: "Used the arrow keys",
     detail: "Moved through the menu with the arrow keys.",
     emoji: "🥉",
   },
@@ -52,8 +50,22 @@ export const trophies: Trophy[] = [
     id: "slowTrophy",
     rank: "Silver",
     name: "Used retro mode",
-    detail: "Turned on retro mode.",
+    detail: "Your CPU will thank you.",
     emoji: "🥈",
+  },
+  {
+    id: "bsodTrophy",
+    rank: "Gold",
+    name: "Blue Screen of Death",
+    detail: "Have you tried turning it off and on?",
+    emoji: "🥇",
+  },
+  {
+    id: "chessTrophy",
+    rank: "Gold",
+    name: "Checkmate",
+    detail: `Well played, rematch?`,
+    emoji: "🥇",
   },
   {
     id: "konamiTrophy",
@@ -63,24 +75,10 @@ export const trophies: Trophy[] = [
     emoji: "🥇",
   },
   {
-    id: "chessTrophy",
-    rank: "Gold",
-    name: "Won at chess",
-    detail: `Checkmated the ${chessElo}-rated opponent.`,
-    emoji: "🥇",
-  },
-  {
-    id: "bsodTrophy",
-    rank: "Gold",
-    name: "Blue Screen of Death",
-    detail: "What have you done?",
-    emoji: "🥇",
-  },
-  {
     id: "platinumTrophy",
     rank: "Platinum",
     name: "All of them",
-    detail: "Every other trophy is unlocked.",
+    detail: "Every other trophy is unlocked. Congratulations!",
     emoji: "🏆",
   },
 ]

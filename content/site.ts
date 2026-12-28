@@ -4,10 +4,14 @@ import { AboutIcon, ContactIcon, FunIcon, ProjectsIcon, SystemIcon } from "@/con
 import { aboutItems, contactItems, funItems, projectItems, systemItems } from "@/content/items"
 
 /** Browser tab title, and the suffix after an item name. */
-export const siteTitle = "Portfolio"
+export const siteTitle = "Milad"
+
+export function titleFor(label: string) {
+  return label === siteTitle ? siteTitle : `${label} - ${siteTitle}`
+}
 
 /** Default description in the page metadata. */
-export const siteDescription = "A personal portfolio in the shape of a cross media bar."
+export const siteDescription = "Full-Stack developer portfolio in a unique XMB style."
 
 export const defaultItemColor = "#000"
 

@@ -230,6 +230,18 @@ body {
   background: var(--xmb-text, #f5f8ff);
 }
 
+.xmb-loading-hint {
+  position: absolute;
+  bottom: calc(11vh + 1.25rem);
+  left: 50%;
+  width: min(26rem, calc(100% - 3rem));
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
 .xmb-clear-body {
   position: absolute;
   inset: 11vh 0;
@@ -334,13 +346,6 @@ body {
   width: 1rem;
   height: 1rem;
   flex: none;
-  background: currentColor;
-  opacity: 0.45;
-}
-
-.xmb-button svg.xmb-button-icon {
-  background: none;
-  opacity: 1;
 }
 
 .xmb-main {

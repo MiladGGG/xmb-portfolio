@@ -36,9 +36,9 @@ export const trophyCup: ModelDef = {
   idle: "spin",
   scale: 1.2,
   credit: {
-    title: "[Low Poly] Playstation Trophy",
-    author: "Eudes Tenório",
-    sourceUrl: "https://skfb.ly/6WMWo",
+    title: "Trophy",
+    author: "Urielgc",
+    sourceUrl: "https://sketchfab.com/3d-models/trophy-cafed175700143669f1786dd04d84b6b",
     license: "Creative Commons Attribution",
     licenseUrl: "http://creativecommons.org/licenses/by/4.0/",
   },
@@ -121,7 +121,7 @@ export const emblem: ModelDef = {
 export const camonote: ModelDef = {
   id: "camonote",
   src: "/models/camonote.glb",
-  idle: "sway",
+  idle: "look",
   scale: 1.2,
 }
 
@@ -132,8 +132,8 @@ export const neuralNetwork: ModelDef = {
   scale: 1.8,
   credit: {
     title: "Neural Network Statue",
-    author: "Nixak",
-    sourceUrl: "https://skfb.ly/6SWAt",
+    author: "yanix",
+    sourceUrl: "https://sketchfab.com/3d-models/neural-network-statue-48047d376e664ed18595395a6e60f100",
     license: "Creative Commons Attribution",
     licenseUrl: "http://creativecommons.org/licenses/by/4.0/",
   },
@@ -183,12 +183,18 @@ export const chessPiece: ModelDef = {
   credit: {
     title: "Chess Piece - King",
     author: "danielpaulse",
-    sourceUrl: "https://skfb.ly/6SAJH",
-    license: "Creative Commons Attribution",
-    licenseUrl: "http://creativecommons.org/licenses/by/4.0/",
+    sourceUrl: "https://sketchfab.com/3d-models/chess-piece-king-b3e64d44d32b4fb8916f4693460504c5",
+    license: "Creative Commons Attribution-ShareAlike",
+    licenseUrl: "http://creativecommons.org/licenses/by-sa/4.0/",
   },
 }
 
+export const cat: ModelDef = {
+  id: "cat",
+  src: "/models/cat.glb",
+  idle: "look",
+  scale: 1.3,
+}
 
 /** Every model the site can show. Add new ones here so their credits are listed. */
 export const models: ModelDef[] = [
@@ -206,4 +212,5 @@ export const models: ModelDef[] = [
   laptop,
   kangaroo,
   settingsCog,
+  cat,
 ]

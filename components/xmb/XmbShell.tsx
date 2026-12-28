@@ -5,7 +5,7 @@ import { Toaster } from "@/components/trophies/trophies"
 import {
   columns,
   pathFor,
-  siteTitle,
+  titleFor,
   type ItemPatch,
   type PreviewComponent,
   type XmbColumn,
@@ -277,7 +277,7 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
     if (window.location.pathname !== path) {
       window.history.replaceState(null, "", path)
     }
-    document.title = `${current.label} — ${siteTitle}`
+    document.title = titleFor(current.label)
   }, [columnIndex, itemIndex, overrides])
 
   const focusColumn = useCallback((next: number) => {
@@ -564,6 +564,7 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
             </div>
             <p className="xmb-quiet">{percent}%</p>
           </div>
+          <p className="xmb-loading-hint xmb-text-faint">{copy.hint}</p>
           <div className="xmb-clear-rule is-bottom" />
         </div>
       ) : null}

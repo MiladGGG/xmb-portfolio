@@ -10,6 +10,7 @@ export function loadingCopy() {
   return {
     kicker: item?.year ?? "Loading",
     heading: item?.label ?? "Loading",
+    hint: "Loading the 3D models for this experience. If things feel slow, try turning on Retro mode in Settings.",
   }
 }
 

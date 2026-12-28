@@ -17,12 +17,6 @@ export function copyText(text: string) {
   }
 }
 
-export function setColor(color: string) {
-  return ({ update }: ItemActionContext) => {
-    update({ color })
-  }
-}
-
 export function openPreview(preview: PreviewComponent) {
   return ({ item, present }: ItemActionContext) => {
     playConfirm(getMuted())

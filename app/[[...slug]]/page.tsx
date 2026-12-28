@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { XmbShell } from "@/components/xmb/XmbShell";
-import { columns, findLocation, siteTitle } from "@/content/site";
+import { columns, findLocation, siteTitle, titleFor } from "@/content/site";
 
 type CatchAllProps = {
   params: Promise<{ slug?: string[] }>;
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: CatchAllProps): Promise<Metad
   const location = findLocation(slug);
   if (!location) return { title: { absolute: siteTitle } };
   return {
-    title: location.item.label,
+    title: { absolute: titleFor(location.item.label) },
     description: location.item.description ?? location.column.label,
   };
 }
