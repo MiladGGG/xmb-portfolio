@@ -1,5 +1,6 @@
 import { connection } from "next/server"
-import { chessScoreConfigured, readChessScore, recordChessScore } from "@/lib/chess-score"
+import { readChessScore, recordChessScore } from "@/lib/chess-score"
+import { redisConfigured } from "@/lib/redis"
 
 export async function GET() {
   await connection()
@@ -19,7 +20,7 @@ export async function POST(request: Request) {
   if (result !== "win" && result !== "loss") {
     return Response.json({ error: "Expected win or loss." }, { status: 400 })
   }
-  if (!chessScoreConfigured()) {
+  if (!redisConfigured()) {
     return Response.json({ error: "Chess score database is not configured." }, { status: 503 })
   }
   try {

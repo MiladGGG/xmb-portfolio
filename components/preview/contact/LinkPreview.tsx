@@ -1,22 +1,15 @@
 "use client"
 
-import type { PreviewProps } from "@/content/site"
 import { CopyIcon } from "@/components/preview/CopyIcon"
 import { OpenLinkIcon } from "@/components/preview/OpenLinkIcon"
 import { PromptShell } from "@/components/preview/PromptShell"
 import { copyText } from "@/content/actions"
+import type { PreviewProps } from "@/content/site"
 
-export type LinkPreviewProps = PreviewProps & {
-  link?: string | false
-  source?: string | false
-  copy?: string | false
-}
-
-export function LinkPreview({ close, item, column, link, source, copy }: LinkPreviewProps) {
-  const linkUrl = link === false ? undefined : (link ?? item.href)
-  const sourceUrl = source === false ? undefined : (source ?? item.source)
-  const copyValue =
-    copy === false ? undefined : (copy ?? (column.id === "projects" ? undefined : (linkUrl ?? sourceUrl)))
+export function LinkPreview({ close, item, column }: PreviewProps) {
+  const linkUrl = item.href
+  const sourceUrl = item.source
+  const copyValue = column.id === "projects" ? undefined : (linkUrl ?? sourceUrl)
   const hasActions = Boolean(linkUrl || sourceUrl || copyValue)
 
   return (
@@ -69,7 +62,7 @@ export function LinkPreview({ close, item, column, link, source, copy }: LinkPre
           </div>
         </>
       ) : (
-        <p className="xmb-quiet">{item.label} has no link yet.</p>
+        <p className="xmb-quiet">No link available</p>
       )}
     </PromptShell>
   )

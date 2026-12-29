@@ -331,12 +331,6 @@ body {
   background: rgb(255 255 255 / 0.15);
 }
 
-.xmb-button.is-icon {
-  width: 1.75rem;
-  height: 1.75rem;
-  padding: 0;
-}
-
 .xmb-button.is-follow {
   margin-top: 1rem;
 }
@@ -665,19 +659,6 @@ aside.is-leaving {
   }
 }
 
-.xmb-pop {
-  animation: xmb-pop 280ms ease;
-}
-
-@keyframes xmb-pop {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 @keyframes custom-enter {
   from {
     opacity: 0;
@@ -793,7 +774,6 @@ aside.is-leaving {
   }
 
   .xmb-item.is-selected .label,
-  .xmb-pop,
   .xmb-shape,
   .xmb-shape.is-ready,
   .xmb-preview,

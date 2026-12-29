@@ -18,7 +18,9 @@ export const overviewTutorial = (
         </li>
       ))}
     </ul>
-    <p className="xmb-text-dim mt-3 text-xs leading-relaxed">You can also exclusively use your mouse to navigate the site. <br />
-      On mobile, tapping and scrolling will also work.</p>
+    <p className="xmb-text-dim mt-3 text-xs leading-relaxed">
+      You can also exclusively use your mouse to navigate the site. <br />
+      On mobile, tapping and scrolling will also work.
+    </p>
   </div>
 )

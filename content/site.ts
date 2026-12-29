@@ -13,8 +13,6 @@ export function titleFor(label: string) {
 /** Default description in the page metadata. */
 export const siteDescription = "Full-Stack developer portfolio in a unique XMB style."
 
-export const defaultItemColor = "#000"
-
 export type XmbItem = {
   id: string
   label: string
@@ -27,13 +25,14 @@ export type XmbItem = {
   summaryExtra?: ReactNode
   tags?: string[]
   image?: string
-  color?: string
   /** Opened by link and project previews. */
   href?: string
   /** Source repository, shown beside `href` on a project preview. */
   source?: string
   /** Download offered by the about preview. Omit it to hide the button. */
   resume?: { href: string; label: string }
+  /** Background colour while this item is selected. Defaults to the theme background. */
+  color?: string
   /** A model declared in `content/models.ts`. Omit it and the preview has no object. */
   model?: ModelDef
   /** Icon shown beside the item in the column. */
@@ -41,7 +40,12 @@ export type XmbItem = {
   activate?: (context: ItemActionContext) => void
 }
 
-export type ItemPatch = Partial<Omit<XmbItem, "id" | "activate">>
+export type XmbColumn = {
+  id: string
+  label: string
+  icon: ComponentType
+  items: XmbItem[]
+}
 
 export type PreviewProps = {
   close: () => void
@@ -53,15 +57,7 @@ export type PreviewComponent = ComponentType<PreviewProps>
 
 export type ItemActionContext = {
   item: XmbItem
-  update: (patch: ItemPatch) => void
   present: (preview: PreviewComponent, item: XmbItem) => void
-}
-
-export type XmbColumn = {
-  id: string
-  label: string
-  icon: ComponentType
-  items: XmbItem[]
 }
 
 export const columns: XmbColumn[] = [

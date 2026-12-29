@@ -1,8 +1,8 @@
 "use client"
 
-import type { PreviewProps } from "@/content/site"
 import { ClearPreview } from "@/components/preview/ClearPreview"
 import { models, type ModelCredit } from "@/content/models"
+import type { PreviewProps } from "@/content/site"
 
 function CreditLine({ credit }: { credit: ModelCredit }) {
   const title = credit.sourceUrl ? (

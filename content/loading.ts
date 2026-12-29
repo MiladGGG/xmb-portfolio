@@ -1,8 +1,14 @@
-import { columns } from "@/content/site"
 import { models as registeredModels, type ModelDef } from "@/content/models"
+import { columns } from "@/content/site"
 
 /** Flip this off to open the site immediately, with no loading screen. */
 export const loadingScreen = true
+
+/**
+ * Draw every model in the preview canvas while the loading screen is up.
+ * Ignored when `loadingScreen` is false.
+ */
+export const preloadModels = true
 
 /** The loading screen uses the same kicker and heading as the first item's clear preview. */
 export function loadingCopy() {
@@ -13,12 +19,6 @@ export function loadingCopy() {
     hint: "Loading the 3D models for this experience. If things feel slow, try turning on Retro mode in Settings.",
   }
 }
-
-/**
- * Draw every model in the preview canvas while the loading screen is up.
- * Ignored when `loadingScreen` is false.
- */
-export const preloadModels = true
 
 export function openingModelDefs() {
   const models: ModelDef[] = []

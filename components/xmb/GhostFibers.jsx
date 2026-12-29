@@ -5,7 +5,7 @@
 // https://reactbits.dev/backgrounds/ghost-fibers
 // https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 
 import './GhostFibers.css';
 
@@ -625,9 +625,11 @@ const GhostFibers = ({
     dpr
   };
   const settingsRef = useRef(settings);
-  settingsRef.current = settings;
   const readyRef = useRef(onReady);
-  readyRef.current = onReady;
+  useLayoutEffect(() => {
+    settingsRef.current = settings;
+    readyRef.current = onReady;
+  });
 
   useEffect(() => {
     const container = containerRef.current;

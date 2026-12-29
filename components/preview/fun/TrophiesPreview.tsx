@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import type { PreviewProps } from "@/content/site"
 import { ClearPreview } from "@/components/preview/ClearPreview"
 import {
   clearTrophies,
@@ -13,6 +12,7 @@ import {
   type TrophyId,
 } from "@/components/trophies/trophies"
 import { resetSettings } from "@/content/settings"
+import type { PreviewProps } from "@/content/site"
 
 export function TrophiesPreview({ close, item, column }: PreviewProps) {
   const unlocked = useTrophies()

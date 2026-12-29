@@ -2,15 +2,19 @@
 
 import { useSyncExternalStore } from "react"
 import toast, { Toaster } from "react-hot-toast"
-
 import { trophies, type Trophy, type TrophyId } from "@/content/trophies"
 
-export { Toaster }
-export { trophies }
-export type { Trophy, TrophyId }
+export { Toaster, trophies }
+export type { TrophyId }
 
 const storageKey = "xmb-trophies"
 const reportedKey = "xmb-trophy-reported"
+const legacyIds: Record<string, TrophyId> = {
+  bronze: "aboutTrophy",
+  arrows: "arrowsTrophy",
+  silver: "foundTrophy",
+  platinum: "platinumTrophy",
+}
 const listeners = new Set<() => void>()
 const pendingReports = new Map<TrophyId, Promise<void>>()
 const reportListeners = new Set<() => void>()
@@ -25,13 +29,7 @@ function ensureLoaded() {
     if (!Array.isArray(saved)) return
     const next: TrophyId[] = []
     for (const id of saved) {
-      const legacy: Record<string, TrophyId> = {
-        bronze: "aboutTrophy",
-        arrows: "arrowsTrophy",
-        silver: "foundTrophy",
-        platinum: "platinumTrophy",
-      }
-      const mapped = legacy[id] ?? id
+      const mapped = legacyIds[id] ?? id
       if (!trophies.some((trophy) => trophy.id === mapped)) continue
       const trophyId = mapped as TrophyId
       if (!next.includes(trophyId)) next.push(trophyId)
@@ -99,7 +97,7 @@ function sendTrophyCounts(ids: TrophyId[]) {
     if (!response.ok) return
     rememberReported(ids)
     reportListeners.forEach((listener) => listener())
-  })
+  }).catch(() => {})
 }
 
 export function subscribeTrophyReports(listener: () => void) {
@@ -159,21 +157,21 @@ export function unlockTrophy(id: Exclude<TrophyId, "platinumTrophy">) {
   }
 }
 
-export function subscribeTrophies(listener: () => void) {
+function subscribeTrophies(listener: () => void) {
   listeners.add(listener)
   return () => {
     listeners.delete(listener)
   }
 }
 
-export function getTrophies() {
+function getTrophies() {
   ensureLoaded()
   return unlocked
 }
 
 const serverTrophies: TrophyId[] = []
 
-export function getServerTrophies(): TrophyId[] {
+function getServerTrophies(): TrophyId[] {
   return serverTrophies
 }
 

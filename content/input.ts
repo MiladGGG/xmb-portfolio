@@ -1,6 +1,6 @@
 import { unlockTrophy } from "@/components/trophies/trophies"
 
-export type KeySequence = {
+type KeySequence = {
   keys: string[]
   onComplete: () => void
 }

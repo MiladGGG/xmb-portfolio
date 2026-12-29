@@ -1,21 +1,19 @@
 import { trophies, type TrophyId } from "@/content/trophies"
 import { asCount, redisCommand, redisConfigured, redisKey, redisPipeline } from "@/lib/redis"
 
-export const trophyCountIds: TrophyId[] = trophies.map((trophy) => trophy.id)
+const trophyCountIds: TrophyId[] = trophies.map((trophy) => trophy.id)
 
-export type TrophyCountId = TrophyId
-
-export type TrophyCounts = Record<TrophyCountId, number | null>
+export type TrophyCounts = Record<TrophyId, number | null>
 
 function emptyCounts(): TrophyCounts {
   return Object.fromEntries(trophyCountIds.map((id) => [id, null])) as TrophyCounts
 }
 
-function countKey(id: TrophyCountId) {
+function countKey(id: TrophyId) {
   return redisKey(`trophy:${id}`)
 }
 
-export function isTrophyCountId(id: unknown): id is TrophyCountId {
+export function isTrophyCountId(id: unknown): id is TrophyId {
   return typeof id === "string" && trophyCountIds.some((trophyId) => trophyId === id)
 }
 
@@ -30,7 +28,7 @@ export async function readTrophyCounts(): Promise<TrophyCounts> {
   return counts
 }
 
-export async function recordTrophyCounts(ids: TrophyCountId[]): Promise<TrophyCounts> {
+export async function recordTrophyCounts(ids: TrophyId[]): Promise<TrophyCounts> {
   if (!redisConfigured()) return emptyCounts()
   const unique = trophyCountIds.filter((id) => ids.includes(id))
   if (unique.length > 0) {

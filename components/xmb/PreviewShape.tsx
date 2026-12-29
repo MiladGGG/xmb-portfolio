@@ -2,20 +2,25 @@
 
 import { useEffect } from "react"
 import { Canvas, useThree } from "@react-three/fiber"
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js"
 import * as THREE from "three"
-import type { ModelDef } from "@/content/models"
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js"
 import { FramePace } from "@/components/xmb/FramePace"
 import { ItemModel } from "@/components/xmb/ItemModel"
-import { useSettings } from "@/content/settings"
 import { useUiHidden } from "@/components/xmb/ui-hidden"
+import type { ModelDef } from "@/content/models"
+import { useSettings } from "@/content/settings"
 
-const NORMAL_DPR: number = 1
-const SLOW_DPR = 0.5
+const NORMAL_DPR = 1
+const SLOW_DPR = 0.4
 
 type PreviewShapeProps = {
   model?: ModelDef
   onReady?: () => void
+}
+
+function setEnvironment(scene: THREE.Scene, environment: THREE.Texture | null, intensity: number) {
+  scene.environment = environment
+  scene.environmentIntensity = intensity
 }
 
 function SceneLights() {
@@ -26,34 +31,17 @@ function SceneLights() {
     const room = new RoomEnvironment()
     const pmrem = new THREE.PMREMGenerator(gl)
     const environment = pmrem.fromScene(room, 0.04).texture
-    scene.environment = environment
-    scene.environmentIntensity = 0.25
+    setEnvironment(scene, environment, 0.25)
     pmrem.dispose()
     room.dispose()
 
     return () => {
       environment.dispose()
-      if (scene.environment === environment) {
-        scene.environment = null
-        scene.environmentIntensity = 0
-      }
+      if (scene.environment === environment) setEnvironment(scene, null, 0)
     }
   }, [gl, scene])
 
-  return (
-    <>
-      <ambientLight intensity={3} />
-
-
-
-      <directionalLight position={[2.2, 3.2, 2.5]} intensity={0}>
-        <mesh>
-          <boxGeometry args={[0.15, 0.15, 0.15]} />
-          <meshBasicMaterial color="#33e0ff" />
-        </mesh>
-      </directionalLight>
-    </>
-  )
+  return <ambientLight intensity={3} />
 }
 
 export function PreviewShape({ model, onReady }: PreviewShapeProps) {

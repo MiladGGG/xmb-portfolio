@@ -30,25 +30,11 @@ export type ModelDef = {
   credit?: ModelCredit
 }
 
-export const trophyCup: ModelDef = {
-  id: "trophy",
-  src: "/models/trophy.glb",
-  idle: "spin",
-  scale: 1.2,
-  credit: {
-    title: "Trophy",
-    author: "Urielgc",
-    sourceUrl: "https://sketchfab.com/3d-models/trophy-cafed175700143669f1786dd04d84b6b",
-    license: "Creative Commons Attribution",
-    licenseUrl: "http://creativecommons.org/licenses/by/4.0/",
-  },
-}
-
 export const retroMonitor: ModelDef = {
   id: "retro-monitor",
   src: "/models/face-screen.glb",
   idle: "look",
-  scale: 1.0,
+  scale: 1,
   onClick: () => {
     unlockTrophy("bsodTrophy")
     modelSwap?.()
@@ -66,35 +52,42 @@ export const bsodMonitor: ModelDef = {
   id: "bsod-monitor",
   src: "/models/bsod.glb",
   idle: "look",
-  scale: 1.0,
+  scale: 1,
 }
 
-export const email: ModelDef = {
-  id: "email",
-  src: "/models/email.glb",
-  idle: "sway",
-  scale: 1.1,
+export const laptop: ModelDef = {
+  id: "laptop",
+  src: "/models/laptop.glb",
+  idle: "bounce",
+  scale: 1.4,
   credit: {
-    title: "3D icons / Email",
-    author: "Sparrow",
-    sourceUrl: "https://skfb.ly/6wtyp",
+    title: "Laptop",
+    author: "senthil123",
+    sourceUrl: "https://skfb.ly/oVx9z",
     license: "Creative Commons Attribution",
     licenseUrl: "http://creativecommons.org/licenses/by/4.0/",
   },
 }
 
-export const linkedin: ModelDef = {
-  id: "linkedin",
-  src: "/models/linkedin.glb",
-  idle: "sway",
-  scale: 1.1,
+export const emblem: ModelDef = {
+  id: "emblem",
+  src: "/models/usydemblem.glb",
+  idle: "spin",
+  scale: 1.3,
 }
 
-export const github: ModelDef = {
-  id: "github",
-  src: "/models/github.glb",
-  idle: "sway",
-  scale: 1.1,
+export const kangaroo: ModelDef = {
+  id: "kangaroo",
+  src: "/models/kangaroo.glb",
+  idle: "spin",
+  scale: 1.5,
+  credit: {
+    title: "Kangaroo",
+    author: "rinaskylark",
+    sourceUrl: "https://skfb.ly/oTuLA",
+    license: "Creative Commons Attribution",
+    licenseUrl: "http://creativecommons.org/licenses/by/4.0/",
+  },
 }
 
 export const boxingGloves: ModelDef = {
@@ -111,17 +104,10 @@ export const boxingGloves: ModelDef = {
   },
 }
 
-export const emblem: ModelDef = {
-  id: "emblem",
-  src: "/models/usydemblem.glb",
-  idle: "spin",
-  scale: 1.3,
-}
-
 export const camonote: ModelDef = {
   id: "camonote",
   src: "/models/camonote.glb",
-  idle: "look",
+  idle: "sway",
   scale: 1.2,
 }
 
@@ -139,40 +125,39 @@ export const neuralNetwork: ModelDef = {
   },
 }
 
+export const cat: ModelDef = {
+  id: "cat",
+  src: "/models/cat.glb",
+  idle: "look",
+  scale: 1.3,
+}
 
-export const laptop: ModelDef = {
-  id: "laptop",
-  src: "/models/laptop.glb",
-  idle: "bounce",
-  scale: 1.4,
+export const linkedin: ModelDef = {
+  id: "linkedin",
+  src: "/models/linkedin.glb",
+  idle: "sway",
+  scale: 1.1,
+}
+
+export const email: ModelDef = {
+  id: "email",
+  src: "/models/email.glb",
+  idle: "sway",
+  scale: 1.1,
   credit: {
-    title: "Laptop",
-    author: "senthil123",
-    sourceUrl: "https://skfb.ly/oVx9z",
+    title: "3D icons / Email",
+    author: "Sparrow",
+    sourceUrl: "https://skfb.ly/6wtyp",
     license: "Creative Commons Attribution",
     licenseUrl: "http://creativecommons.org/licenses/by/4.0/",
   },
 }
 
-export const kangaroo: ModelDef = {
-  id: "kangaroo",
-  src: "/models/kangaroo.glb",
-  idle: "spin",
-  scale: 1.5,
-  credit: {
-    title: "Kangaroo",
-    author: "rinaskylark",
-    sourceUrl: "https://skfb.ly/oTuLA",
-    license: "Creative Commons Attribution",
-    licenseUrl: "http://creativecommons.org/licenses/by/4.0/",
-  },
-}
-
-export const settingsCog: ModelDef = {
-  id: "settings-cog",
-  src: "/models/gear.glb",
-  idle: "spin",
-  scale: 1.2,
+export const github: ModelDef = {
+  id: "github",
+  src: "/models/github.glb",
+  idle: "sway",
+  scale: 1.1,
 }
 
 export const chessPiece: ModelDef = {
@@ -189,28 +174,42 @@ export const chessPiece: ModelDef = {
   },
 }
 
-export const cat: ModelDef = {
-  id: "cat",
-  src: "/models/cat.glb",
-  idle: "look",
-  scale: 1.3,
+export const trophyCup: ModelDef = {
+  id: "trophy",
+  src: "/models/trophy.glb",
+  idle: "spin",
+  scale: 1.2,
+  credit: {
+    title: "Trophy",
+    author: "Urielgc",
+    sourceUrl: "https://sketchfab.com/3d-models/trophy-cafed175700143669f1786dd04d84b6b",
+    license: "Creative Commons Attribution",
+    licenseUrl: "http://creativecommons.org/licenses/by/4.0/",
+  },
+}
+
+export const settingsCog: ModelDef = {
+  id: "settings-cog",
+  src: "/models/gear.glb",
+  idle: "spin",
+  scale: 1.2,
 }
 
 /** Every model the site can show. Add new ones here so their credits are listed. */
 export const models: ModelDef[] = [
   retroMonitor,
   bsodMonitor,
+  laptop,
   emblem,
+  kangaroo,
   boxingGloves,
   camonote,
   neuralNetwork,
-  chessPiece,
-  trophyCup,
+  cat,
+  linkedin,
   email,
   github,
-  linkedin,
-  laptop,
-  kangaroo,
+  chessPiece,
+  trophyCup,
   settingsCog,
-  cat,
 ]

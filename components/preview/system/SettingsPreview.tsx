@@ -1,8 +1,8 @@
 "use client"
 
-import type { PreviewProps } from "@/content/site"
 import { ClearPreview } from "@/components/preview/ClearPreview"
 import { selectTheme, setBackground, setSlowMode, themeFrom, themes, useSettings } from "@/content/settings"
+import type { PreviewProps } from "@/content/site"
 
 export function SettingsPreview({ close, item, column }: PreviewProps) {
   const settings = useSettings()

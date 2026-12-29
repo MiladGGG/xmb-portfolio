@@ -9,10 +9,6 @@ function scoreKey(name: "wins" | "losses") {
   return redisKey(`chess:${name}`)
 }
 
-export function chessScoreConfigured() {
-  return redisConfigured()
-}
-
 export async function readChessScore(): Promise<ChessScore> {
   if (!redisConfigured()) return { wins: null, losses: null }
   const result = await redisCommand(["MGET", scoreKey("wins"), scoreKey("losses")])

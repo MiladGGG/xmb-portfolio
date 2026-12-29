@@ -4,10 +4,38 @@ import { ChessPreview } from "@/components/preview/fun/ChessPreview"
 import { TrophiesPreview } from "@/components/preview/fun/TrophiesPreview"
 import { CreditsPreview } from "@/components/preview/system/CreditsPreview"
 import { SettingsPreview } from "@/components/preview/system/SettingsPreview"
+import {
+  ChessIcon,
+  CreditsIcon,
+  EducationIcon,
+  EmailIcon,
+  GithubIcon,
+  ItemIcon,
+  LinkedinIcon,
+  OverviewIcon,
+  SettingsIcon,
+  SuitcaseIcon,
+  TrophyIcon,
+  WorkIcon,
+} from "@/components/xmb/icons"
 import { copyText, openPreview } from "@/content/actions"
+import {
+  boxingGloves,
+  camonote,
+  cat,
+  chessPiece,
+  email,
+  emblem,
+  github,
+  kangaroo,
+  laptop,
+  linkedin,
+  neuralNetwork,
+  retroMonitor,
+  settingsCog,
+  trophyCup,
+} from "@/content/models"
 import { overviewTutorial } from "@/content/overview-tutorial"
-import { retroMonitor, trophyCup, boxingGloves, emblem, email, camonote, neuralNetwork, chessPiece, linkedin, github, laptop, kangaroo, settingsCog, cat} from "@/content/models"
-import { ChessIcon, CreditsIcon, EducationIcon, EmailIcon, GithubIcon, ItemIcon, LinkedinIcon, OverviewIcon, SettingsIcon, SuitcaseIcon, TrophyIcon, WorkIcon } from "@/components/xmb/icons"
 import type { XmbItem } from "@/content/site"
 
 const emailAddress = "me@miladggg.com"
@@ -29,8 +57,7 @@ export const aboutItems: XmbItem[] = [
     id: "work",
     label: "What I do",
     summary: "Skills",
-    description:
-      "I am a full-stack developer with a broad range of skills across software development. I am passionate about modern web development, and I am always learning new tools and languages. Examples of some of my work can be found on my resume or this site!",
+    description: "I am a full-stack developer with a broad range of skills across software development. I am passionate about modern web development, and I am always learning new tools and languages. Examples of some of my work can be found on my resume or this site!",
     tags: ["Full-Stack", "Web"],
     model: laptop,
     icon: WorkIcon,
@@ -52,8 +79,7 @@ export const aboutItems: XmbItem[] = [
     id: "place",
     label: "Open to work",
     summary: "Sydney",
-    description:
-      "Based in Sydney, Australia 🇦🇺. Open to on-site and remote work, and happy to relocate for the right role, including overseas. Feel free to contact me!",
+    description: "Based in Sydney, Australia 🇦🇺. Open to on-site and remote work, and happy to relocate for the right role, including overseas. Feel free to contact me!",
     color: "#003010",
     model: kangaroo,
     icon: SuitcaseIcon,
@@ -62,7 +88,7 @@ export const aboutItems: XmbItem[] = [
 ]
 
 export const projectItems: XmbItem[] = [
-    {
+  {
     id: "mma",
     label: "Fairfield MMA",
     year: "2026 - Present",
@@ -71,10 +97,10 @@ export const projectItems: XmbItem[] = [
     tags: ["Web", "Front-end", "Back-end"],
     image: "/previews/fairfieldmma.gif",
     href: "https://fairfieldmma.com",
-    icon: ItemIcon,
-    activate: openPreview(LinkPreview),
     color: "#332323",
     model: boxingGloves,
+    icon: ItemIcon,
+    activate: openPreview(LinkPreview),
   },
   {
     id: "camonote",
@@ -85,50 +111,47 @@ export const projectItems: XmbItem[] = [
     image: "/previews/camonote.gif",
     href: "https://camonote.miladggg.com",
     source: "https://github.com/miladggg/camo-note",
-    icon: ItemIcon,
-    activate: openPreview(LinkPreview),
     color: "#032c5a",
     model: camonote,
+    icon: ItemIcon,
+    activate: openPreview(LinkPreview),
   },
   {
     id: "neural-network",
     label: "Neural Network",
     summary: "From Scratch",
-    description:
-      "Drawing Recognition Neural Network created from scratch in Python and using Numpy. The user draws onto a canvas, and the Neural Network will attempt to classify it. The model can be manually trained for 5 outputs.",
+    description: "Drawing Recognition Neural Network created from scratch in Python and using Numpy. The user draws onto a canvas, and the Neural Network will attempt to classify it. The model can be manually trained for 5 outputs.",
     tags: ["Neural networks"],
     image: "/previews/neural-network.gif",
     source: "https://github.com/MiladGGG/cornelius-neural-network",
-    icon: ItemIcon,
-    activate: openPreview(LinkPreview),
     color: "#241808",
     model: neuralNetwork,
+    icon: ItemIcon,
+    activate: openPreview(LinkPreview),
   },
   {
     id: "maze",
     label: "Maze Bot",
     year: "2024",
     summary: "C++ & Arduino",
-    description:
-      "Worked on as a group project for a university task. Bot uses Arduino hardware. Developed smooth steering: Performs smooth turns rather than hard 90° turns, resulting in a large advantage.",
+    description: "Worked on as a group project for a university task. Bot uses Arduino hardware. Developed smooth steering: Performs smooth turns rather than hard 90° turns, resulting in a large advantage.",
     tags: ["C++", "Robotics"],
     image: "/previews/maze.gif",
     source: "https://github.com/MiladGGG/maze-navigation-bot",
+    color: "#06262a",
     icon: ItemIcon,
     activate: openPreview(LinkPreview),
-    color: "#06262a",
   },
   {
     id: "cats-vs-fruit",
     label: "Cats Vs Fruit",
     year: "2023",
     summary: "Unity 3D Game",
-    description:
-      "Tower Defense video game, created in 2023. This project was developed as a Multimedia HSC final project. Nominated for a SHAPE 2023 award.",
+    description: "Tower Defense video game, created in 2023. This project was developed as a Multimedia HSC final project. Nominated for a SHAPE 2023 award.",
     tags: ["C#", "Game"],
     image: "/previews/cats-vs-fruit.gif",
-    source: "https://github.com/MiladGGG/cats-vs-fruit",
     href: "https://drive.google.com/file/d/1s8L2dMWFBGmhHhdp3ad_opAOun_5LSwG",
+    source: "https://github.com/MiladGGG/cats-vs-fruit",
     model: cat,
     icon: ItemIcon,
     activate: openPreview(LinkPreview),
@@ -137,20 +160,18 @@ export const projectItems: XmbItem[] = [
     id: "steam-connect",
     label: "Steam Connect",
     summary: "Authentication",
-    description:
-      "OAuth authentication done using the popular gaming service, Steam. The site prompts a user to sign in via Steam, from there, the Steam API is used to retrieve and display account and inventory information.",
+    description: "OAuth authentication done using the popular gaming service, Steam. The site prompts a user to sign in via Steam, from there, the Steam API is used to retrieve and display account and inventory information.",
     tags: ["Web", "Authentication"],
     image: "/previews/steam-connect.gif",
+    color: "#191919",
     icon: ItemIcon,
     activate: openPreview(LinkPreview),
-    color: "#191919",
   },
   {
     id: "blog",
     label: "Blog",
     summary: "Personal Blog",
-    description:
-      "A small hub of my thoughts. Formerly hosted at miladggg.com. Before being replaced by this glorious site.",
+    description: "A small hub of my thoughts. Formerly hosted at miladggg.com. Before being replaced by this glorious site.",
     tags: ["Web"],
     image: "/previews/blog.png",
     href: "https://blog.miladggg.com",
@@ -160,13 +181,48 @@ export const projectItems: XmbItem[] = [
   },
 ]
 
+export const contactItems: XmbItem[] = [
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    summary: "Professional Profile",
+    description: "This is one of the best ways to reach me. Let's connect!",
+    tags: ["https://www.linkedin.com/in/milad-ghasembeigi/"],
+    href: "https://www.linkedin.com/in/milad-ghasembeigi/",
+    color: "#002654",
+    model: linkedin,
+    icon: LinkedinIcon,
+    activate: openPreview(LinkPreview),
+  },
+  {
+    id: "email",
+    label: "Email",
+    description: "Copy my email address to your clipboard.",
+    tags: [emailAddress],
+    model: email,
+    icon: EmailIcon,
+    activate: copyText(emailAddress),
+  },
+  {
+    id: "github",
+    label: "GitHub",
+    summary: "Code",
+    description: "Feel free to take a look at my projects. Please drop a star while you're there 😁.",
+    tags: ["https://github.com/MiladGGG"],
+    href: "https://github.com/MiladGGG",
+    color: "#191919",
+    model: github,
+    icon: GithubIcon,
+    activate: openPreview(LinkPreview),
+  },
+]
+
 export const funItems: XmbItem[] = [
   {
     id: "chess",
     label: "Play me in chess",
     summary: "In-browser game",
-    description:
-      "Play offline against a chess bot modelled after myself. You play as white. This is a chess engine tuned to my skill level. See if you can beat me! This page also keeps score of all site visitors who win/lose.",
+    description: "Play offline against a chess bot modelled after myself. You play as white. This is a chess engine tuned to my skill level. See if you can beat me! This page also keeps score of all site visitors who win/lose.",
     tags: ["Game"],
     model: chessPiece,
     icon: ChessIcon,
@@ -180,42 +236,6 @@ export const funItems: XmbItem[] = [
     model: trophyCup,
     icon: TrophyIcon,
     activate: openPreview(TrophiesPreview),
-  },
-]
-
-export const contactItems: XmbItem[] = [
-  {
-    id: "linkedin",
-    label: "LinkedIn",
-    description: "This is one of the best ways to reach me. Let's connect!",
-    summary: "Professional Profile",
-    href: "https://www.linkedin.com/in/milad-ghasembeigi/",
-    tags: ["https://www.linkedin.com/in/milad-ghasembeigi/"],
-    icon: LinkedinIcon,
-    activate: openPreview(LinkPreview),
-    model: linkedin,
-    color: "#002654",
-  },
-  {
-    id: "email",
-    label: "Email",
-    description: `Copy my email address to your clipboard.`,
-    tags: [emailAddress],
-    icon: EmailIcon,
-    activate: copyText(emailAddress),
-    model: email,
-  },
-  {
-    id: "github",
-    label: "GitHub",
-    summary: "Code",
-    description: "Feel free to take a look at my projects. Please drop a star while you're there 😁.",
-    tags: ["https://github.com/MiladGGG"],
-    href: "https://github.com/MiladGGG",
-    model: github,
-    icon: GithubIcon,
-    activate: openPreview(LinkPreview),
-    color: "#191919",
   },
 ]
 

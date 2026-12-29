@@ -2,9 +2,9 @@
 
 import { useEffect } from "react"
 import toast from "react-hot-toast"
-import type { PreviewProps } from "@/content/site"
 import { ClearPreview } from "@/components/preview/ClearPreview"
 import { unlockTrophy } from "@/components/trophies/trophies"
+import type { PreviewProps } from "@/content/site"
 
 async function downloadResume(href: string) {
   try {
@@ -37,6 +37,7 @@ export function AboutPreview({ close, item }: PreviewProps) {
       <h2 className="xmb-heading">{item.label}</h2>
       {item.summary ? <p className="xmb-quiet">{item.summary}</p> : null}
       {item.image ? (
+        // eslint-disable-next-line @next/next/no-img-element -- Item images have unknown dimensions.
         <img src={item.image} alt="" className="mt-6 h-40 w-full max-w-md object-cover" />
       ) : null}
       {item.description ? (

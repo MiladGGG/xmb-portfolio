@@ -8,13 +8,30 @@ import { chessElo, chessThinkMs, type ChessRemark } from "@/content/chess"
 
 const ENGINE = "/engine/stockfish-19-lite-single.js"
 
-export type { ChessRemark }
 export type ChessResult = "win" | "lose"
 
 function remarkFor(game: Chess): ChessRemark | null {
   if (game.isCheckmate()) return game.turn() === "b" ? "win" : "lose"
   if (game.turn() === "w" && game.isCheck()) return "check"
   return null
+}
+
+type Board = {
+  fen: string
+  turn: "w" | "b"
+  over: boolean
+  check: boolean
+  result: string | null
+}
+
+function snapshot(game: Chess): Board {
+  return {
+    fen: game.fen(),
+    turn: game.turn(),
+    over: game.isGameOver(),
+    check: game.isCheck(),
+    result: resultOf(game),
+  }
 }
 
 export function ChessGame({
@@ -29,7 +46,7 @@ export function ChessGame({
   const engineReady = useRef(false)
   const pendingFen = useRef<string | null>(null)
   const settled = useRef(false)
-  const [position, setPosition] = useState(game.current.fen())
+  const [board, setBoard] = useState(() => snapshot(new Chess()))
   const [thinking, setThinking] = useState(false)
 
   const settle = useCallback(() => {
@@ -89,7 +106,7 @@ export function ChessGame({
       const [, from, to, promotion] = match
       try {
         game.current.move(promotion ? { from, to, promotion } : { from, to })
-        setPosition(game.current.fen())
+        setBoard(snapshot(game.current))
         settle()
         const remark = remarkFor(game.current)
         if (remark) onRemark?.(remark)
@@ -125,7 +142,7 @@ export function ChessGame({
       }
 
       const fen = game.current.fen()
-      setPosition(fen)
+      setBoard(snapshot(game.current))
       settle()
       const remark = remarkFor(game.current)
       if (remark) onRemark?.(remark)
@@ -137,40 +154,44 @@ export function ChessGame({
 
   const options = useMemo(
     () => ({
-      position,
+      position: board.fen,
       onPieceDrop,
-      allowDragging: !thinking && !game.current.isGameOver() && game.current.turn() === "w",
+      allowDragging: !thinking && !board.over && board.turn === "w",
       canDragPiece: ({ piece }: { piece: { pieceType: string } }) => piece.pieceType.startsWith("w"),
       darkSquareStyle: { backgroundColor: "#769656" },
       lightSquareStyle: { backgroundColor: "#eeeed2" },
     }),
-    [position, onPieceDrop, thinking],
+    [board, onPieceDrop, thinking],
   )
 
   return (
     <div>
       <p className="mb-2 text-center text-sm tracking-[0.16em] text-white/70 uppercase">
-        {status(game.current, thinking)}
+        {status(board, thinking)}
       </p>
       <div className="rounded-3xl bg-black/20 p-3">
-      <div className="aspect-square overflow-hidden rounded-lg">
-        <Chessboard options={options} />
+        <div className="aspect-square overflow-hidden rounded-lg">
+          <Chessboard options={options} />
+        </div>
       </div>
-      </div>
-
     </div>
   )
 }
 
-function status(game: Chess, thinking: boolean) {
-  const side = game.turn() === "w" ? "White" : "Black"
-  if (game.isCheckmate()) return `${side === "White" ? "Black" : "White"} wins by checkmate`
+function resultOf(game: Chess) {
+  if (game.isCheckmate()) return `${game.turn() === "w" ? "Black" : "White"} wins by checkmate`
   if (game.isStalemate()) return "Draw by stalemate"
   if (game.isInsufficientMaterial()) return "Draw by insufficient material"
   if (game.isThreefoldRepetition()) return "Draw by repetition"
   if (game.isDrawByFiftyMoves()) return "Draw by the fifty-move rule"
   if (game.isDraw()) return "Draw"
+  return null
+}
+
+function status(board: Board, thinking: boolean) {
+  const side = board.turn === "w" ? "White" : "Black"
+  if (board.result) return board.result
   if (thinking) return "Black is thinking"
-  if (game.isCheck()) return `${side} is in check`
+  if (board.check) return `${side} is in check`
   return `${side} to move`
 }

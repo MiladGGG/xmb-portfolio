@@ -2,9 +2,8 @@
 
 import { useSyncExternalStore } from "react"
 import { unlockTrophy } from "@/components/trophies/trophies"
-import { settingsStorageKey, themes, type SiteTheme } from "@/content/themes"
+import { settingsStorageKey as storageKey, themes } from "@/content/themes"
 
-export type { SiteTheme }
 export { themes }
 
 type SettingsState = {
@@ -15,9 +14,8 @@ type SettingsState = {
   slowChanged: boolean
 }
 
-const storageKey = settingsStorageKey
 const fallback: SettingsState = {
-  themeId: "default",
+  themeId: themes[0].id,
   slow: false,
   background: true,
   themeChanged: false,
@@ -61,7 +59,7 @@ function publish(next: SettingsState) {
   if (slowNow) unlockTrophy("slowTrophy")
 }
 
-export function subscribeSettings(listener: () => void) {
+function subscribeSettings(listener: () => void) {
   listeners.add(listener)
   return () => {
     listeners.delete(listener)
@@ -74,12 +72,12 @@ export function grantStoredSettingTrophies() {
   if (settings.slowChanged) unlockTrophy("slowTrophy")
 }
 
-export function getSettings() {
+function getSettings() {
   ensureLoaded()
   return settings
 }
 
-export function getServerSettings() {
+function getServerSettings() {
   return fallback
 }
 
@@ -97,13 +95,6 @@ export function selectTheme(id: string) {
   publish({ ...settings, themeId: id, themeChanged: true })
 }
 
-export function resetSettings() {
-  ensureLoaded()
-  settings = { ...fallback }
-  window.localStorage.removeItem(storageKey)
-  listeners.forEach((listener) => listener())
-}
-
 export function setSlowMode(slow: boolean) {
   ensureLoaded()
   if (slow === settings.slow) return
@@ -114,4 +105,11 @@ export function setBackground(background: boolean) {
   ensureLoaded()
   if (background === settings.background) return
   publish({ ...settings, background })
+}
+
+export function resetSettings() {
+  ensureLoaded()
+  settings = { ...fallback }
+  window.localStorage.removeItem(storageKey)
+  listeners.forEach((listener) => listener())
 }

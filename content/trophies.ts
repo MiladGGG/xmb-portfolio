@@ -4,9 +4,9 @@ export type TrophyId =
   | "foundTrophy"
   | "themeTrophy"
   | "slowTrophy"
-  | "konamiTrophy"
-  | "chessTrophy"
   | "bsodTrophy"
+  | "chessTrophy"
+  | "konamiTrophy"
   | "platinumTrophy"
 
 export type Trophy = {
@@ -64,7 +64,7 @@ export const trophies: Trophy[] = [
     id: "chessTrophy",
     rank: "Gold",
     name: "Checkmate",
-    detail: `Well played, rematch?`,
+    detail: "Well played, rematch?",
     emoji: "🥇",
   },
   {

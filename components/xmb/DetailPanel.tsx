@@ -1,9 +1,9 @@
 "use client"
 
 import dynamic from "next/dynamic"
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import type { XmbItem } from "@/content/site"
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { openingModelDefs } from "@/content/loading"
+import type { XmbItem } from "@/content/site"
 
 const PreviewShape = dynamic(
   () => import("@/components/xmb/PreviewShape").then((mod) => mod.PreviewShape),
@@ -20,7 +20,6 @@ type DetailPanelProps = {
   onWarmStep?: (done: number) => void
 }
 
-
 function Meta({ item }: { item: XmbItem }) {
   return (
     <>
@@ -33,8 +32,9 @@ function Meta({ item }: { item: XmbItem }) {
       ) : null}
       {item.summaryExtra}
       {item.image ? (
-        <div className="my-5 w-full ">
-          <img src={item.image} alt="image preview" className="p-1 h-full bg-white/20 rounded-xl "/>
+        <div className="my-5 w-full">
+          {/* eslint-disable-next-line @next/next/no-img-element -- Mostly animated GIFs with unknown dimensions. */}
+          <img src={item.image} alt="image preview" className="h-full rounded-xl bg-white/20 p-1" />
         </div>
       ) : null}
       {item.tags && item.tags.length > 0 ? (
@@ -71,16 +71,17 @@ function ModelSlot({
   const warmingRef = useRef(warming)
   const modelsRef = useRef(models)
   const cursorRef = useRef(cursor)
-  warmingRef.current = warming
-  modelsRef.current = models
-  cursorRef.current = cursor
   const visible = Boolean(item.model)
   const display = warming ? models[cursor] : visible ? item.model : undefined
   const ready = !warming && visible && readyId === item.id
 
-  useEffect(() => {
-    if (item.model || warm) setHeld(true)
-  }, [item.model, warm])
+  if (!held && (item.model || warm)) setHeld(true)
+
+  useLayoutEffect(() => {
+    warmingRef.current = warming
+    modelsRef.current = models
+    cursorRef.current = cursor
+  }, [warming, models, cursor])
 
   useEffect(() => {
     if (!warm) return
@@ -91,20 +92,20 @@ function ModelSlot({
     if (!warm || cursor < models.length || told.current) return
     told.current = true
     onModelsReady?.()
-    if (item.model) setReadyId(item.id)
-  }, [warm, cursor, models.length, item.model, onModelsReady])
+  }, [warm, cursor, models.length, onModelsReady])
 
   const onReady = useCallback(() => {
     if (warmingRef.current) {
       const current = modelsRef.current[cursorRef.current]
       const key = `${current?.src ?? current?.id ?? ""}@${current?.scale ?? 1}`
-      if (!key || seen.current.has(key)) return
+      if (seen.current.has(key)) return
       seen.current.add(key)
+      if (visible && cursorRef.current + 1 >= modelsRef.current.length) setReadyId(item.id)
       setCursor((value) => value + 1)
       return
     }
     setReadyId(item.id)
-  }, [item.id])
+  }, [visible, item.id])
 
   if (!held) return null
 

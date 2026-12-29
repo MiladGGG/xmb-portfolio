@@ -1,35 +1,3 @@
-export function ItemIcon() {
-  return (
-    <svg width="48" height="48" viewBox="-10.4 -10.4 532.8 532.8" fill="currentColor" aria-hidden="true">
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        transform="translate(64 34.346667)"
-        d="M192,0 L384,110.851252 L384,332.553755 L192,443.405007 L0,332.553755 L0,110.851252 L192,0 Z M42.666,157.654 L42.6666667,307.920144 L170.666,381.82 L170.666,231.555 L42.666,157.654 Z M341.333,157.655 L213.333,231.555 L213.333,381.82 L341.333333,307.920144 L341.333,157.655 Z M192,49.267223 L66.1333333,121.936377 L192,194.605531 L317.866667,121.936377 L192,49.267223 Z"
-      />
-    </svg>
-  )
-}
-
-export function SpeakerIcon({ muted }: { muted: boolean }) {
-  return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <path d="M3 7.2h2.4L9 4.2v9.6L5.4 10.8H3V7.2z" fill="currentColor" />
-      {muted ? (
-        <path d="M11 6.8 15.2 11m0-4.2L11 11" stroke="currentColor" strokeWidth="1.4" />
-      ) : (
-        <path
-          d="M11.2 6.4a3.6 3.6 0 0 1 0 5.2M13.1 4.6a6 6 0 0 1 0 8.8"
-          stroke="currentColor"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-        />
-      )}
-    </svg>
-  )
-}
-
-
 export function OverviewIcon() {
   return (
     <svg width="48" height="48" viewBox="-0.04 -0.04 24.07 24.07" fill="none" aria-hidden="true">
@@ -43,6 +11,14 @@ export function OverviewIcon() {
         strokeWidth="2"
         strokeLinecap="round"
       />
+    </svg>
+  )
+}
+
+export function WorkIcon() {
+  return (
+    <svg width="48" height="48" viewBox="3.2 3.2 1017.6 1017.6" fill="currentColor" aria-hidden="true">
+      <path d="M271.488 314.176a38.4 38.4 0 0 1 54.336 54.272L182.208 511.936l143.616 143.552a38.4 38.4 0 0 1-54.336 54.272L100.864 539.2a38.4 38.4 0 0 1 0-54.4L271.488 314.24zM698.24 314.176a38.336 38.336 0 0 1 54.208 0l170.688 170.624a38.4 38.4 0 0 1 0 54.336l-170.688 170.688a38.4 38.4 0 0 1-54.272-54.336l143.488-143.552-143.488-143.488a38.336 38.336 0 0 1 0-54.272zM606.656 133.44a38.4 38.4 0 0 1 27.904 46.528L463.872 862.72a38.4 38.4 0 0 1-74.496-18.56L560.064 161.28a38.4 38.4 0 0 1 46.592-27.904z" />
     </svg>
   )
 }
@@ -61,18 +37,58 @@ export function EducationIcon() {
   )
 }
 
-export function WorkIcon() {
-  return (
-    <svg width="48" height="48" viewBox="3.2 3.2 1017.6 1017.6" fill="currentColor" aria-hidden="true">
-      <path d="M271.488 314.176a38.4 38.4 0 0 1 54.336 54.272L182.208 511.936l143.616 143.552a38.4 38.4 0 0 1-54.336 54.272L100.864 539.2a38.4 38.4 0 0 1 0-54.4L271.488 314.24zM698.24 314.176a38.336 38.336 0 0 1 54.208 0l170.688 170.624a38.4 38.4 0 0 1 0 54.336l-170.688 170.688a38.4 38.4 0 0 1-54.272-54.336l143.488-143.552-143.488-143.488a38.336 38.336 0 0 1 0-54.272zM606.656 133.44a38.4 38.4 0 0 1 27.904 46.528L463.872 862.72a38.4 38.4 0 0 1-74.496-18.56L560.064 161.28a38.4 38.4 0 0 1 46.592-27.904z" />
-    </svg>
-  )
-}
-
 export function SuitcaseIcon() {
   return (
     <svg width="48" height="48" viewBox="3.57 3.33 28.86 28.86" fill="currentColor" aria-hidden="true">
       <path d="M14 6.5h8c1.1 0 2 .9 2 2V11h3.5c1.4 0 2.5 1.1 2.5 2.5v13c0 1.4-1.1 2.5-2.5 2.5h-19C7.1 29 6 27.9 6 26.5v-13C6 12.1 7.1 11 8.5 11H12V8.5c0-1.1.9-2 2-2zm0 2.2V11h8V8.7h-8zM8.5 13.2c-.2 0-.3.1-.3.3v13c0 .2.1.3.3.3h19c.2 0 .3-.1.3-.3v-13c0-.2-.1-.3-.3-.3h-19z" />
+    </svg>
+  )
+}
+
+export function ItemIcon() {
+  return (
+    <svg width="48" height="48" viewBox="-10.4 -10.4 532.8 532.8" fill="currentColor" aria-hidden="true">
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        transform="translate(64 34.346667)"
+        d="M192,0 L384,110.851252 L384,332.553755 L192,443.405007 L0,332.553755 L0,110.851252 L192,0 Z M42.666,157.654 L42.6666667,307.920144 L170.666,381.82 L170.666,231.555 L42.666,157.654 Z M341.333,157.655 L213.333,231.555 L213.333,381.82 L341.333333,307.920144 L341.333,157.655 Z M192,49.267223 L66.1333333,121.936377 L192,194.605531 L317.866667,121.936377 L192,49.267223 Z"
+      />
+    </svg>
+  )
+}
+
+export function LinkedinIcon() {
+  return (
+    <svg width="48" height="48" viewBox="-1.22 -1.22 26.44 26.44" fill="currentColor" aria-hidden="true">
+      <path d="M6.314,18.022l5,4.707a1,1,0,0,0,1.372,0l5-4.707a1,1,0,0,0,.28-.985L15.091,6.212,17.8,2.6A1,1,0,0,0,17,1H7a1,1,0,0,0-.8,1.6L8.909,6.212,6.034,17.037A1,1,0,0,0,6.314,18.022ZM15,3,13.5,5h-3L9,3ZM10.769,7h2.462l2.649,9.975L12,20.627,8.12,16.975Z" />
+    </svg>
+  )
+}
+
+export function EmailIcon() {
+  return (
+    <svg width="48" height="48" viewBox="-1.78 -1.78 27.56 27.56" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="2.86" stroke="currentColor" strokeWidth="1.91" strokeMiterlimit="10" />
+      <path
+        d="M14.86,8.18v6a1.67,1.67,0,0,0,1.67,1.67h0a1.64,1.64,0,0,0,1.48-.9,6.65,6.65,0,0,0,.63-3.67,6.69,6.69,0,1,0-4.23,7"
+        stroke="currentColor"
+        strokeWidth="1.91"
+        strokeMiterlimit="10"
+      />
+      <rect x="1.5" y="1.5" width="21" height="21" rx="3.82" stroke="currentColor" strokeWidth="1.91" strokeMiterlimit="10" />
+    </svg>
+  )
+}
+
+export function GithubIcon() {
+  return (
+    <svg width="48" height="48" viewBox="-0.93 -0.93 25.86 25.86" fill="currentColor" aria-hidden="true">
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M13.4142 3.82843C12.6332 3.04738 11.3668 3.04738 10.5858 3.82843L9.91421 4.5L11.482 6.06774C11.6472 6.02356 11.8208 6 12 6C13.1046 6 14 6.89543 14 8C14 8.17916 13.9764 8.35282 13.9323 8.51804L15.982 10.5677C16.1472 10.5236 16.3208 10.5 16.5 10.5C17.6046 10.5 18.5 11.3954 18.5 12.5C18.5 13.6046 17.6046 14.5 16.5 14.5C15.3954 14.5 14.5 13.6046 14.5 12.5C14.5 12.3208 14.5236 12.1472 14.5677 11.982L13 10.4142V15.2676C13.5978 15.6134 14 16.2597 14 17C14 18.1046 13.1046 19 12 19C10.8954 19 10 18.1046 10 17C10 16.2597 10.4022 15.6134 11 15.2676V9.73244C10.4022 9.38663 10 8.74028 10 8C10 7.82084 10.0236 7.64718 10.0677 7.48196L8.5 5.91421L3.82843 10.5858C3.04738 11.3668 3.04738 12.6332 3.82843 13.4142L10.5858 20.1716C11.3668 20.9526 12.6332 20.9526 13.4142 20.1716L20.1716 13.4142C20.9526 12.6332 20.9526 11.3668 20.1716 10.5858L13.4142 3.82843ZM9.17157 2.41421C10.7337 0.852115 13.2663 0.852119 14.8284 2.41422L21.5858 9.17157C23.1479 10.7337 23.1479 13.2663 21.5858 14.8284L14.8284 21.5858C13.2663 23.1479 10.7337 23.1479 9.17157 21.5858L2.41421 14.8284C0.852115 13.2663 0.852119 10.7337 2.41422 9.17157L9.17157 2.41421Z"
+      />
     </svg>
   )
 }
@@ -120,41 +136,6 @@ export function TrophyIcon() {
   )
 }
 
-export function EmailIcon() {
-  return (
-    <svg width="48" height="48" viewBox="-1.78 -1.78 27.56 27.56" fill="none" aria-hidden="true">
-      <circle cx="12" cy="12" r="2.86" stroke="currentColor" strokeWidth="1.91" strokeMiterlimit="10" />
-      <path
-        d="M14.86,8.18v6a1.67,1.67,0,0,0,1.67,1.67h0a1.64,1.64,0,0,0,1.48-.9,6.65,6.65,0,0,0,.63-3.67,6.69,6.69,0,1,0-4.23,7"
-        stroke="currentColor"
-        strokeWidth="1.91"
-        strokeMiterlimit="10"
-      />
-      <rect x="1.5" y="1.5" width="21" height="21" rx="3.82" stroke="currentColor" strokeWidth="1.91" strokeMiterlimit="10" />
-    </svg>
-  )
-}
-
-export function GithubIcon() {
-  return (
-    <svg width="48" height="48" viewBox="-0.93 -0.93 25.86 25.86" fill="currentColor" aria-hidden="true">
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M13.4142 3.82843C12.6332 3.04738 11.3668 3.04738 10.5858 3.82843L9.91421 4.5L11.482 6.06774C11.6472 6.02356 11.8208 6 12 6C13.1046 6 14 6.89543 14 8C14 8.17916 13.9764 8.35282 13.9323 8.51804L15.982 10.5677C16.1472 10.5236 16.3208 10.5 16.5 10.5C17.6046 10.5 18.5 11.3954 18.5 12.5C18.5 13.6046 17.6046 14.5 16.5 14.5C15.3954 14.5 14.5 13.6046 14.5 12.5C14.5 12.3208 14.5236 12.1472 14.5677 11.982L13 10.4142V15.2676C13.5978 15.6134 14 16.2597 14 17C14 18.1046 13.1046 19 12 19C10.8954 19 10 18.1046 10 17C10 16.2597 10.4022 15.6134 11 15.2676V9.73244C10.4022 9.38663 10 8.74028 10 8C10 7.82084 10.0236 7.64718 10.0677 7.48196L8.5 5.91421L3.82843 10.5858C3.04738 11.3668 3.04738 12.6332 3.82843 13.4142L10.5858 20.1716C11.3668 20.9526 12.6332 20.9526 13.4142 20.1716L20.1716 13.4142C20.9526 12.6332 20.9526 11.3668 20.1716 10.5858L13.4142 3.82843ZM9.17157 2.41421C10.7337 0.852115 13.2663 0.852119 14.8284 2.41422L21.5858 9.17157C23.1479 10.7337 23.1479 13.2663 21.5858 14.8284L14.8284 21.5858C13.2663 23.1479 10.7337 23.1479 9.17157 21.5858L2.41421 14.8284C0.852115 13.2663 0.852119 10.7337 2.41422 9.17157L9.17157 2.41421Z"
-      />
-    </svg>
-  )
-}
-
-export function LinkedinIcon() {
-  return (
-    <svg width="48" height="48" viewBox="-1.22 -1.22 26.44 26.44" fill="currentColor" aria-hidden="true">
-      <path d="M6.314,18.022l5,4.707a1,1,0,0,0,1.372,0l5-4.707a1,1,0,0,0,.28-.985L15.091,6.212,17.8,2.6A1,1,0,0,0,17,1H7a1,1,0,0,0-.8,1.6L8.909,6.212,6.034,17.037A1,1,0,0,0,6.314,18.022ZM15,3,13.5,5h-3L9,3ZM10.769,7h2.462l2.649,9.975L12,20.627,8.12,16.975Z" />
-    </svg>
-  )
-}
-
 export function SettingsIcon() {
   return (
     <svg width="48" height="48" viewBox="-0.8 -0.8 33.6 33.6" fill="none" aria-hidden="true">
@@ -175,6 +156,24 @@ export function CreditsIcon() {
       <circle cx="18" cy="18" r="11" stroke="currentColor" strokeWidth="2" />
       <circle cx="18" cy="12.4" r="1.5" fill="currentColor" />
       <path d="M18 16.4v8" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function SpeakerIcon({ muted }: { muted: boolean }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path d="M3 7.2h2.4L9 4.2v9.6L5.4 10.8H3V7.2z" fill="currentColor" />
+      {muted ? (
+        <path d="M11 6.8 15.2 11m0-4.2L11 11" stroke="currentColor" strokeWidth="1.4" />
+      ) : (
+        <path
+          d="M11.2 6.4a3.6 3.6 0 0 1 0 5.2M13.1 4.6a6 6 0 0 1 0 8.8"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+        />
+      )}
     </svg>
   )
 }

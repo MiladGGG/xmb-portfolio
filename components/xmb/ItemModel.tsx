@@ -2,10 +2,9 @@
 
 import { Component, Suspense, useEffect, useMemo, useRef, type ReactNode } from "react"
 import { useFrame, useLoader, useThree } from "@react-three/fiber"
+import * as THREE from "three"
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js"
 import { OBJLoader } from "three/addons/loaders/OBJLoader.js"
-import type { Group } from "three"
-import * as THREE from "three"
 import type { ModelDef, ModelIdle } from "@/content/models"
 
 const pointer = { x: 0, y: 0 }
@@ -16,12 +15,12 @@ function watchPointer() {
   watchingPointer = true
   window.addEventListener("pointermove", (event) => {
     pointer.x = (event.clientX / window.innerWidth) * 2 - 1
-    pointer.y = ((event.clientY / window.innerHeight) * 2 - 1)
+    pointer.y = (event.clientY / window.innerHeight) * 2 - 1
   })
 }
 
 function IdleGroup({ idle, children }: { idle: ModelIdle; children: ReactNode }) {
-  const ref = useRef<Group>(null)
+  const ref = useRef<THREE.Group>(null)
   const elapsed = useRef(0)
 
   useEffect(() => {
@@ -75,29 +74,6 @@ function IdleGroup({ idle, children }: { idle: ModelIdle; children: ReactNode })
   return <group ref={ref}>{children}</group>
 }
 
-function ObjShape({ url, color, scale }: { url: string; color: string; scale: number }) {
-  const source = useLoader(OBJLoader, url)
-  const object = useMemo(
-    () =>
-      cachedFit(`${url}@${scale}@${color}`, () => {
-        const clone = fit(source, scale)
-        clone.traverse((child) => {
-          if (child instanceof THREE.Mesh) {
-            child.material = new THREE.MeshStandardMaterial({
-              color,
-              metalness: 0.25,
-              roughness: 0.32,
-            })
-          }
-        })
-        return clone
-      }),
-    [source, color, scale, url],
-  )
-
-  return <primitive object={object} />
-}
-
 const fittedCache = new Map<string, THREE.Object3D>()
 
 function cachedFit(key: string, build: () => THREE.Object3D) {
@@ -121,6 +97,29 @@ function fit(scene: THREE.Object3D, scale = 1) {
   wrapper.scale.setScalar(fitted)
   wrapper.position.copy(center).multiplyScalar(-fitted)
   return wrapper
+}
+
+function ObjShape({ url, color, scale }: { url: string; color: string; scale: number }) {
+  const source = useLoader(OBJLoader, url)
+  const object = useMemo(
+    () =>
+      cachedFit(`${url}@${scale}@${color}`, () => {
+        const clone = fit(source, scale)
+        clone.traverse((child) => {
+          if (child instanceof THREE.Mesh) {
+            child.material = new THREE.MeshStandardMaterial({
+              color,
+              metalness: 0.25,
+              roughness: 0.32,
+            })
+          }
+        })
+        return clone
+      }),
+    [source, color, scale, url],
+  )
+
+  return <primitive object={object} />
 }
 
 function showSolid(root: THREE.Object3D) {
@@ -163,9 +162,12 @@ function GltfShape({ url, scale, onClick }: { url: string; scale: number; onClic
       }),
     [gltf, scale, url],
   )
-  useEffect(() => () => {
-    document.body.style.cursor = ""
-  }, [])
+  useEffect(
+    () => () => {
+      document.body.style.cursor = ""
+    },
+    [],
+  )
   return <primitive object={object} {...meshClick(onClick)} />
 }
 
