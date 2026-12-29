@@ -9,7 +9,7 @@ import type { PreviewProps } from "@/content/site"
 
 type ChessScore = { wins: number | null; losses: number | null }
 
-export function ChessPreview({ close, item }: PreviewProps) {
+export function ChessPreview({ close }: PreviewProps) {
   const remarkId = useRef(0)
   const [remark, setRemark] = useState<{ id: number; kind: ChessRemark } | null>(null)
   const [score, setScore] = useState<ChessScore>({ wins: null, losses: null })
@@ -47,7 +47,6 @@ export function ChessPreview({ close, item }: PreviewProps) {
 
   return (
     <ClearPreview close={close}>
-      <p className="xmb-kicker">{item.label}</p>
       <div className="flex items-center justify-center gap-10 p-3">
         <div className="relative flex items-center gap-3">
           <span className="grid h-12 w-12 place-items-center text-white">

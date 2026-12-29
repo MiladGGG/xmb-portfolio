@@ -16,7 +16,11 @@ export function LinkPreview({ close, item, column, summaryExtra }: PreviewProps)
           {item.description ? <p className="xmb-prose mt-3">{item.description}</p> : null}
           {item.image ? (
             // eslint-disable-next-line @next/next/no-img-element -- Item images have unknown dimensions.
-            <img src={item.image} alt="" className="mt-4 h-auto max-h-72 w-full object-contain" />
+            <img
+              src={item.image}
+              alt=""
+              className="mx-auto mt-4 block h-auto max-h-72 max-w-full rounded-xl bg-white/20 p-1"
+            />
           ) : null}
           {summaryExtra ? (
             <>
