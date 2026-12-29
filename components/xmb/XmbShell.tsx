@@ -449,7 +449,7 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
             />
           ) : null}
 
-          <header className="absolute top-6 right-7 z-30 flex items-start gap-4">
+          <header className="xmb-status absolute top-6 right-7 z-30 flex items-start gap-4">
             <button
               type="button"
               aria-pressed={muted}
@@ -515,7 +515,7 @@ export function XmbShell({ initialColumnIndex, initialItemIndex }: XmbShellProps
             if (event.target === event.currentTarget) setLoadingGone(true)
           }}
         >
-          <div className="absolute top-6 right-7">
+          <div className="xmb-status absolute top-6 right-7">
             <Clock />
           </div>
           <div className="xmb-clear-rule is-top" />

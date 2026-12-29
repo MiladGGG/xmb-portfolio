@@ -12,11 +12,18 @@ function pulse() {
   }
 }
 
-function Chevron({ direction }: { direction: "left" | "right" }) {
+function Chevron({ direction }: { direction: "left" | "right" | "up" }) {
+  const path =
+    direction === "left"
+      ? "M13.5 5.5 8 11l5.5 5.5"
+      : direction === "right"
+        ? "M8.5 5.5 14 11l-5.5 5.5"
+        : "M5.5 13.5 11 8l5.5 5.5"
+
   return (
     <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
       <path
-        d={direction === "left" ? "M13.5 5.5 8 11l5.5 5.5" : "M8.5 5.5 14 11l-5.5 5.5"}
+        d={path}
         stroke="currentColor"
         strokeWidth="1.6"
         strokeLinecap="round"
@@ -55,6 +62,18 @@ export function Column({
 
   return (
     <div className={`xmb-title ${active ? "active" : ""}`} style={{ width: pitch }}>
+      <div className="xmb-shift-up-slot">
+        {active && itemIndex > 0 ? (
+          <button
+            type="button"
+            className="xmb-shift xmb-shift-up"
+            aria-label="Previous item"
+            onClick={() => onFocusItem(itemIndex - 1)}
+          >
+            <Chevron direction="up" />
+          </button>
+        ) : null}
+      </div>
       <button
         type="button"
         className="xmb-icon"
