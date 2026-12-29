@@ -169,7 +169,7 @@ export function ChessGame({
       <p className="mb-2 text-center text-sm tracking-[0.16em] text-white/70 uppercase">
         {status(board, thinking)}
       </p>
-      <div className="w-[min(100%,calc(78dvh-13rem))] rounded-3xl bg-black/20 p-3">
+      <div className="w-[min(100%,calc(100dvh-11vh-12rem))] rounded-3xl bg-black/20 p-3">
         <div className="aspect-square overflow-hidden rounded-lg">
           <Chessboard options={options} />
         </div>
