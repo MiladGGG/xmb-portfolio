@@ -25,7 +25,7 @@ async function downloadResume(href: string) {
   }
 }
 
-export function AboutPreview({ close, item }: PreviewProps) {
+export function AboutPreview({ close, item, summaryExtra }: PreviewProps) {
   const resume = item.resume
   useEffect(() => {
     if (item.id === "intro") unlockTrophy("aboutTrophy")
@@ -33,22 +33,23 @@ export function AboutPreview({ close, item }: PreviewProps) {
 
   return (
     <ClearPreview close={close}>
+      <div className="xmb-about">
       {item.year ? <p className="xmb-kicker">{item.year}</p> : null}
       <h2 className="xmb-heading">{item.label}</h2>
       {item.summary ? <p className="xmb-quiet">{item.summary}</p> : null}
       {item.image ? (
         // eslint-disable-next-line @next/next/no-img-element -- Item images have unknown dimensions.
-        <img src={item.image} alt="" className="mt-6 h-40 w-full max-w-md object-cover" />
+        <img src={item.image} alt="" className="h-40 w-full max-w-md object-cover" />
       ) : null}
       {item.description ? (
-        <p className="xmb-prose mt-4 max-w-md text-center">{item.description}</p>
+        <p className="xmb-prose max-w-md text-center">{item.description}</p>
       ) : null}
       {item.tags && item.tags.length > 0 ? (
-        <p className="xmb-kicker mt-4">{item.tags.join("   ")}</p>
+        <p className="xmb-kicker">{item.tags.join("   ")}</p>
       ) : null}
-      {item.summaryExtra}
+      {summaryExtra}
       {resume ? (
-        <button type="button" className="xmb-button is-follow" onClick={() => void downloadResume(resume.href)}>
+        <button type="button" className="xmb-button" onClick={() => void downloadResume(resume.href)}>
           <svg className="xmb-button-icon" viewBox="0 0 16 16" aria-hidden="true">
             <path
               fill="currentColor"
@@ -58,6 +59,7 @@ export function AboutPreview({ close, item }: PreviewProps) {
           {resume.label}
         </button>
       ) : null}
+      </div>
     </ClearPreview>
   )
 }

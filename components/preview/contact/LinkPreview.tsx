@@ -1,69 +1,33 @@
 "use client"
 
-import { CopyIcon } from "@/components/preview/CopyIcon"
-import { OpenLinkIcon } from "@/components/preview/OpenLinkIcon"
+import { ClosePreviewProvider, ItemLinksProvider } from "@/components/preview/contact/LinkButtons"
 import { PromptShell } from "@/components/preview/PromptShell"
-import { copyText } from "@/content/actions"
 import type { PreviewProps } from "@/content/site"
 
-export function LinkPreview({ close, item, column }: PreviewProps) {
-  const linkUrl = item.href
-  const sourceUrl = item.source
-  const copyValue = column.id === "projects" ? undefined : (linkUrl ?? sourceUrl)
-  const hasActions = Boolean(linkUrl || sourceUrl || copyValue)
+export function LinkPreview({ close, item, column, summaryExtra }: PreviewProps) {
+  const linkUrl = item.href ?? item.source
 
   return (
     <PromptShell close={close}>
-      <p className="xmb-kicker">{item.summary ?? item.year ?? column.label}</p>
-      <h2 className="xmb-heading">{item.label}</h2>
-      {item.description ? <p className="xmb-prose mt-3">{item.description}</p> : null}
-      {hasActions ? (
-        <>
-          {linkUrl || sourceUrl ? (
-            <p className="xmb-quiet break-all">{linkUrl ?? sourceUrl}</p>
+      <ClosePreviewProvider close={close}>
+        <ItemLinksProvider href={item.href} source={item.source}>
+          <p className="xmb-kicker">{item.summary ?? item.year ?? column.label}</p>
+          <h2 className="xmb-heading">{item.label}</h2>
+          {item.description ? <p className="xmb-prose mt-3">{item.description}</p> : null}
+          {item.image ? (
+            // eslint-disable-next-line @next/next/no-img-element -- Item images have unknown dimensions.
+            <img src={item.image} alt="" className="mt-4 h-auto max-h-72 w-full object-contain" />
           ) : null}
-          <div className="mt-6 flex flex-wrap gap-3">
-            {linkUrl ? (
-              <button
-                type="button"
-                autoFocus
-                className="xmb-button"
-                onClick={() => {
-                  window.open(linkUrl, "_blank", "noopener,noreferrer")
-                  close()
-                }}
-              >
-                <OpenLinkIcon />
-                Open in new tab
-              </button>
-            ) : null}
-            {sourceUrl ? (
-              <a
-                href={sourceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="xmb-button is-source"
-                onClick={close}
-              >
-                <OpenLinkIcon />
-                Open source
-              </a>
-            ) : null}
-            {copyValue ? (
-              <button
-                type="button"
-                className="xmb-button !bg-white/15 !text-white"
-                onClick={copyText(copyValue)}
-              >
-                <CopyIcon />
-                Copy to clipboard
-              </button>
-            ) : null}
-          </div>
-        </>
-      ) : (
-        <p className="xmb-quiet">No link available</p>
-      )}
+          {summaryExtra ? (
+            <>
+              {linkUrl ? <p className="xmb-quiet break-all">{linkUrl}</p> : null}
+              {summaryExtra}
+            </>
+          ) : (
+            <p className="xmb-quiet">No link available</p>
+          )}
+        </ItemLinksProvider>
+      </ClosePreviewProvider>
     </PromptShell>
   )
 }

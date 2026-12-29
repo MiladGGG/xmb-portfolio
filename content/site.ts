@@ -21,7 +21,7 @@ export type XmbItem = {
   summary?: string
   /** Longer copy in the side panel. */
   description?: string
-  /** Rendered after the description in the side panel. Style it yourself. */
+  /** Extra preview and panel content. Link buttons live here for project and contact items. */
   summaryExtra?: ReactNode
   tags?: string[]
   image?: string
@@ -51,6 +51,7 @@ export type PreviewProps = {
   close: () => void
   item: XmbItem
   column: XmbColumn
+  summaryExtra?: ReactNode
 }
 
 export type PreviewComponent = ComponentType<PreviewProps>

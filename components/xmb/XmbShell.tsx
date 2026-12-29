@@ -46,7 +46,7 @@ function PreviewFrame({
       aria-label="Preview"
       data-xmb-preview=""
     >
-      <Preview close={close} item={preview.item} column={preview.column} />
+      <Preview close={close} item={preview.item} column={preview.column} summaryExtra={preview.item.summaryExtra} />
     </div>
   )
 }

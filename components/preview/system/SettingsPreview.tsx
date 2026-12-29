@@ -12,7 +12,7 @@ export function SettingsPreview({ close, item, column }: PreviewProps) {
     <ClearPreview close={close}>
       <p className="xmb-kicker">{item.year ?? column.label}</p>
       <h2 className="xmb-heading">{item.label}</h2>
-      {item.description ? <p className="xmb-quiet">{item.description}</p> : null}
+      {item.description ? <p className="xmb-prose mt-4">{item.description}</p> : null}
       <ul className="mt-5 flex w-full flex-col gap-2">
         {themes.map((entry) => {
           const selected = entry.id === theme.id

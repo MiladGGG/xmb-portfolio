@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic"
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
+import { ItemLinksProvider } from "@/components/preview/contact/LinkButtons"
 import { openingModelDefs } from "@/content/loading"
 import type { XmbItem } from "@/content/site"
 
@@ -30,13 +31,15 @@ function Meta({ item }: { item: XmbItem }) {
       {item.description ? (
         <p className="xmb-text-dim mt-3 text-sm leading-relaxed font-light">{item.description}</p>
       ) : null}
-      {item.summaryExtra}
       {item.image ? (
         <div className="my-5 w-full">
           {/* eslint-disable-next-line @next/next/no-img-element -- Mostly animated GIFs with unknown dimensions. */}
           <img src={item.image} alt="image preview" className="h-full rounded-xl bg-white/20 p-1" />
         </div>
       ) : null}
+      <ItemLinksProvider href={item.href} source={item.source}>
+        {item.summaryExtra}
+      </ItemLinksProvider>
       {item.tags && item.tags.length > 0 ? (
         <p className="xmb-text-faint mt-4 text-[11px] tracking-[0.16em] uppercase">
           {item.tags.join("   ")}

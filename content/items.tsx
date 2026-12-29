@@ -1,4 +1,5 @@
 import { AboutPreview } from "@/components/preview/about/AboutPreview"
+import { LinkButtons } from "@/components/preview/contact/LinkButtons"
 import { LinkPreview } from "@/components/preview/contact/LinkPreview"
 import { ChessPreview } from "@/components/preview/fun/ChessPreview"
 import { TrophiesPreview } from "@/components/preview/fun/TrophiesPreview"
@@ -18,7 +19,7 @@ import {
   TrophyIcon,
   WorkIcon,
 } from "@/components/xmb/icons"
-import { copyText, openPreview } from "@/content/actions"
+import { openPreview } from "@/content/actions"
 import {
   boxingGloves,
   camonote,
@@ -70,7 +71,7 @@ export const aboutItems: XmbItem[] = [
     summary: "Bachelor's Degree",
     description: "Graduated from The University of Sydney. Pursued a Bachelor of Science, majoring in Computer Science with a minor in Software Engineering. Achieved a WAM of 79.6 (CSE units).",
     tags: ["Distinction"],
-    color: "#2b260e",
+    color: "#37300d",
     model: emblem,
     icon: EducationIcon,
     activate: openPreview(AboutPreview),
@@ -80,7 +81,7 @@ export const aboutItems: XmbItem[] = [
     label: "Open to work",
     summary: "Sydney",
     description: "Based in Sydney, Australia 🇦🇺. Open to on-site and remote work, and happy to relocate for the right role, including overseas. Feel free to contact me!",
-    color: "#003010",
+    color: "#083707",
     model: kangaroo,
     icon: SuitcaseIcon,
     activate: openPreview(AboutPreview),
@@ -97,7 +98,8 @@ export const projectItems: XmbItem[] = [
     tags: ["Web", "Front-end", "Back-end"],
     image: "/previews/fairfieldmma.gif",
     href: "https://fairfieldmma.com",
-    color: "#332323",
+    summaryExtra: <LinkButtons />,
+    color: "#3f1d1d",
     model: boxingGloves,
     icon: ItemIcon,
     activate: openPreview(LinkPreview),
@@ -111,6 +113,7 @@ export const projectItems: XmbItem[] = [
     image: "/previews/camonote.gif",
     href: "https://camonote.miladggg.com",
     source: "https://github.com/miladggg/camo-note",
+    summaryExtra: <LinkButtons />,
     color: "#032c5a",
     model: camonote,
     icon: ItemIcon,
@@ -124,7 +127,8 @@ export const projectItems: XmbItem[] = [
     tags: ["Neural networks"],
     image: "/previews/neural-network.gif",
     source: "https://github.com/MiladGGG/cornelius-neural-network",
-    color: "#241808",
+    summaryExtra: <LinkButtons />,
+    color: "#393a0c",
     model: neuralNetwork,
     icon: ItemIcon,
     activate: openPreview(LinkPreview),
@@ -138,6 +142,7 @@ export const projectItems: XmbItem[] = [
     tags: ["C++", "Robotics"],
     image: "/previews/maze.gif",
     source: "https://github.com/MiladGGG/maze-navigation-bot",
+    summaryExtra: <LinkButtons />,
     color: "#06262a",
     icon: ItemIcon,
     activate: openPreview(LinkPreview),
@@ -152,7 +157,9 @@ export const projectItems: XmbItem[] = [
     image: "/previews/cats-vs-fruit.gif",
     href: "https://drive.google.com/file/d/1s8L2dMWFBGmhHhdp3ad_opAOun_5LSwG",
     source: "https://github.com/MiladGGG/cats-vs-fruit",
+    summaryExtra: <LinkButtons />,
     model: cat,
+    color: "#373737",
     icon: ItemIcon,
     activate: openPreview(LinkPreview),
   },
@@ -176,6 +183,8 @@ export const projectItems: XmbItem[] = [
     image: "/previews/blog.png",
     href: "https://blog.miladggg.com",
     source: "https://github.com/MiladGGG/miladggg.com",
+    summaryExtra: <LinkButtons />,
+    color: "#2d0729",
     icon: ItemIcon,
     activate: openPreview(LinkPreview),
   },
@@ -189,6 +198,7 @@ export const contactItems: XmbItem[] = [
     description: "This is one of the best ways to reach me. Let's connect!",
     tags: ["https://www.linkedin.com/in/milad-ghasembeigi/"],
     href: "https://www.linkedin.com/in/milad-ghasembeigi/",
+    summaryExtra: <LinkButtons copy />,
     color: "#002654",
     model: linkedin,
     icon: LinkedinIcon,
@@ -199,9 +209,11 @@ export const contactItems: XmbItem[] = [
     label: "Email",
     description: "Copy my email address to your clipboard.",
     tags: [emailAddress],
+    summaryExtra: <LinkButtons copy={emailAddress} />,
     model: email,
+    color: "#320101",
     icon: EmailIcon,
-    activate: copyText(emailAddress),
+    activate: openPreview(LinkPreview),
   },
   {
     id: "github",
@@ -210,7 +222,8 @@ export const contactItems: XmbItem[] = [
     description: "Feel free to take a look at my projects. Please drop a star while you're there 😁.",
     tags: ["https://github.com/MiladGGG"],
     href: "https://github.com/MiladGGG",
-    color: "#191919",
+    summaryExtra: <LinkButtons copy />,
+    color: "#2d2d2d",
     model: github,
     icon: GithubIcon,
     activate: openPreview(LinkPreview),
